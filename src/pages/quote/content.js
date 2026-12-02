@@ -20,14 +20,19 @@ export const hero = {
     { text: 'Reply within [time]', tbc: true }, // PLACEHOLDER — confirm response time
     { text: 'Studio in [area], Dubai', tbc: true }, // PLACEHOLDER
   ],
+  primaryCta: 'Build your coverage', // scrolls to the coverage selector
+  whatsappCta: 'Ask on WhatsApp',
 };
 
+// Enquiry form — sits directly after the coverage selector and sends the
+// selected coverage with the visitor's details.
 export const form = {
-  title: 'Get your PPF price',
-  step1: 'Your car',
-  step2: 'Where should we send it?',
-  next: 'Continue',
-  back: 'Back',
+  title: 'Request your quote',
+  lead: 'Tell us about the car. We reply with a fixed price for the coverage you chose.',
+  coverageLabel: 'Your coverage',
+  changeCoverage: 'Change coverage',
+  unsureCta: 'Not sure? Let us advise',
+  unsureText: 'Not sure yet. We will recommend coverage for your car.',
   submit: 'Get my price',
   sending: 'Sending…',
   privacy: 'We only use your details to reply to this enquiry.',
@@ -122,7 +127,7 @@ export const faq = {
 
 export const finalCta = {
   title: 'Get your price today.',
-  lead: 'Two short steps. No obligation to book.',
+  lead: 'One short form. No obligation to book.',
   primary: 'Get my price',
   whatsapp: 'Ask on WhatsApp',
 };
