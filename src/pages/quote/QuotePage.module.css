@@ -1,5 +1,5 @@
-/* Brand B — conversion funnel. True black, white, a single red accent (#FF0000)
-   kept to actions, selected states and small details. Schibsted Grotesk. */
+/* Brand B — conversion funnel. Black, charcoal, white and soft greys only:
+   no colour accent. Primary actions are white on black. Schibsted Grotesk. */
 :global(:root) {
   --bg: #000;
   --surface: #121212;
@@ -7,9 +7,11 @@
   --line: #262626;
   --text: #fff;
   --muted: #9e9e9e;
-  --accent: #ff0000;
-  --accent-hover: #e00000;
-  --focus: #ff0000;
+  --accent: #ffffff;        /* primary action / selected */
+  --accent-hover: #e4e4e4;
+  --accent-ink: #0a0a0a;     /* text on --accent */
+  --soft: #6e6e6e;           /* small markers and quiet details */
+  --focus: #ffffff;
   --gutter: clamp(1rem, 4vw, 3rem);
   --max: 1240px;
 }
@@ -31,7 +33,7 @@
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
 .btnPrimary:active, .btnWa:active { transform: scale(0.98); }
-.btnPrimary { background: var(--accent); color: #fff; }
+.btnPrimary { background: var(--accent); color: var(--accent-ink); }
 .btnPrimary:hover { background: var(--accent-hover); }
 .btnPrimary:disabled { opacity: 0.6; cursor: progress; }
 .btnWa { background: transparent; color: var(--text); border-color: #363636; }
@@ -65,52 +67,26 @@
   padding: 0.7rem 0; border-bottom: 1px solid var(--line);
   font-size: 0.9rem; font-weight: 400; color: #d6d6d6; letter-spacing: 0.005em;
 }
-.heroPoints li::before { content: ''; flex: none; width: 0.75rem; height: 1px; background: var(--accent); }
+.heroPoints li::before { content: ''; flex: none; width: 0.75rem; height: 1px; background: var(--soft); }
 .heroActions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
-/* ---------- "What Dubai roads do…": editorial image + list ---------- */
-.threats, .trust, .faq { max-width: var(--max); margin: 0 auto; padding: clamp(4rem, 8vw, 6.5rem) var(--gutter) 0; }
-.threats { border-top: 1px solid var(--line); }
-.threatsTitle { max-width: 16ch; }
-.threatsBody {
-  margin-top: clamp(2rem, 4vw, 3.25rem);
-  display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: start;
-}
-.threatsImg { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; filter: saturate(0.85); }
-.threatList { border-top: 1px solid var(--line); }
-.threatList li {
-  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0.4rem 2rem; align-items: baseline;
-  padding: 1.35rem 0; border-bottom: 1px solid var(--line);
-}
-.threatList h3 { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; font-size: 1rem; letter-spacing: 0.005em; }
-.threatList h3::before { content: ''; flex: none; width: 0.75rem; height: 1px; background: var(--accent); }
-.threatList p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-.threatClose {
-  margin-top: 2.25rem; padding-left: 1.25rem; border-left: 1px solid var(--accent);
-  font-size: 1.05rem; line-height: 1.7; color: #d4d4d4; max-width: 50ch;
-}
-
-/* ---------- enquiry (after the coverage selector) ---------- */
-.quote { max-width: var(--max); margin: 0 auto; padding: clamp(4rem, 8vw, 6.5rem) var(--gutter) 0; scroll-margin-top: 1rem; }
-.quoteGrid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-.quoteLead { margin-top: 1rem; color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 40ch; }
-.coverageSummary { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; }
-.summaryLabel { color: var(--muted); font-size: 0.85rem; }
-.summaryPkg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.75rem; font-weight: 700; font-size: 1.1rem; }
-.summaryPkg span { color: var(--muted); font-weight: 400; font-size: 0.92rem; }
-.summaryAreas { color: #c4c4c4; font-size: 0.92rem; line-height: 1.65; max-width: 46ch; }
-.summaryLinks { margin-top: 0.35rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-.summaryLinks a, .summaryLinks button {
-  background: none; border: 0; padding: 0; color: var(--text); font-size: 0.9rem; font-weight: 500;
-  text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.3em;
-}
-.summaryLinks a:hover, .summaryLinks button:hover { color: var(--accent); }
-
+/* ---------- enquiry details panel (inside the coverage section) ---------- */
+.faq { max-width: var(--max); margin: 0 auto; padding: clamp(4rem, 8vw, 6.5rem) var(--gutter) 0; }
+.details { width: 100%; max-width: 760px; margin-top: 1.5rem; text-align: left; scroll-margin-top: 1rem; }
 .form {
   display: grid; gap: 1.15rem;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  background: rgb(10 10 10 / 0.72); border: 1px solid #333; border-radius: 6px;
   padding: clamp(1.4rem, 3vw, 2.25rem);
 }
+.formHead { display: grid; gap: 0.35rem; margin-bottom: 0.25rem; }
+.formTitle { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
+.formLead { color: var(--muted); font-size: 0.95rem; }
+.formFoot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+.textLink {
+  background: none; border: 0; padding: 0; color: #d0d0d0; font-size: 0.85rem; font-weight: 500;
+  text-decoration: underline; text-decoration-color: #555; text-underline-offset: 0.3em;
+}
+.textLink:hover { color: #fff; text-decoration-color: #fff; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
 .field { display: grid; gap: 0.45rem; }
 .label { font-size: 0.88rem; font-weight: 500; color: #dcdcdc; }
@@ -121,28 +97,18 @@
   transition: border-color 0.15s ease;
 }
 .control::placeholder { color: #666; }
-.control:focus { outline: none; border-color: var(--accent); }
-.control[aria-invalid='true'] { border-color: var(--accent); }
-.error { color: #ff6b6b; font-size: 0.86rem; }
+.control:focus { outline: none; border-color: #d8d8d8; }
+.control[aria-invalid='true'] { border-color: #8a8a8a; }
+.error { color: #e6e6e6; font-size: 0.86rem; }
+.error::before { content: '— '; color: var(--soft); }
 .submit { width: 100%; margin-top: 0.25rem; }
 .privacy { font-size: 0.8rem; color: var(--muted); }
 .sent {
   display: grid; gap: 1rem; justify-items: start; align-content: start;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: clamp(1.4rem, 3vw, 2.25rem);
+  background: rgb(10 10 10 / 0.72); border: 1px solid #333; border-radius: 6px; padding: clamp(1.4rem, 3vw, 2.25rem);
 }
 .sent h3 { font-weight: 700; font-size: 1.4rem; }
 .sent p { color: var(--muted); line-height: 1.65; }
-
-/* ---------- trust ---------- */
-.facts { margin-top: 2.25rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border-radius: 6px; }
-.facts div { padding: 1.5rem 1.4rem; }
-.facts div + div { border-left: 1px solid var(--line); }
-.facts dt { color: var(--muted); font-size: 0.88rem; }
-.facts dd { margin: 0.35rem 0 0; font-weight: 700; font-size: clamp(1.2rem, 2vw, 1.55rem); }
-.reviews { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.reviewSlot { border: 1px dashed #333; border-radius: 6px; padding: 1.4rem; min-height: 8rem; display: grid; align-content: space-between; gap: 1rem; }
-.reviewSlot p { font-weight: 600; color: #777; }
-.reviewSlot figcaption { color: #666; font-size: 0.86rem; }
 
 /* ---------- FAQ: quiet two-column ---------- */
 .faq { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; }
@@ -162,7 +128,7 @@
   border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
   transform: translateY(-70%) rotate(45deg); transition: transform 0.2s ease, border-color 0.2s ease;
 }
-.faqItem[open] summary::after { transform: translateY(-25%) rotate(225deg); border-color: var(--accent); }
+.faqItem[open] summary::after { transform: translateY(-25%) rotate(225deg); border-color: #fff; }
 .faqItem p { padding: 0 2.25rem 1.3rem 0; color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 62ch; }
 
 /* ---------- closing CTA ---------- */
@@ -185,31 +151,20 @@
 .mobileBar { display: none; }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1000px) {
-  .facts { grid-template-columns: 1fr 1fr; }
-  .facts div:nth-child(3) { border-left: 0; }
-  .facts div:nth-child(n + 3) { border-top: 1px solid var(--line); }
-}
 @media (max-width: 900px) {
-  .threatsBody { grid-template-columns: 1fr; }
-  .threatsImg { aspect-ratio: 16 / 10; }
-  .quoteGrid { grid-template-columns: 1fr; }
   .faq { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; align-items: start; }
-  .reviews { grid-template-columns: 1fr; }
-  .reviewSlot { min-height: 6rem; }
   .final { grid-template-columns: 1fr; }
   .finalImg { aspect-ratio: 16 / 10; }
 }
 @media (max-width: 600px) {
-  .threatList li { grid-template-columns: 1fr; }
   .row { grid-template-columns: 1fr; }
   .heroActions > *, .finalActions > * { flex: 1 1 100%; }
 }
-/* Sticky action bar on phones and tablets (hidden while the form or the
-   coverage selector is on screen) */
+/* Sticky action bar on phones and tablets (hidden while the coverage
+   selector, which holds the enquiry panel, is on screen) */
 @media (max-width: 860px) {
   .footer { padding-bottom: 6.5rem; }
   .mobileBar {

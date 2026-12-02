@@ -24,15 +24,12 @@ export const hero = {
   whatsappCta: 'Ask on WhatsApp',
 };
 
-// Enquiry form — sits directly after the coverage selector and sends the
-// selected coverage with the visitor's details.
+// Enquiry details panel — opens inside the coverage section when a quote CTA
+// is pressed and sends the selected coverage with the visitor's details.
 export const form = {
-  title: 'Request your quote',
-  lead: 'Tell us about the car. We reply with a fixed price for the coverage you chose.',
-  coverageLabel: 'Your coverage',
-  changeCoverage: 'Change coverage',
-  unsureCta: 'Not sure? Let us advise',
-  unsureText: 'Not sure yet. We will recommend coverage for your car.',
+  title: 'Your details',
+  lead: 'We reply with a fixed price for the coverage above.',
+  unsureCta: 'Not sure which coverage? Let us advise',
   submit: 'Get my price',
   sending: 'Sending…',
   privacy: 'We only use your details to reply to this enquiry.',
@@ -87,31 +84,6 @@ export const coverage = {
       areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'front-pillars', 'front-roof', 'doors', 'rockers', 'rear-quarters', 'trunk', 'rear-bumper'],
     },
   ],
-};
-
-export const threats = {
-  title: 'What Dubai roads do to unprotected paint',
-  items: [
-    { title: 'Stone chips', body: 'Gravel and debris on highways chip the front of the car first.' },
-    { title: 'Sand abrasion', body: 'Wind-blown sand dulls and marks exposed paint over time.' },
-    { title: 'Heat and UV', body: 'Strong sun fades paint and bakes contaminants into the clear coat.' },
-    { title: 'Bird droppings and sap', body: 'Acidic marks etch paint quickly in high temperatures.' },
-    { title: 'Car-wash swirls', body: 'Brushes and dirty cloths leave fine scratches in the finish.' },
-  ],
-  close: 'PPF is a clear, flexible film that takes this damage instead of your paint, and can be removed later without harming the factory finish.',
-};
-
-// PLACEHOLDERS ONLY — replace with real, verifiable facts or delete.
-export const trust = {
-  title: 'Why drivers choose us',
-  facts: [
-    { value: '[rating]', label: 'Google rating', tbc: true },
-    { value: '[number]', label: 'Cars protected', tbc: true },
-    { value: '[film brand]', label: 'Film we install', tbc: true },
-    { value: '[terms]', label: 'Warranty', tbc: true },
-  ],
-  reviewsNote: 'Customer reviews go here once real reviews are supplied.',
-  reviewSlots: 3,
 };
 
 export const faq = {

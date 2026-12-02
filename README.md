@@ -43,6 +43,10 @@ To replace the artwork with real renders, edit only `vehicleArt.js`: per view, s
 
 The enquiry carries `coverage` (package id, `custom` or `unsure`), `coverage_label` (e.g. "Track Pack (customised)") and `coverage_areas` (area names).
 
+Page 2 order: hero → coverage selector (the enquiry details panel opens inside it from any quote CTA, `#get-price`) → reviews → FAQ → closing CTA. Palette is neutral (black, charcoal, white, greys) with no colour accent.
+
+The reviews section (`ClientReviews.jsx` / `.module.css`) is copied from the live Wraptors Dubai site (`Wraptors Demo/src/components/ClientReviews.*` at origin/main `ec199b1`): same reviews, names, tags and layout. Its three red details are neutral here. Keep it in sync by hand if the live section changes.
+
 ## Forms
 
 Forms validate on the front end and show a success state, but **submissions are not sent anywhere yet**. Wire a backend in one place: `submitEnquiry()` in `src/shared/enquiry.js`. After submitting, visitors can continue on WhatsApp with their details prefilled.

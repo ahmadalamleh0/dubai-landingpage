@@ -77,8 +77,8 @@ export default function CoverageCar({ view, selected, hovered, onToggle, onHover
           <stop offset="1" stopColor="#7f8893" />
         </linearGradient>
         <linearGradient id={`${uid}-tail`} x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0" stopColor="#ff3b46" />
-          <stop offset="1" stopColor="#6a0910" />
+          <stop offset="0" stopColor="#6b1c22" />
+          <stop offset="1" stopColor="#2a0a0d" />
         </linearGradient>
         <radialGradient id={`${uid}-rim`}>
           <stop offset="0" stopColor="#3d4249" />

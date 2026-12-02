@@ -27,7 +27,7 @@ function Check() {
 // "Build your protection plan": packages → vehicle views → area grid → summary.
 // All of it reads one state (useCoveragePlan, owned by QuotePage), which the
 // enquiry form reads too.
-export default function CoverageSelector({ config, cov, onQuote }) {
+export default function CoverageSelector({ config, cov, onQuote, children }) {
   const twoViews = useMatch(TWO_VIEWS);
   const views = twoViews ? desktopViews : [mobileView];
   const [hovered, setHovered] = useState(null);
@@ -117,6 +117,8 @@ export default function CoverageSelector({ config, cov, onQuote }) {
             {config.cta}<span aria-hidden="true"> →</span>
           </button>
           <p className={s.note}>{config.placeholderNote}</p>
+          {/* Enquiry details panel (opened by the quote CTAs) */}
+          {children}
         </div>
       </div>
     </section>

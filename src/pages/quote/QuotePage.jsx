@@ -4,7 +4,8 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, finalCta, form as copy, hero, threats, trust } from './content.js';
+import { brand, coverage, faq, finalCta, form as copy, hero } from './content.js';
+import ClientReviews from './ClientReviews.jsx';
 import CoverageSelector from './CoverageSelector.jsx';
 import { useCoveragePlan } from './useCoveragePlan.js';
 import s from './QuotePage.module.css';
@@ -33,10 +34,13 @@ function WhatsAppLink({ location, className, text, children }) {
   );
 }
 
-function focusForm(location, params) {
-  track('cta_click', { location, ...params });
-  document.getElementById('get-price')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  window.setTimeout(() => document.getElementById(`${FORM_ID}-vehicle`)?.focus({ preventScroll: true }), 500);
+// Scroll to the enquiry details panel and focus its first field. The panel
+// may have just been opened, so give it a moment to render first.
+function goToForm() {
+  window.setTimeout(() => {
+    document.getElementById('get-price')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.setTimeout(() => document.getElementById(`${FORM_ID}-vehicle`)?.focus({ preventScroll: true }), 500);
+  }, 30);
 }
 
 function scrollToCoverage(e) {
@@ -45,13 +49,11 @@ function scrollToCoverage(e) {
   document.getElementById('coverage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// Single-step enquiry form. Coverage is chosen in the selector above (shared
-// `cov` state) and summarised here; the visitor only adds their details.
-function QuoteForm({ f, cov }) {
-  const unsure = cov.plan.pkg === 'unsure';
-
-  // Copy the selection into the enquiry once the visitor starts the form,
-  // and keep it in sync if they change the car afterwards.
+// Enquiry details. Opens inside the coverage section, under its summary and
+// CTA, when the visitor asks for a quote — the coverage is already shown right
+// above, so this panel only collects their details. Coverage comes from the
+// shared `cov` state and is copied into the enquiry once they start typing.
+function QuoteDetails({ f, cov }) {
   const started = Boolean(f.form.vehicle || f.form.name || f.form.phone);
   const areaKey = cov.selected.map((a) => a.id).join(',');
   useEffect(() => {
@@ -63,55 +65,40 @@ function QuoteForm({ f, cov }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [started, cov.formValue, cov.label, areaKey]);
 
-  return (
-    <div className={s.quoteGrid}>
-      <div className={s.quoteIntro}>
-        <h2 id="quote-title" className={s.h2}>{copy.title}</h2>
-        <p className={s.quoteLead}>{copy.lead}</p>
-
-        <div className={s.coverageSummary} aria-live="polite">
-          <p className={s.summaryLabel}>{copy.coverageLabel}</p>
-          {unsure ? (
-            <p className={s.summaryAreas}>{copy.unsureText}</p>
-          ) : (
-            <>
-              <p className={s.summaryPkg}>
-                {cov.label}
-                <span>{cov.selected.length} {cov.selected.length === 1 ? 'area' : 'areas'}</span>
-              </p>
-              {cov.selected.length > 0 && <p className={s.summaryAreas}>{cov.selected.map((a) => a.label).join(', ')}</p>}
-            </>
-          )}
-          <div className={s.summaryLinks}>
-            <a href="#coverage">{copy.changeCoverage}</a>
-            {!unsure && <button type="button" onClick={() => cov.selectPackage('unsure')}>{copy.unsureCta}</button>}
-          </div>
-        </div>
+  if (f.status === 'sent') {
+    return (
+      <div className={s.sent} role="status">
+        <h3>{copy.sentTitle}</h3>
+        <p>{copy.sentBody}</p>
+        <WhatsAppLink className={s.btnWa} location="form_success" text={enquiryWhatsAppText(brand.name, f.form, coverageText(f.form))}>
+          Send on WhatsApp
+        </WhatsAppLink>
       </div>
+    );
+  }
 
-      {f.status === 'sent' ? (
-        <div className={s.sent} role="status">
-          <h3>{copy.sentTitle}</h3>
-          <p>{copy.sentBody}</p>
-          <WhatsAppLink className={s.btnWa} location="form_success" text={enquiryWhatsAppText(brand.name, f.form, coverageText(f.form))}>
-            Send on WhatsApp
-          </WhatsAppLink>
-        </div>
-      ) : (
-        <form className={s.form} onSubmit={f.submit} noValidate data-form-id={FORM_ID}>
-          <Field s={s} formId={FORM_ID} field="vehicle" label="Car make and model" placeholder="e.g. Range Rover Sport, 2025" error={f.errors.vehicle} {...f.bind('vehicle')} />
-          <div className={s.row}>
-            <Field s={s} formId={FORM_ID} field="name" label="Name" autoComplete="name" error={f.errors.name} {...f.bind('name')} />
-            <Field s={s} formId={FORM_ID} field="phone" label="Mobile or WhatsApp" type="tel" inputMode="tel" autoComplete="tel" placeholder="+971" error={f.errors.phone} {...f.bind('phone')} />
-          </div>
-          <Field s={s} formId={FORM_ID} field="email" label="Email" optional type="email" autoComplete="email" error={f.errors.email} {...f.bind('email')} />
-          <button type="submit" className={`${s.btnPrimary} ${s.submit}`} disabled={f.status === 'sending'}>
-            {f.status === 'sending' ? copy.sending : copy.submit}
-          </button>
-          <p className={s.privacy}>{copy.privacy}</p>
-        </form>
-      )}
-    </div>
+  return (
+    <form className={s.form} onSubmit={f.submit} noValidate data-form-id={FORM_ID} aria-labelledby={`${FORM_ID}-title`}>
+      <div className={s.formHead}>
+        <h3 id={`${FORM_ID}-title`} className={s.formTitle}>{copy.title}</h3>
+        <p className={s.formLead}>{copy.lead}</p>
+      </div>
+      <Field s={s} formId={FORM_ID} field="vehicle" label="Car make and model" placeholder="e.g. Range Rover Sport, 2025" error={f.errors.vehicle} {...f.bind('vehicle')} />
+      <div className={s.row}>
+        <Field s={s} formId={FORM_ID} field="name" label="Name" autoComplete="name" error={f.errors.name} {...f.bind('name')} />
+        <Field s={s} formId={FORM_ID} field="phone" label="Mobile or WhatsApp" type="tel" inputMode="tel" autoComplete="tel" placeholder="+971" error={f.errors.phone} {...f.bind('phone')} />
+      </div>
+      <Field s={s} formId={FORM_ID} field="email" label="Email" optional type="email" autoComplete="email" error={f.errors.email} {...f.bind('email')} />
+      <button type="submit" className={`${s.btnPrimary} ${s.submit}`} disabled={f.status === 'sending'}>
+        {f.status === 'sending' ? copy.sending : copy.submit}
+      </button>
+      <div className={s.formFoot}>
+        <p className={s.privacy}>{copy.privacy}</p>
+        {cov.plan.pkg !== 'unsure' && (
+          <button type="button" className={s.textLink} onClick={() => cov.selectPackage('unsure')}>{copy.unsureCta}</button>
+        )}
+      </div>
+    </form>
   );
 }
 
@@ -120,6 +107,14 @@ export default function QuotePage() {
   const cov = useCoveragePlan(coverage); // shared by the selector and the form
   const formRef = useRef(null);
   const [formVisible, setFormVisible] = useState(true);
+  const [formOpen, setFormOpen] = useState(false);
+
+  // Every quote CTA opens the details panel inside the coverage section.
+  const openForm = (location, params) => {
+    track('cta_click', { location, ...params });
+    setFormOpen(true);
+    goToForm();
+  };
 
   // Mobile sticky bar hides while the form or the coverage selector (which
   // has its own CTA) is on screen.
@@ -138,7 +133,7 @@ export default function QuotePage() {
   // "Get a quote for this coverage": accept the selection, go to the form.
   const quoteCoverage = () => {
     cov.confirm();
-    focusForm('coverage_selector', { package: cov.formValue, area_count: cov.selected.length });
+    openForm('coverage_selector', { package: cov.formValue, area_count: cov.selected.length });
   };
 
   return (
@@ -165,49 +160,15 @@ export default function QuotePage() {
           </div>
         </section>
 
-        <section className={s.threats} aria-labelledby="threats-title">
-          <h2 id="threats-title" className={`${s.h2} ${s.threatsTitle}`}>{threats.title}</h2>
-          <div className={s.threatsBody}>
-            <Picture {...IMG.urusFront} className={s.threatsImg} sizes="(min-width: 900px) 36vw, 100vw" alt="Lamborghini Urus in the studio during paint protection film installation" />
-            <div>
-              <ul className={s.threatList}>
-                {threats.items.map((t) => (
-                  <li key={t.title}>
-                    <h3>{t.title}</h3>
-                    <p>{t.body}</p>
-                  </li>
-                ))}
-              </ul>
-              <p className={s.threatClose}>{threats.close}</p>
+        <CoverageSelector config={coverage} cov={cov} onQuote={quoteCoverage}>
+          {formOpen && (
+            <div id="get-price" className={s.details} ref={formRef}>
+              <QuoteDetails f={f} cov={cov} />
             </div>
-          </div>
-        </section>
+          )}
+        </CoverageSelector>
 
-        <CoverageSelector config={coverage} cov={cov} onQuote={quoteCoverage} />
-
-        <section id="get-price" className={s.quote} aria-labelledby="quote-title" ref={formRef}>
-          <QuoteForm f={f} cov={cov} />
-        </section>
-
-        <section className={s.trust} aria-labelledby="trust-title">
-          <h2 id="trust-title" className={s.h2}>{trust.title}</h2>
-          <dl className={s.facts}>
-            {trust.facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd data-tbc={tbc(fact.tbc)}>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className={s.reviews}>
-            {Array.from({ length: trust.reviewSlots }, (_, i) => (
-              <figure key={i} className={s.reviewSlot}>
-                <p>Customer review {i + 1}</p>
-                <figcaption>{trust.reviewsNote}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
+        <ClientReviews />
 
         <section className={s.faq} aria-labelledby="faq-title">
           <h2 id="faq-title" className={s.faqTitle}>{faq.title}</h2>
@@ -227,7 +188,7 @@ export default function QuotePage() {
             <h2 id="final-title" className={s.finalTitle}>{finalCta.title}</h2>
             <p className={s.muted}>{finalCta.lead}</p>
             <div className={s.finalActions}>
-              <button type="button" className={s.btnPrimary} onClick={() => focusForm('final')}>{finalCta.primary}</button>
+              <button type="button" className={s.btnPrimary} onClick={() => openForm('final')}>{finalCta.primary}</button>
               <WhatsAppLink className={s.btnWa} location="final">{finalCta.whatsapp}</WhatsAppLink>
             </div>
           </div>
@@ -242,7 +203,7 @@ export default function QuotePage() {
       </footer>
 
       <div className={`${s.mobileBar} ${formVisible ? s.mobileBarHidden : ''}`} inert={formVisible}>
-        <button type="button" className={s.btnPrimary} onClick={() => focusForm('mobile_bar')}>Get my price</button>
+        <button type="button" className={s.btnPrimary} onClick={() => openForm('mobile_bar')}>Get my price</button>
         <WhatsAppLink className={s.btnWa} location="mobile_bar">WhatsApp</WhatsAppLink>
       </div>
     </>
