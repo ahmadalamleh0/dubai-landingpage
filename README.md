@@ -30,18 +30,18 @@ Placeholders are commented `PLACEHOLDER` and render with a **dashed underline** 
 
 ## Page 2: coverage selector
 
-"Build your protection plan" lets visitors choose a package and toggle individual panels on a car.
+"Build your protection plan": package pills, two synced views of one car on desktop (front three-quarter + side profile; one large view below 900px), a grid of 13 coverage areas, summary, reset/clear and the quote CTA. The car views, the grid and the enquiry form all read one selection state.
 
 | What | Where |
 | --- | --- |
-| Packages and selectable areas (placeholder definitions) | `coverage` in `src/pages/quote/content.js` |
-| Car artwork (temporary SVG, top-down) | `src/pages/quote/vehicleArt.js` |
-| Selection logic, shared by the car, the summary and the form | `src/pages/quote/useCoveragePlan.js` |
-| Drawing + interaction / section layout | `CoverageCar.jsx` / `CoverageSelector.jsx` |
+| Areas (grid order) and package definitions — PLACEHOLDERS | `coverage` in `src/pages/quote/content.js` |
+| Vehicle artwork for both views (temporary layered SVG) | `src/pages/quote/vehicleArt.js` |
+| Selection logic | `src/pages/quote/useCoveragePlan.js` |
+| Drawing a view / section layout | `CoverageCar.jsx` / `CoverageSelector.jsx` |
 
-To replace the car with a real asset, edit only `vehicleArt.js`: put a top-down render in `image` and trace each area as a path in `areas` (same ids as `content.js`). The interaction, summary and form wiring stay as they are.
+To replace the artwork with real renders, edit only `vehicleArt.js`: per view, set `image` to the render and trace each area as a path in `areas` (same ids as `content.js`). An area that is not visible from an angle can be left out of that view.
 
-The enquiry then carries `coverage` (package id, `custom` or `unsure`), `coverage_label` (e.g. "Track Pack (customised)") and `coverage_areas` (list of area names).
+The enquiry carries `coverage` (package id, `custom` or `unsure`), `coverage_label` (e.g. "Track Pack (customised)") and `coverage_areas` (area names).
 
 ## Forms
 

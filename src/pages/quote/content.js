@@ -36,51 +36,50 @@ export const form = {
 };
 
 // Interactive coverage selector ("Build your protection plan").
-// `areas` = every selectable area. Each id must match a shape in
-// vehicleArt.js; an area without a shape still appears in the chip lists.
-// `packages` = PLACEHOLDER definitions — which areas each package includes
-// has NOT been confirmed by Wraptors. Edit the `areas` arrays when it is.
+// areas = every selectable area, in the order the grid shows them. Each id
+// must match shapes in vehicleArt.js (an area can be missing from a view if
+// it isn't visible from that angle — the grid button still works).
+// packages = PLACEHOLDER definitions — which areas each package includes
+// has NOT been confirmed by Wraptors. Edit their areas arrays when it is.
 // No prices here on purpose: the quote is per car.
 export const coverage = {
   eyebrow: 'Build your protection plan',
   title: 'Choose Your Coverage',
-  lead: 'Pick a package, then tap any panel on the car to add or remove it.',
-  hint: 'Select a panel to add or remove it',
+  lead: 'Choose a package, then add or remove individual areas on the car or in the list below.',
+  gridLabel: 'Select areas to protect',
   placeholderNote: 'Package contents are placeholders until final packages are confirmed.',
   cta: 'Get a quote for this coverage',
   defaultPackage: 'full-front',
   areas: [
-    { id: 'front-bumper', label: 'Front bumper' },
+    { id: 'front-bumper', label: 'Front Bumper' },
     { id: 'hood', label: 'Hood' },
-    { id: 'front-fenders', label: 'Front fenders' },
+    { id: 'fenders', label: 'Fenders' },
     { id: 'headlights', label: 'Headlights' },
     { id: 'mirrors', label: 'Mirrors' },
     { id: 'windshield', label: 'Windshield' },
-    { id: 'front-roof', label: 'Front roof' },
+    { id: 'front-pillars', label: 'Front Pillars' },
+    { id: 'front-roof', label: 'Front Roof' },
     { id: 'doors', label: 'Doors' },
-    { id: 'rockers', label: 'Lower rockers' },
-    { id: 'rear-quarters', label: 'Rear quarter panels' },
+    { id: 'rockers', label: 'Lower Rockers' },
+    { id: 'rear-quarters', label: 'Rear Quarter Panels' },
     { id: 'trunk', label: 'Trunk' },
-    { id: 'rear-bumper', label: 'Rear bumper' },
+    { id: 'rear-bumper', label: 'Rear Bumper' },
   ],
   packages: [
     {
       id: 'full-front',
       name: 'Full Front',
-      summary: 'The areas that take the most stone chips.',
-      areas: ['front-bumper', 'hood', 'front-fenders', 'headlights', 'mirrors'],
+      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors'],
     },
     {
       id: 'track-pack',
       name: 'Track Pack',
-      summary: 'Full Front plus the roof edge, rockers and rear quarters.',
-      areas: ['front-bumper', 'hood', 'front-fenders', 'headlights', 'mirrors', 'front-roof', 'rockers', 'rear-quarters'],
+      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'windshield', 'front-pillars', 'front-roof', 'rockers'],
     },
     {
       id: 'full-body',
       name: 'Full Body',
-      summary: 'Every painted panel on the car.',
-      areas: ['front-bumper', 'hood', 'front-fenders', 'headlights', 'mirrors', 'front-roof', 'doors', 'rockers', 'rear-quarters', 'trunk', 'rear-bumper'],
+      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'front-pillars', 'front-roof', 'doors', 'rockers', 'rear-quarters', 'trunk', 'rear-bumper'],
     },
   ],
 };

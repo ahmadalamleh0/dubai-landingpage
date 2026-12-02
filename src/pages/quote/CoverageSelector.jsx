@@ -1,33 +1,39 @@
 import { useEffect, useState } from 'react';
 import CoverageCar from './CoverageCar.jsx';
+import { desktopViews, mobileView } from './vehicleArt.js';
 import s from './CoverageSelector.module.css';
 
-const WIDE = '(min-width: 760px)';
+const TWO_VIEWS = '(min-width: 900px)';
 
-function useWide() {
-  const [wide, setWide] = useState(() => window.matchMedia(WIDE).matches);
+function useMatch(query) {
+  const [match, setMatch] = useState(() => window.matchMedia(query).matches);
   useEffect(() => {
-    const m = window.matchMedia(WIDE);
-    const onChange = (e) => setWide(e.matches);
+    const m = window.matchMedia(query);
+    const onChange = (e) => setMatch(e.matches);
     m.addEventListener('change', onChange);
     return () => m.removeEventListener('change', onChange);
-  }, []);
-  return wide;
+  }, [query]);
+  return match;
 }
 
-// "Build your protection plan": package picker + interactive car + summary.
-// State lives in useCoveragePlan (owned by QuotePage) so the enquiry form
-// sees exactly the same selection.
-export default function CoverageSelector({ config, cov, onQuote }) {
-  const wide = useWide();
-  const [preview, setPreview] = useState(null);
-  const labels = Object.fromEntries(config.areas.map((a) => [a.id, a.label]));
-  const count = cov.selected.length;
-  const activePkg = cov.plan.pkg && cov.plan.pkg !== 'unsure' ? cov.plan.pkg : null;
+function Check() {
+  return (
+    <svg className={s.check} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
-  const caption = preview
-    ? `${labels[preview]}: ${cov.plan.areas.includes(preview) ? 'protected' : 'not protected'}`
-    : config.hint;
+// "Build your protection plan": packages → vehicle views → area grid → summary.
+// All of it reads one state (useCoveragePlan, owned by QuotePage), which the
+// enquiry form reads too.
+export default function CoverageSelector({ config, cov, onQuote }) {
+  const twoViews = useMatch(TWO_VIEWS);
+  const views = twoViews ? desktopViews : [mobileView];
+  const [hovered, setHovered] = useState(null);
+  const count = cov.selected.length;
+  const activePkg = cov.plan.pkg && cov.plan.pkg !== 'unsure' && !cov.customised ? cov.plan.pkg : null;
+  const basePkg = cov.base?.id;
 
   return (
     <section id="coverage" className={s.section} aria-labelledby="coverage-title">
@@ -41,87 +47,75 @@ export default function CoverageSelector({ config, cov, onQuote }) {
         <div className={s.packages} role="radiogroup" aria-label="Coverage package">
           {config.packages.map((p) => {
             const on = activePkg === p.id;
+            const based = !on && basePkg === p.id && cov.customised;
             return (
               <button
                 key={p.id}
                 type="button"
                 role="radio"
                 aria-checked={on}
-                className={`${s.pkg} ${on ? s.pkgOn : ''}`}
+                className={`${s.pkg} ${on ? s.pkgOn : ''} ${based ? s.pkgBase : ''}`}
                 onClick={() => cov.selectPackage(p.id)}
               >
-                <span className={s.pkgName} data-tbc>{p.name}</span>
-                <span className={s.pkgSummary}>{p.summary}</span>
+                <span data-tbc>{p.name}</span>
               </button>
             );
           })}
         </div>
 
-        <div className={s.stage}>
-          <CoverageCar
-            selected={cov.plan.areas}
-            labels={labels}
-            onToggle={cov.toggleArea}
-            onPreview={setPreview}
-            landscape={wide}
-          />
-          <p className={s.caption} aria-hidden="true">{caption}</p>
+        <div className={`${s.stage} ${views.length > 1 ? s.stageTwo : ''}`}>
+          {views.map((v) => (
+            <CoverageCar
+              key={v}
+              view={v}
+              selected={cov.plan.areas}
+              hovered={hovered}
+              onToggle={cov.toggleArea}
+              onHover={setHovered}
+            />
+          ))}
         </div>
 
+        <div className={s.gridHead}>
+          <h3 className={s.gridLabel} id="coverage-areas-label">{config.gridLabel}</h3>
+        </div>
+        <ul className={s.grid} aria-labelledby="coverage-areas-label">
+          {config.areas.map((a) => {
+            const on = cov.plan.areas.includes(a.id);
+            return (
+              <li key={a.id}>
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  className={`${s.areaBtn} ${on ? s.areaBtnOn : ''} ${hovered === a.id ? s.areaBtnHover : ''}`}
+                  onClick={() => cov.toggleArea(a.id)}
+                  onPointerEnter={() => setHovered(a.id)}
+                  onPointerLeave={() => setHovered(null)}
+                  onFocus={() => setHovered(a.id)}
+                  onBlur={() => setHovered(null)}
+                >
+                  <span>{a.label}</span>
+                  <Check />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
         <div className={s.summary}>
-          <dl className={s.stats}>
-            <div>
-              <dt>Package</dt>
-              <dd>{cov.label}</dd>
-            </div>
-            <div>
-              <dt>Protected areas</dt>
-              <dd aria-live="polite">{count}</dd>
-            </div>
-          </dl>
-
-          <div className={s.chipsBlock}>
-            <h3 className={s.chipsTitle}>Selected areas</h3>
-            {count ? (
-              <ul className={s.chips}>
-                {cov.selected.map((a) => (
-                  <li key={a.id}>
-                    <button type="button" className={`${s.chip} ${s.chipOn}`} onClick={() => cov.toggleArea(a.id)} aria-label={`Remove ${a.label}`}>
-                      {a.label}<span className={s.chipIcon} aria-hidden="true">×</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className={s.empty}>No areas selected. Choose a package or tap a panel on the car.</p>
-            )}
-            {cov.unselected.length > 0 && (
-              <>
-                <h3 className={s.chipsTitle}>Add more</h3>
-                <ul className={s.chips}>
-                  {cov.unselected.map((a) => (
-                    <li key={a.id}>
-                      <button type="button" className={s.chip} onClick={() => cov.toggleArea(a.id)} aria-label={`Add ${a.label}`}>
-                        <span className={s.chipIcon} aria-hidden="true">+</span>{a.label}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </div>
-
-          <div className={s.actions}>
-            <div className={s.resets}>
-              <button type="button" className={s.textBtn} onClick={cov.resetToPackage} disabled={cov.base ? !cov.customised : false}>
-                {cov.base ? `Reset to ${cov.base.name}` : 'Reset to default'}
-              </button>
-              <button type="button" className={s.textBtn} onClick={cov.clearAll} disabled={!count}>Clear all</button>
-            </div>
-            <button type="button" className={s.cta} onClick={onQuote} disabled={!count}>
-              {config.cta}
+          <p className={s.status} aria-live="polite">
+            <strong>{cov.label}</strong>
+            <span className={s.statusCount}>{count} {count === 1 ? 'area' : 'areas'} protected</span>
+          </p>
+          <div className={s.resets}>
+            <button type="button" className={s.textBtn} onClick={cov.resetToPackage} disabled={cov.base ? !cov.customised : false}>
+              {cov.base ? `Reset to ${cov.base.name}` : 'Reset to default'}
             </button>
+            <button type="button" className={s.textBtn} onClick={cov.clearAll} disabled={!count}>Clear all</button>
           </div>
+          <button type="button" className={s.cta} onClick={onQuote} disabled={!count}>
+            {config.cta}<span aria-hidden="true"> →</span>
+          </button>
           <p className={s.note}>{config.placeholderNote}</p>
         </div>
       </div>
