@@ -120,7 +120,7 @@
 .bandImg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 
 /* ---------- sections ---------- */
-.threats, .steps, .trust, .faq { max-width: var(--max); margin: 0 auto; padding: clamp(4rem, 8vw, 6.5rem) var(--gutter) 0; }
+.threats, .trust, .faq { max-width: var(--max); margin: 0 auto; padding: clamp(4rem, 8vw, 6.5rem) var(--gutter) 0; }
 .threatList { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .threatList li { padding: 1.5rem 1.25rem 0 0; }
 .threatList li + li { padding-left: 1.25rem; border-left: 1px solid var(--line); }
@@ -129,13 +129,6 @@
 .threatClose { margin-top: 2.5rem; font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.4; max-width: 46ch; font-weight: 500; }
 
 
-.stepList { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; counter-reset: none; }
-.stepList li { padding-top: 1.25rem; border-top: 2px solid var(--line); }
-.stepList li:first-child { border-top-color: var(--amber); }
-.stepNum { display: block; font-weight: 900; font-size: 2.4rem; line-height: 1; color: #4a4a4a; margin-bottom: 1rem; }
-.stepList li:first-child .stepNum { color: var(--amber); }
-.stepList h3 { font-weight: 700; font-size: 1.15rem; }
-.stepList p { margin-top: 0.4rem; color: var(--muted); }
 
 .facts { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border-radius: 10px; }
 .facts div { padding: 1.75rem 1.5rem; }
@@ -184,7 +177,6 @@
 @media (max-width: 1000px) {
   .threatList { grid-template-columns: 1fr 1fr; }
   .threatList li, .threatList li + li { padding: 1.25rem 1rem 1.25rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
-  .stepList { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
   .facts { grid-template-columns: 1fr 1fr; }
   .facts div:nth-child(3) { border-left: 0; }
   .facts div:nth-child(n + 3) { border-top: 1px solid var(--line); }
@@ -201,7 +193,6 @@
   .band::-webkit-scrollbar { display: none; }
   .bandImg { scroll-snap-align: start; }
   .threatList { grid-template-columns: 1fr; }
-  .stepList { grid-template-columns: 1fr; }
   .choices { grid-template-columns: 1fr; }
   .finalActions > * { flex: 1 1 100%; }
 }

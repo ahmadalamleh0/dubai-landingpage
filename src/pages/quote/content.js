@@ -96,17 +96,6 @@ export const threats = {
   close: 'PPF is a clear, flexible film that takes this damage instead of your paint, and can be removed later without harming the factory finish.',
 };
 
-// A real sequence, so it is numbered.
-export const steps = {
-  title: 'From enquiry to collection',
-  items: [
-    { title: 'Send your car details', body: 'Use the form or WhatsApp. It takes under a minute.' },
-    { title: 'Get your fixed price', body: 'We confirm the coverage, film and price for your exact car.' },
-    { title: 'Book your installation', body: 'Choose a date that suits you and drop the car at the studio.' },
-    { title: 'Collect a protected car', body: 'We walk you through the finish and aftercare at handover.' },
-  ],
-};
-
 // PLACEHOLDERS ONLY — replace with real, verifiable facts or delete.
 export const trust = {
   title: 'Why drivers choose us',

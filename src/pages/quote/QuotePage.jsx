@@ -4,7 +4,7 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, finalCta, form as copy, hero, steps, threats, trust } from './content.js';
+import { brand, coverage, faq, finalCta, form as copy, hero, threats, trust } from './content.js';
 import CoverageSelector from './CoverageSelector.jsx';
 import { useCoveragePlan } from './useCoveragePlan.js';
 import s from './QuotePage.module.css';
@@ -211,19 +211,6 @@ export default function QuotePage() {
         </section>
 
         <CoverageSelector config={coverage} cov={cov} onQuote={quoteCoverage} />
-
-        <section className={s.steps} aria-labelledby="steps-title">
-          <h2 id="steps-title" className={s.h2}>{steps.title}</h2>
-          <ol className={s.stepList}>
-            {steps.items.map((st, i) => (
-              <li key={st.title}>
-                <span className={s.stepNum} aria-hidden="true">{i + 1}</span>
-                <h3>{st.title}</h3>
-                <p>{st.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
 
         <section className={s.trust} aria-labelledby="trust-title">
           <h2 id="trust-title" className={s.h2}>{trust.title}</h2>
