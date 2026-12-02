@@ -28,6 +28,21 @@ All copy, packages, prices and contact details live in one file per page:
 
 Placeholders are commented `PLACEHOLDER` and render with a **dashed underline** (`data-tbc` attribute). When real content arrives, replace the value and remove `data-tbc` from that element. Nothing in these files is a real price, warranty, review or specification.
 
+## Page 2: coverage selector
+
+"Build your protection plan" lets visitors choose a package and toggle individual panels on a car.
+
+| What | Where |
+| --- | --- |
+| Packages and selectable areas (placeholder definitions) | `coverage` in `src/pages/quote/content.js` |
+| Car artwork (temporary SVG, top-down) | `src/pages/quote/vehicleArt.js` |
+| Selection logic, shared by the car, the summary and the form | `src/pages/quote/useCoveragePlan.js` |
+| Drawing + interaction / section layout | `CoverageCar.jsx` / `CoverageSelector.jsx` |
+
+To replace the car with a real asset, edit only `vehicleArt.js`: put a top-down render in `image` and trace each area as a path in `areas` (same ids as `content.js`). The interaction, summary and form wiring stay as they are.
+
+The enquiry then carries `coverage` (package id, `custom` or `unsure`), `coverage_label` (e.g. "Track Pack (customised)") and `coverage_areas` (list of area names).
+
 ## Forms
 
 Forms validate on the front end and show a success state, but **submissions are not sent anywhere yet**. Wire a backend in one place: `submitEnquiry()` in `src/shared/enquiry.js`. After submitting, visitors can continue on WhatsApp with their details prefilled.

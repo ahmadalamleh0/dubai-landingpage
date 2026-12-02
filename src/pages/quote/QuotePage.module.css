@@ -23,21 +23,19 @@
 .h2 { font-weight: 800; font-size: clamp(1.9rem, 3.8vw, 3.1rem); line-height: 1.04; letter-spacing: -0.02em; max-width: 20ch; }
 .muted { color: var(--muted); }
 
-.btnPrimary, .btnWa, .btnOutline, .btnBack {
+.btnPrimary, .btnWa, .btnBack {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   min-height: 3.4rem; padding: 0 1.6rem; border-radius: 6px; border: 1px solid transparent;
   font-weight: 700; font-size: 1rem; text-decoration: none;
   transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
 }
-.btnPrimary:active, .btnWa:active, .btnOutline:active { transform: scale(0.98); }
+.btnPrimary:active, .btnWa:active { transform: scale(0.98); }
 .btnPrimary { background: var(--amber); color: #000; }
 .btnPrimary:hover { background: var(--amber-hover); }
 .btnPrimary:disabled { opacity: 0.6; cursor: progress; }
 .btnWa { background: transparent; color: var(--text); border-color: #3a3a3a; }
 .btnWa::before { content: ''; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #25d366; }
 .btnWa:hover { border-color: var(--text); }
-.btnOutline { background: transparent; color: var(--text); border-color: #3a3a3a; }
-.btnOutline:hover { border-color: var(--amber); color: var(--amber); }
 .btnBack { background: transparent; color: var(--muted); padding: 0 1rem; }
 .btnBack:hover { color: var(--text); }
 
@@ -96,6 +94,9 @@
 .control[aria-invalid='true'] { border-color: #ff6b57; }
 .error { color: #ff8f7f; font-size: 0.88rem; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.planAreas { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+.planEdit { color: var(--amber); font-weight: 600; text-underline-offset: 0.2em; }
+.planEdit:hover { color: var(--amber-hover); }
 .choice { position: relative; }
 .choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .choice span {
@@ -119,7 +120,7 @@
 .bandImg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 
 /* ---------- sections ---------- */
-.threats, .coverage, .steps, .trust, .faq { max-width: var(--max); margin: 0 auto; padding: clamp(4rem, 8vw, 6.5rem) var(--gutter) 0; }
+.threats, .steps, .trust, .faq { max-width: var(--max); margin: 0 auto; padding: clamp(4rem, 8vw, 6.5rem) var(--gutter) 0; }
 .threatList { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .threatList li { padding: 1.5rem 1.25rem 0 0; }
 .threatList li + li { padding-left: 1.25rem; border-left: 1px solid var(--line); }
@@ -127,17 +128,6 @@
 .threatList p { margin-top: 0.5rem; color: var(--muted); font-size: 0.97rem; }
 .threatClose { margin-top: 2.5rem; font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.4; max-width: 46ch; font-weight: 500; }
 
-.sectionHead { display: grid; gap: 1rem; }
-.sectionHead .muted { max-width: 48ch; }
-.optionList { margin-top: 2.5rem; border-top: 1px solid var(--line); }
-.option {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 1rem 2.5rem;
-  padding: 1.75rem 0; border-bottom: 1px solid var(--line);
-}
-.optionName { font-weight: 800; font-size: clamp(1.3rem, 2vw, 1.6rem); letter-spacing: -0.01em; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
-.optionNote { font-size: 0.78rem; font-weight: 700; color: #000; background: var(--amber); padding: 0.2rem 0.55rem; border-radius: 4px; letter-spacing: 0; }
-.optionMain .muted { margin-top: 0.35rem; max-width: 52ch; }
-.optionPrice { font-weight: 800; font-size: 1.3rem; white-space: nowrap; }
 
 .stepList { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; counter-reset: none; }
 .stepList li { padding-top: 1.25rem; border-top: 2px solid var(--line); }
@@ -201,8 +191,6 @@
 }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
-  .option { grid-template-columns: 1fr auto; }
-  .option .btnOutline { grid-column: 1 / -1; }
   .reviews { grid-template-columns: 1fr; }
   .reviewSlot { min-height: 6rem; }
   .final { grid-template-columns: 1fr; }

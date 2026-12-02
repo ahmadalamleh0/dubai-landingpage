@@ -1,0 +1,119 @@
+/* Coverage selector — uses Page 2 tokens (--amber, --line, --muted…) from QuotePage.module.css */
+
+.section {
+  margin-top: clamp(4rem, 8vw, 6.5rem);
+  background: #111;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+.inner { max-width: var(--max); margin: 0 auto; padding: clamp(3.5rem, 7vw, 5.5rem) var(--gutter); }
+
+.head { display: grid; gap: 0.75rem; max-width: 46rem; }
+.eyebrow { color: var(--amber); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.title { font-weight: 800; font-size: clamp(1.9rem, 3.8vw, 3.1rem); line-height: 1.04; letter-spacing: -0.02em; }
+.lead { color: var(--muted); max-width: 56ch; }
+
+/* ---------- package picker ---------- */
+.packages { margin-top: 2rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.pkg {
+  display: grid; gap: 0.3rem; align-content: start; text-align: left;
+  padding: 1rem 1.15rem; min-height: 3.4rem;
+  background: transparent; border: 1px solid #333; border-radius: 8px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.pkg:hover { border-color: #555; }
+.pkgOn, .pkgOn:hover { border-color: var(--amber); background: rgb(255 176 0 / 0.08); }
+.pkgName { font-weight: 800; font-size: 1.1rem; }
+.pkgOn .pkgName { color: var(--amber); }
+.pkgSummary { color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+
+/* ---------- studio stage ---------- */
+.stage {
+  margin-top: 1rem; border-radius: 14px; border: 1px solid #222;
+  padding: clamp(1rem, 3.5vw, 2.75rem) clamp(0.5rem, 3vw, 2.5rem) 1.25rem;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 46%, #2b2b2b 0%, #181818 55%, #0c0c0c 100%);
+  display: grid; justify-items: center;
+}
+.car { display: block; width: 100%; max-width: 1000px; height: auto; overflow: visible; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.caption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9rem; min-height: 1.4em; text-align: center; }
+
+/* SVG parts */
+.wheel { fill: #070707; stroke: #262626; }
+.body { fill: #1b1b1b; stroke: #3b3b3b; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.detail { fill: #121212; stroke: #303030; vector-effect: non-scaling-stroke; }
+.area { cursor: pointer; outline: none; }
+.panel {
+  fill: #252525; stroke: #4c4c4c; stroke-width: 1.2; vector-effect: non-scaling-stroke;
+  transition: fill 0.25s ease, stroke 0.25s ease, stroke-width 0.25s ease;
+}
+.area:hover .panel { fill: #2f2f2f; stroke: #8c8c8c; }
+.areaOn .panel { fill: rgb(255 176 0 / 0.17); stroke: var(--amber); stroke-width: 2; }
+.areaOn:hover .panel { fill: rgb(255 176 0 / 0.26); stroke: var(--amber-hover); }
+.area:focus-visible .panel { stroke: #fff; stroke-width: 2.5; }
+.hit { fill: none; stroke: transparent; stroke-width: 18; pointer-events: stroke; vector-effect: non-scaling-stroke; }
+
+/* ---------- summary ---------- */
+.summary {
+  margin-top: 1.5rem;
+  display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); gap: 1.5rem 3rem;
+  grid-template-areas: 'stats chips' 'actions actions' 'note note';
+}
+.stats { grid-area: stats; display: grid; gap: 1.25rem; align-content: start; }
+.stats dt { color: var(--muted); font-size: 0.88rem; }
+.stats dd { margin: 0.2rem 0 0; font-weight: 800; font-size: 1.35rem; line-height: 1.2; }
+.stats div + div dd { font-size: 2.6rem; line-height: 1; color: var(--amber); }
+
+.chipsBlock { grid-area: chips; display: grid; gap: 0.7rem; align-content: start; }
+.chipsTitle { font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+.chipsTitle + .chips + .chipsTitle, .empty + .chipsTitle { margin-top: 0.6rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  min-height: 2.5rem; padding: 0 0.95rem;
+  background: transparent; color: #bdbdbd; border: 1px dashed #444; border-radius: 999px;
+  font-weight: 600; font-size: 0.9rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.chip:hover { border-color: #777; color: #fff; }
+.chipOn { color: #fff; border: 1px solid var(--amber); background: rgb(255 176 0 / 0.1); }
+.chipOn:hover { border-color: var(--amber-hover); background: rgb(255 176 0 / 0.18); }
+.chipIcon { font-size: 1.05rem; line-height: 1; opacity: 0.75; }
+.empty { color: var(--muted); font-size: 0.95rem; }
+
+.actions {
+  grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;
+  padding-top: 1.5rem; border-top: 1px solid var(--line);
+}
+.resets { display: flex; gap: 1.5rem; }
+.textBtn {
+  background: none; border: 0; padding: 0.4rem 0; color: var(--muted); font-weight: 600; font-size: 0.95rem;
+  text-decoration: underline; text-underline-offset: 0.25em;
+}
+.textBtn:hover:not(:disabled) { color: #fff; }
+.textBtn:disabled { opacity: 0.35; cursor: default; text-decoration: none; }
+.cta {
+  min-height: 3.7rem; padding: 0 2.2rem; border: 0; border-radius: 6px;
+  background: var(--amber); color: #000;
+  font-weight: 800; font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.cta:hover:not(:disabled) { background: var(--amber-hover); }
+.cta:active:not(:disabled) { transform: scale(0.98); }
+.cta:disabled { opacity: 0.4; cursor: not-allowed; }
+.note { grid-area: note; color: #757575; font-size: 0.82rem; }
+
+/* ---------- phones: portrait car ---------- */
+@media (max-width: 759px) {
+  .packages { gap: 0.4rem; }
+  .pkg { padding: 0.8rem 0.6rem; text-align: center; justify-items: center; }
+  .pkgName { font-size: 0.98rem; }
+  .pkgSummary { display: none; }
+  .car { width: auto; height: min(66svh, 560px); max-width: 100%; }
+  .summary { grid-template-columns: 1fr; grid-template-areas: 'stats' 'chips' 'actions' 'note'; }
+  .stats { grid-template-columns: 1fr auto; align-items: end; }
+  .actions { flex-direction: column-reverse; align-items: stretch; }
+  .resets { justify-content: center; }
+  .cta { width: 100%; padding: 0 1rem; font-size: 0.92rem; letter-spacing: 0.02em; }
+}

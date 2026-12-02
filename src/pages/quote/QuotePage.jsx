@@ -5,12 +5,19 @@ import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { brand, coverage, faq, finalCta, form as copy, hero, steps, threats, trust } from './content.js';
+import CoverageSelector from './CoverageSelector.jsx';
+import { useCoveragePlan } from './useCoveragePlan.js';
 import s from './QuotePage.module.css';
 
 const PAGE_ID = 'ppf-funnel';
 const FORM_ID = 'funnel-quote';
-const optionName = (id) => coverage.options.find((o) => o.id === id)?.name || '';
 const tbc = (flag) => (flag ? true : undefined);
+
+function coverageText(form) {
+  if (!form.coverage_label) return '';
+  const areas = form.coverage_areas || [];
+  return areas.length ? `${form.coverage_label}: ${areas.join(', ')}` : form.coverage_label;
+}
 
 function WhatsAppLink({ location, className, text, children }) {
   return (
@@ -26,27 +33,58 @@ function WhatsAppLink({ location, className, text, children }) {
   );
 }
 
-function focusForm(location) {
-  track('cta_click', { location });
+function focusForm(location, params) {
+  track('cta_click', { location, ...params });
   document.getElementById('get-price')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   window.setTimeout(() => document.getElementById(`${FORM_ID}-vehicle`)?.focus({ preventScroll: true }), 500);
 }
 
 // Two-step form: the car first (low effort, builds commitment), contact second.
-function QuoteForm({ f }) {
+// Coverage comes from the shared coverage plan (`cov`), the same state the
+// interactive selector edits — choosing here updates the car and vice versa.
+function QuoteForm({ f, cov }) {
   const [step, setStep] = useState(1);
+  const [coverageError, setCoverageError] = useState('');
+  const choice = cov.plan.touched ? cov.formValue : '';
+
+  // Copy the plan into the enquiry fields once the visitor is filling the
+  // form, and keep it in sync if they change the car afterwards.
+  const started = Boolean(f.form.vehicle) || step === 2;
+  const areaKey = cov.selected.map((a) => a.id).join(',');
+  useEffect(() => {
+    if (!started || !cov.plan.touched) return;
+    f.set('coverage', cov.formValue);
+    f.set('coverage_label', cov.label);
+    f.set('coverage_areas', cov.selected.map((a) => a.label));
+    // f.set is recreated each render; the values below are what matter
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [started, cov.plan.touched, cov.formValue, cov.label, areaKey]);
+
+  const choose = (id) => {
+    setCoverageError('');
+    if (id !== 'custom') cov.selectPackage(id);
+  };
 
   const next = (e) => {
     e.preventDefault();
-    if (f.check(['vehicle', 'coverage'])) setStep(2);
+    const vehicleOk = f.check(['vehicle']);
+    const coverageOk = cov.plan.touched && (cov.plan.pkg === 'unsure' || cov.selected.length > 0);
+    setCoverageError(coverageOk ? '' : 'Choose a coverage option');
+    if (vehicleOk && coverageOk) setStep(2);
   };
+
+  const choices = [
+    ...coverage.packages.map((p) => ({ id: p.id, name: p.name })),
+    ...(choice === 'custom' ? [{ id: 'custom', name: cov.label }] : []),
+    { id: 'unsure', name: 'Not sure yet' },
+  ];
 
   if (f.status === 'sent') {
     return (
       <div className={s.sent} role="status">
         <h3>{copy.sentTitle}</h3>
         <p>{copy.sentBody}</p>
-        <WhatsAppLink className={s.btnWa} location="form_success" text={enquiryWhatsAppText(brand.name, f.form, optionName(f.form.coverage))}>
+        <WhatsAppLink className={s.btnWa} location="form_success" text={enquiryWhatsAppText(brand.name, f.form, coverageText(f.form))}>
           Send on WhatsApp
         </WhatsAppLink>
       </div>
@@ -65,17 +103,23 @@ function QuoteForm({ f }) {
         <fieldset className={s.fieldset}>
           <legend className={s.legend}>{copy.step1}</legend>
           <Field s={s} formId={FORM_ID} field="vehicle" label="Make and model" placeholder="e.g. Range Rover Sport, 2025" error={f.errors.vehicle} {...f.bind('vehicle')} />
-          <div className={s.field} role="radiogroup" aria-labelledby={`${FORM_ID}-coverage-label`} aria-describedby={f.errors.coverage ? `${FORM_ID}-coverage-error` : undefined}>
+          <div className={s.field} role="radiogroup" aria-labelledby={`${FORM_ID}-coverage-label`} aria-describedby={coverageError ? `${FORM_ID}-coverage-error` : undefined}>
             <span className={s.label} id={`${FORM_ID}-coverage-label`}>Coverage</span>
             <div className={s.choices}>
-              {[...coverage.options, { id: 'unsure', name: 'Not sure yet' }].map((o) => (
+              {choices.map((o) => (
                 <label key={o.id} className={s.choice}>
-                  <input type="radio" name="coverage" value={o.id} checked={f.form.coverage === o.id} onChange={() => f.set('coverage', o.id)} />
+                  <input type="radio" name="coverage" value={o.id} checked={choice === o.id} onChange={() => choose(o.id)} />
                   <span>{o.name}</span>
                 </label>
               ))}
             </div>
-            {f.errors.coverage && <p className={s.error} id={`${FORM_ID}-coverage-error`}>{f.errors.coverage}</p>}
+            {cov.plan.touched && cov.selected.length > 0 && (
+              <p className={s.planAreas}>
+                {cov.selected.length} {cov.selected.length === 1 ? 'area' : 'areas'}: {cov.selected.map((a) => a.label).join(', ')}.{' '}
+                <a href="#coverage" className={s.planEdit}>Adjust on the car</a>
+              </p>
+            )}
+            {coverageError && <p className={s.error} id={`${FORM_ID}-coverage-error`}>{coverageError}</p>}
           </div>
           <button type="submit" className={s.btnPrimary}>{copy.next}</button>
         </fieldset>
@@ -99,22 +143,29 @@ function QuoteForm({ f }) {
 }
 
 export default function QuotePage() {
-  const f = useEnquiryForm({ pageId: PAGE_ID, formId: FORM_ID, required: ['name', 'phone', 'vehicle', 'coverage'] });
+  const f = useEnquiryForm({ pageId: PAGE_ID, formId: FORM_ID, required: ['name', 'phone', 'vehicle'] });
+  const cov = useCoveragePlan(coverage); // shared by the selector and the form
   const formRef = useRef(null);
   const [formVisible, setFormVisible] = useState(true);
 
-  // Mobile sticky bar hides while the form itself is on screen.
+  // Mobile sticky bar hides while the form or the coverage selector (which
+  // has its own CTA) is on screen.
   useEffect(() => {
-    const el = formRef.current;
-    if (!el || !('IntersectionObserver' in window)) return undefined;
-    const io = new IntersectionObserver(([entry]) => setFormVisible(entry.isIntersecting), { threshold: 0.15 });
-    io.observe(el);
+    const targets = [formRef.current, document.getElementById('coverage')].filter(Boolean);
+    if (!targets.length || !('IntersectionObserver' in window)) return undefined;
+    const visible = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      setFormVisible(visible.size > 0);
+    }, { threshold: 0.15 });
+    targets.forEach((t) => io.observe(t));
     return () => io.disconnect();
   }, []);
 
-  const pickCoverage = (id) => {
-    f.set('coverage', id);
-    focusForm(`coverage_${id}`);
+  // "Get a quote for this coverage": accept the selection, go to the form.
+  const quoteCoverage = () => {
+    cov.confirm();
+    focusForm('coverage_selector', { package: cov.formValue, area_count: cov.selected.length });
   };
 
   return (
@@ -136,7 +187,7 @@ export default function QuotePage() {
             </ul>
           </div>
           <div id="get-price" className={s.formCard} ref={formRef}>
-            <QuoteForm f={f} />
+            <QuoteForm f={f} cov={cov} />
           </div>
         </section>
 
@@ -159,29 +210,7 @@ export default function QuotePage() {
           <p className={s.threatClose}>{threats.close}</p>
         </section>
 
-        <section className={s.coverage} aria-labelledby="coverage-title">
-          <div className={s.sectionHead}>
-            <h2 id="coverage-title" className={s.h2}>{coverage.title}</h2>
-            <p className={s.muted}>{coverage.lead}</p>
-          </div>
-          <ul className={s.optionList}>
-            {coverage.options.map((o) => (
-              <li key={o.id} className={s.option}>
-                <div className={s.optionMain}>
-                  <h3 className={s.optionName}>
-                    <span data-tbc>{o.name}</span>
-                    {o.note && <span className={s.optionNote} data-tbc={tbc(o.noteTbc)}>{o.note}</span>}
-                  </h3>
-                  <p className={s.muted}>{o.covers}</p>
-                </div>
-                <p className={s.optionPrice} data-tbc>{o.price}</p>
-                <button type="button" className={s.btnOutline} onClick={() => pickCoverage(o.id)}>
-                  {coverage.cta}<span className="sr-only">: {o.name}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <CoverageSelector config={coverage} cov={cov} onQuote={quoteCoverage} />
 
         <section className={s.steps} aria-labelledby="steps-title">
           <h2 id="steps-title" className={s.h2}>{steps.title}</h2>
