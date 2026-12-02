@@ -1,0 +1,37 @@
+// Responsive image from the pre-sized WebP set in /public/img
+// (<name>-<width>.webp). `priority` is for the one above-the-fold image.
+export default function Picture({ name, widths, w, h, alt, sizes = '100vw', priority = false, className }) {
+  const srcSet = widths.map((x) => `/img/${name}-${x}.webp ${x}w`).join(', ');
+  return (
+    <img
+      className={className}
+      src={`/img/${name}-${widths[widths.length - 1]}.webp`}
+      srcSet={srcSet}
+      sizes={sizes}
+      width={w}
+      height={h}
+      alt={alt}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+      decoding="async"
+    />
+  );
+}
+
+// Catalogue of the processed images: widths available + intrinsic size of the largest.
+export const IMG = {
+  yellowF8: { name: 'yellow-f8-studio', widths: [480, 800, 1080], w: 1080, h: 1439 },
+  yellowInstall: { name: 'yellow-install', widths: [480, 800, 1200], w: 1200, h: 1596 },
+  yellowHood: { name: 'yellow-hood', widths: [480, 800, 1080], w: 1080, h: 1445 },
+  yellowFront: { name: 'yellow-front', widths: [480, 800, 1080], w: 1080, h: 1439 },
+  waterBeading: { name: 'water-beading', widths: [480, 800, 1200], w: 1200, h: 1500 },
+  urusFront: { name: 'urus-front-film', widths: [480, 800, 1200], w: 1200, h: 1513 },
+  urusHands: { name: 'urus-install-hands', widths: [480, 800, 1200], w: 1200, h: 1508 },
+  bmwInstall: { name: 'bmw-hood-install', widths: [480, 800, 1080], w: 1080, h: 2025 },
+  gwagon: { name: 'gwagon-studio', widths: [480, 800, 1098], w: 1098, h: 2048 },
+  ferrariNose: { name: 'white-ferrari-nose', widths: [480, 800, 1080], w: 1080, h: 1439 },
+  ferrariWheel: { name: 'white-ferrari-wheel', widths: [480, 800, 1080], w: 1080, h: 1436 },
+  bentayga: { name: 'bentayga-front', widths: [480, 800, 1080], w: 1080, h: 1439 },
+  carbon: { name: 'carbon-detail', widths: [480, 800, 1080], w: 1080, h: 1920 },
+  gtrWide: { name: 'gtr-studio-wide', widths: [800, 1280], w: 1280, h: 528 },
+};
