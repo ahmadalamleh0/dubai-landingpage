@@ -4,19 +4,20 @@
 .section { max-width: var(--max); margin: 0 auto; padding: clamp(3.5rem, 7vw, 5.5rem) var(--gutter) 0; }
 
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; }
-.title { font-weight: 750; font-size: clamp(1.7rem, 3.1vw, 2.5rem); line-height: 1.08; letter-spacing: -0.018em; }
+.title { font-weight: 600; font-size: clamp(1.7rem, 3.1vw, 2.5rem); line-height: 1.1; letter-spacing: -0.03em; }
 .lead { color: var(--muted); font-size: 0.95rem; }
 
 /* ---------- boxes ---------- */
 .grid { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
 .box {
   position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden;
-  padding: 0; border: 1px solid #262626; border-radius: 6px; background: #0d0d0d;
+  padding: 0; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 26px; background: #0d0d0d;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 14px 34px rgb(0 0 0 / 0.55);
   text-align: left; isolation: isolate;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .box:hover { border-color: #5a5a5a; }
-.boxOn, .boxOn:hover { border-color: #fff; }
+.boxOn, .boxOn:hover { border-color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 0 0 1px #fff, 0 14px 34px rgb(0 0 0 / 0.55); }
 .box:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 .photo, .swatch { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
@@ -26,9 +27,9 @@
   background: linear-gradient(90deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0) 70%);
 }
 
-.label { position: absolute; left: 1rem; top: 1rem; display: grid; gap: 0.15rem; }
-.series { color: rgb(255 255 255 / 0.65); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.02em; }
-.name { color: #fff; font-size: 1.15rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.005em; }
+.label { position: absolute; left: 1.2rem; top: 1.2rem; display: grid; gap: 0.2rem; }
+.series { color: rgb(255 255 255 / 0.6); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; }
+.name { color: #fff; font-size: 1.2rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
 
 /* ---------- placeholder swatches (replaced by photos) ---------- */
 .clear {
@@ -59,7 +60,7 @@
   display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 1.25rem 3rem; align-items: start;
 }
 .detailSeries { color: var(--muted); font-size: 0.85rem; }
-.detailName { margin-top: 0.2rem; font-weight: 700; font-size: 1.4rem; letter-spacing: -0.01em; }
+.detailName { margin-top: 0.2rem; font-weight: 600; font-size: 1.5rem; letter-spacing: -0.025em; }
 .detailText { margin-top: 0.6rem; color: #c8c8c8; font-size: 0.98rem; line-height: 1.7; max-width: 52ch; }
 .specs { display: grid; border-top: 1px solid var(--line); }
 .specs li { padding: 0.75rem 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; color: #e0e0e0; }

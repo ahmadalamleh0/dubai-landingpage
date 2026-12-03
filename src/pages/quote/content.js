@@ -12,6 +12,20 @@ export const brand = {
   address: 'Studio address, Dubai', // PLACEHOLDER
 };
 
+// Floating glass header: menu (section links), wordmark, quote pill.
+// Mobile dock: Call + Text us (WhatsApp).
+export const header = {
+  cta: 'Get a quote', // opens the enquiry panel in the coverage section
+  links: [
+    { label: 'Film finishes', href: '#films' },
+    { label: 'Build your coverage', href: '#coverage' },
+    { label: 'Reviews', href: '#reviews' },
+    { label: 'Questions', href: '#faq' },
+  ],
+  dockCall: 'Call',
+  dockText: 'Text us',
+};
+
 export const hero = {
   title: 'Paint Protection Film',
   lead: 'We are passionate about protecting and enhancing the appearance of your vehicle. Our team of technicians is dedicated to providing quality Paint Protection Film (PPF) services that shield your car from the rigors of the road, ensuring it remains in showroom condition for years to come. Whether you own a luxury car, sports vehicle, or a daily driver, our PPF solutions are tailored to meet your unique needs and preferences.',

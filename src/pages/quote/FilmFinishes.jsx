@@ -15,7 +15,7 @@ export default function FilmFinishes({ config }) {
   };
 
   return (
-    <section className={s.section} aria-labelledby="films-title">
+    <section id="films" className={s.section} aria-labelledby="films-title">
       <div className={s.head}>
         <h2 id="films-title" className={s.title}>{config.title}</h2>
         <p className={s.lead}>{config.lead}</p>

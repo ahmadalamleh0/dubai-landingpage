@@ -4,7 +4,7 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, films, finalCta, form as copy, hero } from './content.js';
+import { brand, coverage, faq, films, finalCta, form as copy, header, hero } from './content.js';
 import ClientReviews from './ClientReviews.jsx';
 import FilmFinishes from './FilmFinishes.jsx';
 import CoverageSelector from './CoverageSelector.jsx';
@@ -103,11 +103,60 @@ function QuoteDetails({ f, cov }) {
   );
 }
 
+// Floating glass header: round menu button (section links), wordmark centred,
+// quote pill on the right.
+function SiteHeader({ onQuote }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    const onDown = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown);
+    };
+  }, [open]);
+
+  return (
+    <header className={s.header} ref={ref}>
+      <div className={s.capsule}>
+        <button
+          type="button"
+          className={`${s.menuBtn} ${open ? s.menuOpen : ''}`}
+          aria-expanded={open}
+          aria-controls="site-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span className={s.menuIcon} aria-hidden="true" />
+        </button>
+        <a href="#top" className={s.logo}><span data-tbc>{brand.name}</span></a>
+        <button type="button" className={`${s.btnPrimary} ${s.headerCta}`} onClick={() => { setOpen(false); onQuote(); }}>
+          {header.cta}
+        </button>
+      </div>
+      {open && (
+        <nav id="site-menu" className={s.menu} aria-label="Page sections">
+          <ul>
+            {header.links.map((l) => (
+              <li key={l.href}><a href={l.href} onClick={() => setOpen(false)}>{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
+  );
+}
+
 export default function QuotePage() {
   const f = useEnquiryForm({ pageId: PAGE_ID, formId: FORM_ID, required: ['name', 'phone', 'vehicle'] });
   const cov = useCoveragePlan(coverage); // shared by the selector and the form
   const formRef = useRef(null);
-  const [formVisible, setFormVisible] = useState(true);
+  const [formVisible, setFormVisible] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
 
   // Every quote CTA opens the details panel inside the coverage section.
@@ -117,19 +166,15 @@ export default function QuotePage() {
     goToForm();
   };
 
-  // Mobile sticky bar hides while the form or the coverage selector (which
-  // has its own CTA) is on screen.
+  // The mobile Call / Text us dock stays on screen, except while the enquiry
+  // panel is visible (so it never covers the fields or the keyboard).
   useEffect(() => {
-    const targets = [formRef.current, document.getElementById('coverage')].filter(Boolean);
-    if (!targets.length || !('IntersectionObserver' in window)) return undefined;
-    const visible = new Set();
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-      setFormVisible(visible.size > 0);
-    }, { threshold: 0.15 });
-    targets.forEach((t) => io.observe(t));
+    const el = formRef.current;
+    if (!el || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(([entry]) => setFormVisible(entry.isIntersecting), { threshold: 0.1 });
+    io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [formOpen]);
 
   // "Get a quote for this coverage": accept the selection, go to the form.
   const quoteCoverage = () => {
@@ -139,21 +184,24 @@ export default function QuotePage() {
 
   return (
     <>
-      <header className={s.header}>
-        <span className={s.wordmark} data-tbc>{brand.name}</span>
-        <WhatsAppLink className={s.headerWa} location="header">WhatsApp us</WhatsAppLink>
-      </header>
+      <SiteHeader onQuote={() => openForm('header')} />
 
-      <main>
+      <main id="top">
         <section className={s.hero} aria-labelledby="hero-title">
           <h1 id="hero-title" className={s.heroTitle}>{hero.title}</h1>
           <div className={s.heroSide}>
             <p className={s.heroLead}>{hero.lead}</p>
-            <ul className={s.heroPoints}>
-              {hero.points.map((p) => (
-                <li key={p.text}><span data-tbc={tbc(p.tbc)}>{p.text}</span></li>
+            {/* Glass card: first point bold, the rest muted */}
+            <p className={s.heroCard}>
+              {hero.points.map((p, i) => (
+                <span key={p.text}>
+                  {i === 0
+                    ? <strong data-tbc={tbc(p.tbc)}>{p.text}.</strong>
+                    : <span data-tbc={tbc(p.tbc)}>{p.text}.</span>}
+                  {i < hero.points.length - 1 ? ' ' : ''}
+                </span>
               ))}
-            </ul>
+            </p>
             <div className={s.heroActions}>
               <a href="#coverage" className={s.btnPrimary} onClick={scrollToCoverage}>{hero.primaryCta}</a>
               <WhatsAppLink className={s.btnWa} location="hero">{hero.whatsappCta}</WhatsAppLink>
@@ -171,9 +219,11 @@ export default function QuotePage() {
           )}
         </CoverageSelector>
 
-        <ClientReviews />
+        <div id="reviews" className={s.anchor}>
+          <ClientReviews />
+        </div>
 
-        <section className={s.faq} aria-labelledby="faq-title">
+        <section id="faq" className={`${s.faq} ${s.anchor}`} aria-labelledby="faq-title">
           <h2 id="faq-title" className={s.faqTitle}>{faq.title}</h2>
           <div className={s.faqList}>
             {faq.items.map((item) => (
@@ -205,9 +255,10 @@ export default function QuotePage() {
         <span>© {new Date().getFullYear()} {brand.name}</span>
       </footer>
 
-      <div className={`${s.mobileBar} ${formVisible ? s.mobileBarHidden : ''}`} inert={formVisible}>
-        <button type="button" className={s.btnPrimary} onClick={() => openForm('mobile_bar')}>Get my price</button>
-        <WhatsAppLink className={s.btnWa} location="mobile_bar">WhatsApp</WhatsAppLink>
+      {/* Mobile / tablet floating dock */}
+      <div className={`${s.dock} ${formVisible ? s.dockHidden : ''}`} inert={formVisible}>
+        <a href={brand.phoneHref} className={s.btnWa} onClick={() => track('call_click', { location: 'dock' })}>{header.dockCall}</a>
+        <WhatsAppLink className={s.btnPrimary} location="dock">{header.dockText}</WhatsAppLink>
       </div>
     </>
   );
