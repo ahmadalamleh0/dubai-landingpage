@@ -107,7 +107,7 @@ export default function CoverageCar({ view, selected, hovered = null, onToggle =
       </defs>
 
       {art.image ? (
-        <image href={art.image.href} x={art.image.x ?? X} y={art.image.y ?? Y} width={art.image.width ?? W} height={art.image.height ?? H} preserveAspectRatio="xMidYMid slice" />
+        <image href={art.image.href} x={art.image.x ?? X} y={art.image.y ?? Y} width={art.image.width ?? W} height={art.image.height ?? H} preserveAspectRatio="none" />
       ) : (
         <>
           {/* floor reflection */}

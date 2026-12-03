@@ -113,9 +113,12 @@
 /* ---------- photo view ---------- */
 /* Light-background photo presented as a framed image with rounded corners. */
 .photoCar { max-width: 1240px; clip-path: inset(0 round 28px); }
-.photoCar .areaOn .overlay { fill: rgb(255 255 255 / 0.22); stroke: rgb(255 255 255 / 0.95); stroke-width: 1.3; }
-.photoCar .areaHover .overlay { fill: rgb(255 255 255 / 0.12); stroke: rgb(255 255 255 / 0.8); }
-.photoCar .areaOn.areaHover .overlay { fill: rgb(255 255 255 / 0.32); }
+/* Selected: soft neutral tint like a sheen on the paint + hairline edge.
+   Unselected panels draw nothing over the photo. */
+.photoCar .overlay { stroke-width: 0.8; transition: fill 0.3s ease, stroke 0.3s ease; }
+.photoCar .areaOn .overlay { fill: rgb(255 255 255 / 0.16); stroke: rgb(255 255 255 / 0.5); }
+.photoCar .areaHover .overlay { fill: rgb(255 255 255 / 0.07); stroke: rgb(255 255 255 / 0.35); }
+.photoCar .areaOn.areaHover .overlay { fill: rgb(255 255 255 / 0.22); stroke: rgb(255 255 255 / 0.6); }
 @media (max-width: 599px) {
   .photoCar { clip-path: inset(0 round 18px); }
 }
