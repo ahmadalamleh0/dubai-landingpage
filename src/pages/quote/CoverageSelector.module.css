@@ -8,10 +8,7 @@
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 1rem;
-  /* studio: soft overhead light, falling off to a dark floor */
-  background:
-    radial-gradient(ellipse 70% 45% at 50% 42%, rgb(255 255 255 / 0.07), transparent 70%),
-    linear-gradient(180deg, #23262b 0%, #191b1f 48%, #0f1012 72%, #0b0b0c 100%);
+  background: #000;
 }
 .inner { max-width: 1320px; margin: 0 auto; padding: clamp(3.5rem, 7vw, 5.5rem) var(--gutter) clamp(3rem, 6vw, 4.5rem); }
 

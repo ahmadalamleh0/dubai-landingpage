@@ -13,8 +13,8 @@ export const brand = {
 };
 
 export const hero = {
-  title: 'Protect your paint before the next stone hits it.',
-  lead: 'Paint protection film for cars in Dubai. Tell us your car and the coverage you want, and we send you a fixed price.',
+  title: 'Paint Protection Film',
+  lead: 'We are passionate about protecting and enhancing the appearance of your vehicle. Our team of technicians is dedicated to providing quality Paint Protection Film (PPF) services that shield your car from the rigors of the road, ensuring it remains in showroom condition for years to come. Whether you own a luxury car, sports vehicle, or a daily driver, our PPF solutions are tailored to meet your unique needs and preferences.',
   points: [
     { text: 'Fixed price before you book' },
     { text: 'Reply within [time]', tbc: true }, // PLACEHOLDER — confirm response time

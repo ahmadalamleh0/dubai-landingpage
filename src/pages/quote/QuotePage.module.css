@@ -57,10 +57,10 @@
 /* ---------- hero: headline left, quiet supporting column right ---------- */
 .hero {
   max-width: var(--max); margin: 0 auto; padding: clamp(2.5rem, 7vw, 6rem) var(--gutter) clamp(3.5rem, 7vw, 6rem);
-  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: clamp(2rem, 6vw, 6rem); align-items: end;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end;
 }
 .heroTitle { font-weight: 900; font-size: clamp(2.5rem, 5.6vw, 5.1rem); line-height: 0.98; letter-spacing: -0.035em; max-width: 14ch; text-wrap: balance; }
-.heroLead { font-size: 1rem; line-height: 1.7; color: #bcbcbc; max-width: 40ch; }
+.heroLead { font-size: 1rem; line-height: 1.7; color: #bcbcbc; max-width: 54ch; }
 .heroPoints { margin-top: 1.5rem; border-top: 1px solid var(--line); }
 .heroPoints li {
   display: flex; align-items: center; gap: 0.85rem;
