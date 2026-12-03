@@ -45,7 +45,7 @@ The enquiry carries `coverage` (package id, `custom` or `unsure`), `coverage_lab
 
 Page 2 order: hero → coverage selector (the enquiry details panel opens inside it from any quote CTA, `#get-price`) → reviews → FAQ → closing CTA. Palette is neutral (black, charcoal, white, greys) with no colour accent.
 
-The reviews section (`ClientReviews.jsx` / `.module.css`) is copied from the live Wraptors Dubai site (`Wraptors Demo/src/components/ClientReviews.*` at origin/main `ec199b1`): same reviews, names, tags and layout. Its three red details are neutral here. Keep it in sync by hand if the live section changes.
+The reviews section (`ClientReviews.jsx` / `.module.css`) reuses the live Wraptors Dubai site's section design (`Wraptors Demo`, origin/main `ec199b1`) with the four Wraptors Dubai Google reviews supplied by the client (same set as Wraptors Demo commit `ff1b09c`). Owner replies and rating-only reviews are not shown; its red details are neutral here.
 
 ## Forms
 
