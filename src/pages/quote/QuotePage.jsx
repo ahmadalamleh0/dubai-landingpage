@@ -210,12 +210,11 @@ export default function QuotePage() {
               <GoogleG />
               <span className={s.stars} aria-hidden="true">
                 {Array.from({ length: 5 }, (_, i) => (
-                  <svg key={i} viewBox="0 0 20 20" width="15" height="15" focusable="false">
+                  <svg key={i} viewBox="0 0 20 20" width="18" height="18" focusable="false">
                     <path d="M10 1.6l2.47 5.3 5.8.68-4.29 3.96 1.14 5.73L10 14.4l-5.12 2.87 1.14-5.73L1.73 7.58l5.8-.68z" fill="currentColor" />
                   </svg>
                 ))}
               </span>
-              <span className={s.badgeText} aria-hidden="true">{hero.badge}</span>
             </p>
             <div className={s.heroActions}>
               <a href="#coverage" className={s.btnPrimary} onClick={scrollToCoverage}>{hero.primaryCta}</a>

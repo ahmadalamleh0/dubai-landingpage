@@ -29,9 +29,8 @@ export const header = {
 export const hero = {
   title: 'PAINT PROTECTION FILM',
   lead: 'Limited Time offer available on our Clear Bra & Paint Protection Film',
-  // Google badge under the offer line (Google "G" + five stars + text)
-  badge: 'Multiple 5-STAR',
-  badgeLabel: 'Multiple 5-star Google reviews', // read by screen readers
+  // Google badge under the offer line (Google "G" + five stars, no text)
+  badgeLabel: '5-star Google reviews', // read by screen readers only
   primaryCta: 'Build your coverage', // scrolls to the coverage selector
   whatsappCta: 'Ask on WhatsApp',
 };

@@ -96,13 +96,12 @@
 .heroLead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.55; color: #cfcfcf; max-width: 36ch; }
 .badge {
   display: inline-flex; align-items: center; gap: 0.65rem;
-  padding: 0.55rem 1.1rem 0.55rem 0.7rem; border-radius: 999px;
+  padding: 0.55rem 0.95rem 0.55rem 0.75rem; border-radius: 999px;
   background: var(--pill-light); border: 1px solid rgb(255 255 255 / 0.9); box-shadow: var(--pill-light-shadow);
   color: #0b0b0b;
 }
 .badge svg { display: block; }
-.stars { display: inline-flex; gap: 2px; color: #111; }
-.badgeText { font-weight: 700; font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.stars { display: inline-flex; gap: 2px; color: #fbbc05; filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.15)); }
 .heroActions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
 
 /* ---------- enquiry details panel (inside the coverage section) ---------- */
