@@ -19,6 +19,35 @@
 // `y` ranges below map each tone's vertical gradient for that view.
 
 export const vehicleViews = {
+  // Studio photo (front three-quarter). Coordinates are in the ORIGINAL
+  // photo's pixel space (1087 x 1447). The published image is the crop
+  // x 40..1060, y 640..1240, widened by 150px each side with blurred edge
+  // pixels (so the studio floor/walls continue and fade out cleanly).
+  // Areas were traced along the real panel lines.
+  // Not visible from this angle, so not drawn: rear-bumper (the grid button
+  // still works). Roof and engine cover (trunk) are thin visible slivers.
+  photo: {
+    label: 'Studio photo, front three-quarter view',
+    viewBox: { x: -110, y: 640, width: 1320, height: 600 },
+    image: { href: '/img/huracan-studio-wide-1320.webp', x: -110, y: 640, width: 1320, height: 600 },
+    // small parts last so they sit on top of the larger panels they overlap
+    order: ['front-bumper', 'hood', 'fenders', 'windshield', 'front-roof', 'doors', 'rockers', 'rear-quarters', 'trunk', 'front-pillars', 'headlights', 'mirrors'],
+    areas: {
+      'front-bumper': [{ d: 'M114,977 L150,961 L170,985 L220,1004 L300,1017 L380,1004 L440,990 L505,976 L536,990 L542,1038 L518,1078 L420,1084 L300,1078 L182,1064 L120,1046 L108,1012 Z' }],
+      hood: [{ d: 'M232,848 L300,851 L420,858 L560,868 L520,885 L470,906 L420,935 L385,958 L300,968 L245,974 L178,958 L168,930 L172,905 L196,875 Z' }],
+      fenders: [{ d: 'M385,958 L430,930 L480,902 L560,872 L605,872 L648,875 L655,905 L640,895 L610,888 L576,893 L546,915 L526,950 L512,985 L505,976 L440,990 L395,975 Z' }],
+      headlights: [{ d: 'M148,903 L165,905 L171,926 L166,955 L152,958 L143,940 L141,920 Z' }, { d: 'M380,968 L396,958 L440,948 L500,932 L506,936 L470,955 L420,975 L392,976 Z' }],
+      mirrors: [{ d: 'M692,840 L705,830 L760,828 L772,838 L770,855 L745,860 L712,860 L706,875 L696,872 L693,856 Z' }],
+      windshield: [{ d: 'M255,842 L330,766 L450,752 L600,750 L650,758 L600,860 L560,868 L420,858 L300,850 Z' }],
+      'front-pillars': [{ d: 'M650,758 L672,752 L616,862 L600,862 Z' }, { d: 'M322,766 L334,760 L262,842 L250,842 Z' }],
+      'front-roof': [{ d: 'M334,760 L450,746 L600,741 L680,743 L672,752 L600,750 L450,752 L330,766 Z' }],
+      doors: [{ d: 'M648,872 L700,858 L780,836 L852,812 L860,850 L858,905 L845,928 L780,953 L700,983 L668,995 L668,960 L660,920 L652,895 Z' }],
+      rockers: [{ d: 'M668,998 L780,957 L846,930 L856,946 L785,975 L690,1012 L672,1016 Z' }],
+      'rear-quarters': [{ d: 'M858,800 L900,782 L975,772 L998,792 L1005,830 L995,850 L965,845 L946,870 L936,910 L930,945 L900,948 L860,950 L860,905 Z' }],
+      trunk: [{ d: 'M772,746 L880,749 L960,762 L988,772 L984,780 L900,770 L840,762 L780,756 Z' }],
+    },
+  },
+
   threeQuarter: {
     label: 'Front three-quarter view',
     viewBox: { x: 55, y: 74, width: 740, height: 332 },
@@ -129,5 +158,7 @@ export const vehicleViews = {
 
 // Which view(s) to show: two side by side when there is room, otherwise the
 // clearest single view.
-export const desktopViews = ['threeQuarter', 'side'];
-export const mobileView = 'threeQuarter';
+// The coverage selector uses the studio photo on every screen size. The
+// drawn views remain for the package-guide cards.
+export const desktopViews = ['photo'];
+export const mobileView = 'photo';

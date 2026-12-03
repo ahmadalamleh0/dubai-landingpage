@@ -35,7 +35,7 @@ Placeholders are commented `PLACEHOLDER` and render with a **dashed underline** 
 | What | Where |
 | --- | --- |
 | Areas (grid order) and package definitions — PLACEHOLDERS | `coverage` in `src/pages/quote/content.js` |
-| Vehicle artwork for both views (temporary layered SVG) | `src/pages/quote/vehicleArt.js` |
+| Vehicle visual: studio photo (`photo` view, traced panel shapes) used by the selector; drawn SVG views used by the package-guide cards | `src/pages/quote/vehicleArt.js` |
 | Selection logic | `src/pages/quote/useCoveragePlan.js` |
 | Drawing a view / section layout | `CoverageCar.jsx` / `CoverageSelector.jsx` |
 

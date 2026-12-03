@@ -44,28 +44,32 @@ export default function CoverageCar({ view, selected, hovered = null, onToggle =
   const art = vehicleViews[view];
   const uid = `car${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const { x: X = 0, y: Y = 0, width: W, height: H } = art.viewBox;
-  const G = art.ground;
+  // Photo views have no drawn base layers: no ground line or shading tones.
+  const G = art.ground ?? Y + H;
+  const tones = art.tones ?? { top: [0, 1], side: [0, 1], front: [0, 1] };
   const fill = (tone) => {
     if (tone === 'dark') return '#141518';
     return `url(#${uid}-${tone})`;
   };
-  const near = art.wheels.filter((w) => !w.far);
-  const far = art.wheels.filter((w) => w.far);
-  const areaIds = Object.keys(art.areas);
+  const wheels = art.wheels ?? [];
+  const near = wheels.filter((w) => !w.far);
+  const far = wheels.filter((w) => w.far);
+  // Optional draw order (later = on top, wins clicks where shapes overlap).
+  const areaIds = art.order ? art.order.filter((id) => art.areas[id]) : Object.keys(art.areas);
 
   return (
-    <svg className={`${s.car} ${variant === 'tan' ? s.tan : ''}`} viewBox={`${X} ${Y} ${W} ${H}`} aria-hidden="true" focusable="false">
+    <svg className={`${s.car} ${variant === 'tan' ? s.tan : ''} ${art.image ? s.photoCar : ''}`} viewBox={`${X} ${Y} ${W} ${H}`} aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id={`${uid}-top`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={art.tones.top[0]} y2={art.tones.top[1]}>
+        <linearGradient id={`${uid}-top`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={tones.top[0]} y2={tones.top[1]}>
           <stop offset="0" stopColor="#a3a9b1" />
           <stop offset="1" stopColor="#5b6067" />
         </linearGradient>
-        <linearGradient id={`${uid}-side`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={art.tones.side[0]} y2={art.tones.side[1]}>
+        <linearGradient id={`${uid}-side`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={tones.side[0]} y2={tones.side[1]}>
           <stop offset="0" stopColor="#767b83" />
           <stop offset="0.42" stopColor="#4c5057" />
           <stop offset="1" stopColor="#1c1e21" />
         </linearGradient>
-        <linearGradient id={`${uid}-front`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={art.tones.front[0]} y2={art.tones.front[1]}>
+        <linearGradient id={`${uid}-front`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={tones.front[0]} y2={tones.front[1]}>
           <stop offset="0" stopColor="#6d7279" />
           <stop offset="1" stopColor="#26282c" />
         </linearGradient>
@@ -103,7 +107,7 @@ export default function CoverageCar({ view, selected, hovered = null, onToggle =
       </defs>
 
       {art.image ? (
-        <image href={art.image.href} x={X} y={Y} width={W} height={H} />
+        <image href={art.image.href} x={art.image.x ?? X} y={art.image.y ?? Y} width={art.image.width ?? W} height={art.image.height ?? H} preserveAspectRatio="xMidYMid slice" />
       ) : (
         <>
           {/* floor reflection */}
