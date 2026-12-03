@@ -27,13 +27,11 @@ export const header = {
 };
 
 export const hero = {
-  title: 'Paint Protection Film',
-  lead: 'We are passionate about protecting and enhancing the appearance of your vehicle. Our team of technicians is dedicated to providing quality Paint Protection Film (PPF) services that shield your car from the rigors of the road, ensuring it remains in showroom condition for years to come. Whether you own a luxury car, sports vehicle, or a daily driver, our PPF solutions are tailored to meet your unique needs and preferences.',
-  points: [
-    { text: 'Fixed price before you book' },
-    { text: 'Reply within [time]', tbc: true }, // PLACEHOLDER — confirm response time
-    { text: 'Studio in [area], Dubai', tbc: true }, // PLACEHOLDER
-  ],
+  title: 'PAINT PROTECTION FILM',
+  lead: 'Limited Time offer available on our Clear Bra & Paint Protection Film',
+  // Google badge under the offer line (Google "G" + five stars + text)
+  badge: 'Multiple 5-STAR',
+  badgeLabel: 'Multiple 5-star Google reviews', // read by screen readers
   primaryCta: 'Build your coverage', // scrolls to the coverage selector
   whatsappCta: 'Ask on WhatsApp',
 };

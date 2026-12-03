@@ -44,6 +44,18 @@ function goToForm() {
   }, 30);
 }
 
+// Google "G" mark for the hero review badge (same mark as the reviews section).
+function GoogleG() {
+  return (
+    <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true" focusable="false">
+      <path fill="#4285F4" d="M45.1 24.5c0-1.6-.14-3.15-.4-4.64H24v9.02h11.84c-.51 2.76-2.07 5.1-4.4 6.67v5.53h7.12C42.62 37.06 45.1 31.28 45.1 24.5z" />
+      <path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.32l-7.12-5.53c-1.97 1.33-4.5 2.11-7.44 2.11-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z" />
+      <path fill="#FBBC05" d="M11.69 28.19c-.44-1.33-.69-2.75-.69-4.19s.25-2.86.69-4.19v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.89l7.35-5.7z" />
+      <path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.11l7.35 5.7c1.73-5.2 6.58-9.06 12.31-9.06z" />
+    </svg>
+  );
+}
+
 function scrollToCoverage(e) {
   e.preventDefault();
   track('cta_click', { location: 'hero' });
@@ -191,16 +203,17 @@ export default function QuotePage() {
           <h1 id="hero-title" className={s.heroTitle}>{hero.title}</h1>
           <div className={s.heroSide}>
             <p className={s.heroLead}>{hero.lead}</p>
-            {/* Glass card: first point bold, the rest muted */}
-            <p className={s.heroCard}>
-              {hero.points.map((p, i) => (
-                <span key={p.text}>
-                  {i === 0
-                    ? <strong data-tbc={tbc(p.tbc)}>{p.text}.</strong>
-                    : <span data-tbc={tbc(p.tbc)}>{p.text}.</span>}
-                  {i < hero.points.length - 1 ? ' ' : ''}
-                </span>
-              ))}
+            <p className={s.badge}>
+              <span className="sr-only">{hero.badgeLabel}</span>
+              <GoogleG />
+              <span className={s.stars} aria-hidden="true">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <svg key={i} viewBox="0 0 20 20" width="15" height="15" focusable="false">
+                    <path d="M10 1.6l2.47 5.3 5.8.68-4.29 3.96 1.14 5.73L10 14.4l-5.12 2.87 1.14-5.73L1.73 7.58l5.8-.68z" fill="currentColor" />
+                  </svg>
+                ))}
+              </span>
+              <span className={s.badgeText} aria-hidden="true">{hero.badge}</span>
             </p>
             <div className={s.heroActions}>
               <a href="#coverage" className={s.btnPrimary} onClick={scrollToCoverage}>{hero.primaryCta}</a>
