@@ -4,7 +4,9 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, films, finalCta, form as copy, header, hero } from './content.js';
+import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, packageGuide } from './content.js';
+import FeatureStrip from './FeatureStrip.jsx';
+import PackageGuide from './PackageGuide.jsx';
 import ClientReviews from './ClientReviews.jsx';
 import FilmFinishes from './FilmFinishes.jsx';
 import CoverageSelector from './CoverageSelector.jsx';
@@ -232,9 +234,13 @@ export default function QuotePage() {
           )}
         </CoverageSelector>
 
+        <FeatureStrip config={features} phoneDisplay={brand.phoneDisplay} phoneHref={brand.phoneHref} />
+
         <div id="reviews" className={s.anchor}>
           <ClientReviews />
         </div>
+
+        <PackageGuide config={packageGuide} onQuote={(location) => openForm(location)} phoneHref={brand.phoneHref} />
 
         <section id="faq" className={`${s.faq} ${s.anchor}`} aria-labelledby="faq-title">
           <h2 id="faq-title" className={s.faqTitle}>{faq.title}</h2>

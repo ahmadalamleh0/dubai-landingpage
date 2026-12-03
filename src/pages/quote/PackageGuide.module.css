@@ -1,0 +1,66 @@
+/* Package guide — charcoal panel with soft diagonal light, tan accents and
+   bold italic headings, following the supplied reference layout. */
+.section {
+  --tan: #d7b98e;
+  --tan-deep: #a8895f;
+  margin-top: clamp(4rem, 8vw, 6rem);
+  padding: clamp(3.5rem, 7vw, 5.5rem) var(--gutter);
+  background:
+    linear-gradient(115deg, transparent 0 34%, rgb(255 255 255 / 0.035) 34% 52%, transparent 52% 100%),
+    linear-gradient(115deg, transparent 0 58%, rgb(255 255 255 / 0.025) 58% 70%, transparent 70% 100%),
+    linear-gradient(180deg, #2a2a2a 0%, #222 100%);
+}
+
+/* ---------- heading over a brush stroke ---------- */
+.title { position: relative; display: grid; place-items: center; text-align: center; margin: 0 auto; max-width: 900px; }
+.brush { position: absolute; left: 50%; top: 50%; width: min(720px, 92%); height: 150%; transform: translate(-46%, -50%) rotate(-2deg); }
+.brush path { fill: var(--tan); }
+.brush .brushDry { fill: none; stroke: var(--tan); stroke-width: 3; opacity: 0.6; }
+.titleText {
+  position: relative; color: #fff;
+  font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: -0.01em;
+  font-size: clamp(1.5rem, 3.2vw, 2.4rem); line-height: 1.1;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 0.35);
+  padding: 0.6rem 1rem;
+}
+
+/* ---------- staggered columns ---------- */
+.cols { max-width: 1060px; margin: clamp(2.5rem, 5vw, 4rem) auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 6vw, 5rem); }
+.col { display: grid; gap: clamp(3rem, 6vw, 5rem); align-content: start; }
+.colOffset { padding-top: clamp(8rem, 16vw, 14rem); }
+
+.car { width: 100%; max-width: 440px; }
+.car svg { display: block; width: 100%; height: auto; }
+.eyebrow { margin-top: 1.25rem; color: var(--tan); font-style: italic; font-weight: 500; font-size: 0.78rem; letter-spacing: 0.24em; text-transform: uppercase; }
+.name { margin-top: 0.4rem; color: #fff; font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(1.35rem, 2.2vw, 1.75rem); letter-spacing: -0.01em; line-height: 1.1; }
+.text { margin-top: 0.6rem; color: #e6e6e6; font-size: 0.95rem; line-height: 1.75; max-width: 44ch; }
+.note { margin-top: 0.4rem; color: #cfcfcf; font-style: italic; font-size: 0.76rem; }
+
+/* ---------- contact block ---------- */
+.contactTitle { color: #fff; font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(1.3rem, 2.2vw, 1.75rem); letter-spacing: -0.01em; }
+.contactActions { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.btnTan, .btnOutline {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: 0 1.6rem;
+  border-radius: 6px; font: inherit; font-weight: 800; font-style: italic; font-size: 0.85rem; text-transform: uppercase; text-decoration: none;
+  transition: filter 0.2s ease, border-color 0.2s ease;
+}
+.btnTan { color: #fff; background: linear-gradient(90deg, var(--tan) 0%, #c7a77b 50%, var(--tan-deep) 100%); border: 1px solid rgb(255 255 255 / 0.15); text-shadow: 0 1px 1px rgb(0 0 0 / 0.15); }
+.btnTan:hover { filter: brightness(1.06); }
+.btnOutline { color: var(--tan); background: transparent; border: 1px solid var(--tan); }
+.btnOutline:hover { color: #fff; border-color: #fff; }
+.contactMobile { display: none; }
+
+@media (max-width: 760px) {
+  .cols { grid-template-columns: 1fr; gap: 3rem; }
+  .colOffset { padding-top: 0; }
+  /* interleave the cards back into 1-2-3-4 order on one column */
+  .cols { display: flex; flex-direction: column; }
+  .col { display: contents; }
+  .card:nth-of-type(1) { order: 1; }
+  .colOffset .card:nth-of-type(1) { order: 2; }
+  .card:nth-of-type(2) { order: 3; }
+  .colOffset .card:nth-of-type(2) { order: 4; }
+  .contactDesktop { display: none; }
+  .contactMobile { display: block; margin-top: 3rem; }
+  .car { max-width: none; }
+}

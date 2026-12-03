@@ -64,6 +64,64 @@ export const films = {
   pendingDescription: 'Film details to be confirmed.',
 };
 
+// Feature strip after the coverage / quote section. The call block uses
+// brand.phoneDisplay / phoneHref (placeholder until the real number arrives).
+export const features = {
+  items: [
+    { id: 'invisible', label: 'Invisible layer of protection' },
+    { id: 'self-healing', label: 'Self-healing properties' },
+    { id: 'resale', label: 'Increase resale value' },
+  ],
+  callLabel: 'Call',
+};
+
+// "Which PPF package works best for you?" — after the reviews.
+// areas = which panels the car drawing tints for each package (PLACEHOLDER,
+// same caveat as coverage.packages). selectorPackage links a card to the
+// matching package in the coverage selector (null = no direct match).
+export const packageGuide = {
+  title: 'Which PPF package works best for you?',
+  note: 'Also available in color change or matte styles',
+  items: [
+    {
+      id: 'partial-front',
+      eyebrow: 'Value option',
+      name: 'Partial Front',
+      text: 'For the casual driver who wants affordable protection from rock chips and road debris.',
+      areas: ['front-bumper', 'headlights', 'mirrors'],
+      selectorPackage: null,
+    },
+    {
+      id: 'full-front',
+      eyebrow: 'Best seller', // PLACEHOLDER claim — confirm before launch
+      eyebrowTbc: true,
+      name: 'Full Front',
+      text: 'Recommended for daily drivers. Most rock chips and debris hit the front of the car, and many reach further up the hood and mirrors.',
+      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors'],
+      selectorPackage: 'full-front',
+    },
+    {
+      id: 'track-pack',
+      eyebrow: 'Enthusiast option',
+      name: 'Track Pack',
+      text: 'Protects the highest-impact areas without the cost of full coverage. Ideal for high-mileage highway drivers.',
+      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'windshield', 'front-pillars', 'front-roof', 'rockers'],
+      selectorPackage: 'track-pack',
+    },
+    {
+      id: 'full-coverage',
+      eyebrow: 'Complete protection',
+      name: 'Full Coverage',
+      text: 'Every exterior painted surface covered, for the most complete protection we offer.',
+      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'front-pillars', 'front-roof', 'doors', 'rockers', 'rear-quarters', 'trunk', 'rear-bumper'],
+      selectorPackage: 'full-body',
+    },
+  ],
+  contactTitle: 'Contact us today for a quote',
+  contactPrimary: 'Get a quote',
+  contactSecondary: 'Call us',
+};
+
 // Enquiry details panel — opens inside the coverage section when a quote CTA
 // is pressed and sends the selected coverage with the visitor's details.
 export const form = {

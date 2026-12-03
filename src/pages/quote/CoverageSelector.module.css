@@ -105,3 +105,7 @@
   .areaBtn { min-height: 3.3rem; padding: 0 0.95rem; font-size: 0.86rem; }
   .cta { width: 100%; padding: 0 1rem; font-size: 0.74rem; letter-spacing: 0.16em; }
 }
+
+/* ---------- static "tan" variant (package cards) ---------- */
+.tan { pointer-events: none; }
+.tan .areaOn .overlay { fill: rgb(215 185 142 / 0.62); stroke: #d7b98e; stroke-width: 1.4; }
