@@ -30,7 +30,7 @@ Placeholders are commented `PLACEHOLDER` and render with a **dashed underline** 
 
 ## Page 2: coverage selector
 
-"Build your protection plan": package pills, two synced views of one car on desktop (front three-quarter + side profile; one large view below 900px), a grid of 13 coverage areas, summary, reset/clear and the quote CTA. The car views, the grid and the enquiry form all read one selection state.
+"Build your protection plan": package pills, one large studio photo of the car with traced, clickable panel overlays (all screen sizes), a grid of 13 coverage areas, summary, reset/clear and the quote CTA. The photo, the grid and the enquiry form all read one selection state. The rear bumper isn't visible in the front three-quarter photo, so it is selectable in the grid only.
 
 | What | Where |
 | --- | --- |
