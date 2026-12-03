@@ -110,22 +110,12 @@
 .tan { pointer-events: none; }
 .tan .areaOn .overlay { fill: rgb(215 185 142 / 0.62); stroke: #d7b98e; stroke-width: 1.4; }
 
-/* ---------- studio-photo view ---------- */
-/* Edge-extended studio photo: the outer extensions fade into the black
-   section, so the backdrop never reads as a rectangle and the car is untouched. */
-.photoCar {
-  max-width: 1320px;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 11%, #000 89%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 12%, #000 80%, transparent 100%);
-  -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to right, transparent 0, #000 11%, #000 89%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 12%, #000 80%, transparent 100%);
-          mask-composite: intersect;
-}
-.photoCar .areaOn .overlay { fill: rgb(255 255 255 / 0.2); stroke: rgb(255 255 255 / 0.9); stroke-width: 1.2; }
-.photoCar .areaHover .overlay { fill: rgb(255 255 255 / 0.1); stroke: rgb(255 255 255 / 0.75); }
+/* ---------- photo view ---------- */
+/* Light-background photo presented as a framed image with rounded corners. */
+.photoCar { max-width: 1240px; clip-path: inset(0 round 28px); }
+.photoCar .areaOn .overlay { fill: rgb(255 255 255 / 0.22); stroke: rgb(255 255 255 / 0.95); stroke-width: 1.3; }
+.photoCar .areaHover .overlay { fill: rgb(255 255 255 / 0.12); stroke: rgb(255 255 255 / 0.8); }
 .photoCar .areaOn.areaHover .overlay { fill: rgb(255 255 255 / 0.32); }
-/* Phones: let the extended backdrop run off-screen so the car itself fills
-   the width (the stage clips it, so there is no horizontal scroll). */
 @media (max-width: 599px) {
-  .stage:has(.photoCar) { overflow: hidden; margin-left: calc(var(--gutter) * -1); margin-right: calc(var(--gutter) * -1); }
-  .photoCar { width: 130%; max-width: none; margin-left: -15%; margin-right: -15%; }
+  .photoCar { clip-path: inset(0 round 18px); }
 }

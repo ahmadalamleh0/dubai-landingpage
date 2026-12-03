@@ -19,32 +19,31 @@
 // `y` ranges below map each tone's vertical gradient for that view.
 
 export const vehicleViews = {
-  // Studio photo (front three-quarter). Coordinates are in the ORIGINAL
-  // photo's pixel space (1087 x 1447). The published image is the crop
-  // x 40..1060, y 640..1240, widened by 150px each side with blurred edge
-  // pixels (so the studio floor/walls continue and fade out cleanly).
-  // Areas were traced along the real panel lines.
-  // Not visible from this angle, so not drawn: rear-bumper (the grid button
-  // still works). Roof and engine cover (trunk) are thin visible slivers.
+  // Photo of the car (front three-quarter, outdoors against a light wall).
+  // Coordinates are in the ORIGINAL photo's pixel space (1440 x 1919); the
+  // published image is the crop x 60..1440, y 880..1560. Areas were traced
+  // along the real panel lines. Not visible from this angle, so not drawn:
+  // rear-bumper (the grid button still works). Roof and engine cover (trunk)
+  // are thin visible slivers; only the near-side mirror is visible.
   photo: {
-    label: 'Studio photo, front three-quarter view',
-    viewBox: { x: -110, y: 640, width: 1320, height: 600 },
-    image: { href: '/img/huracan-studio-wide-1320.webp', x: -110, y: 640, width: 1320, height: 600 },
+    label: 'Photo, front three-quarter view',
+    viewBox: { x: 60, y: 880, width: 1380, height: 680 },
+    image: { href: '/img/huracan-street-1380.webp', x: 60, y: 880, width: 1380, height: 680 },
     // small parts last so they sit on top of the larger panels they overlap
     order: ['front-bumper', 'hood', 'fenders', 'windshield', 'front-roof', 'doors', 'rockers', 'rear-quarters', 'trunk', 'front-pillars', 'headlights', 'mirrors'],
     areas: {
-      'front-bumper': [{ d: 'M114,977 L150,961 L170,985 L220,1004 L300,1017 L380,1004 L440,990 L505,976 L536,990 L542,1038 L518,1078 L420,1084 L300,1078 L182,1064 L120,1046 L108,1012 Z' }],
-      hood: [{ d: 'M232,848 L300,851 L420,858 L560,868 L520,885 L470,906 L420,935 L385,958 L300,968 L245,974 L178,958 L168,930 L172,905 L196,875 Z' }],
-      fenders: [{ d: 'M385,958 L430,930 L480,902 L560,872 L605,872 L648,875 L655,905 L640,895 L610,888 L576,893 L546,915 L526,950 L512,985 L505,976 L440,990 L395,975 Z' }],
-      headlights: [{ d: 'M148,903 L165,905 L171,926 L166,955 L152,958 L143,940 L141,920 Z' }, { d: 'M380,968 L396,958 L440,948 L500,932 L506,936 L470,955 L420,975 L392,976 Z' }],
-      mirrors: [{ d: 'M692,840 L705,830 L760,828 L772,838 L770,855 L745,860 L712,860 L706,875 L696,872 L693,856 Z' }],
-      windshield: [{ d: 'M255,842 L330,766 L450,752 L600,750 L650,758 L600,860 L560,868 L420,858 L300,850 Z' }],
-      'front-pillars': [{ d: 'M650,758 L672,752 L616,862 L600,862 Z' }, { d: 'M322,766 L334,760 L262,842 L250,842 Z' }],
-      'front-roof': [{ d: 'M334,760 L450,746 L600,741 L680,743 L672,752 L600,750 L450,752 L330,766 Z' }],
-      doors: [{ d: 'M648,872 L700,858 L780,836 L852,812 L860,850 L858,905 L845,928 L780,953 L700,983 L668,995 L668,960 L660,920 L652,895 Z' }],
-      rockers: [{ d: 'M668,998 L780,957 L846,930 L856,946 L785,975 L690,1012 L672,1016 Z' }],
-      'rear-quarters': [{ d: 'M858,800 L900,782 L975,772 L998,792 L1005,830 L995,850 L965,845 L946,870 L936,910 L930,945 L900,948 L860,950 L860,905 Z' }],
-      trunk: [{ d: 'M772,746 L880,749 L960,762 L988,772 L984,780 L900,770 L840,762 L780,756 Z' }],
+      'front-bumper': [{ d: 'M150,1290 L185,1275 L225,1272 L330,1297 L420,1295 L505,1285 L530,1300 L600,1292 L680,1300 L700,1340 L720,1400 L700,1440 L600,1448 L450,1445 L300,1438 L180,1418 L145,1390 L140,1330 Z' }],
+      hood: [{ d: 'M372,1104 L560,1115 L770,1135 L700,1150 L600,1200 L505,1268 L420,1290 L330,1293 L225,1268 L215,1235 L210,1200 L280,1150 Z' }],
+      fenders: [{ d: 'M505,1268 L600,1200 L700,1150 L770,1135 L825,1132 L842,1137 L880,1145 L890,1185 L898,1240 L900,1273 L880,1235 L850,1210 L811,1203 L775,1216 L745,1248 L728,1290 L722,1310 L700,1340 L680,1300 L600,1292 L530,1300 L503,1282 Z' }],
+      headlights: [{ d: 'M185,1205 L210,1200 L218,1235 L212,1265 L195,1272 L186,1250 L183,1225 Z' }, { d: 'M503,1282 L530,1298 L600,1290 L650,1262 L675,1232 L640,1236 L580,1258 L530,1270 Z' }],
+      mirrors: [{ d: 'M915,1110 L930,1095 L985,1090 L1018,1100 L1020,1118 L990,1127 L950,1128 L945,1150 L935,1160 L925,1150 L920,1125 Z' }],
+      windshield: [{ d: 'M372,1104 L455,1004 L650,996 L860,992 L840,1060 L825,1130 L700,1125 L560,1115 Z' }],
+      'front-pillars': [{ d: 'M860,992 L885,990 L870,1040 L850,1100 L842,1135 L825,1132 L840,1060 Z' }, { d: 'M372,1104 L455,1004 L470,1004 L388,1104 Z' }],
+      'front-roof': [{ d: 'M455,1004 L560,985 L760,975 L900,978 L885,990 L860,992 L650,996 L455,1008 Z' }],
+      doors: [{ d: 'M880,1145 L960,1125 L1060,1100 L1140,1082 L1145,1150 L1138,1225 L1100,1235 L1000,1290 L910,1340 L903,1300 L900,1230 L890,1185 Z' }],
+      rockers: [{ d: 'M905,1345 L1010,1285 L1110,1228 L1125,1250 L1015,1305 L912,1368 Z' }],
+      'rear-quarters': [{ d: 'M1150,1080 L1190,1060 L1215,1020 L1250,1000 L1295,1002 L1310,1030 L1330,1080 L1335,1130 L1320,1125 L1280,1110 L1250,1130 L1232,1170 L1227,1220 L1180,1230 L1140,1228 L1145,1150 Z' }],
+      trunk: [{ d: 'M905,978 L1050,980 L1200,992 L1290,1000 L1250,1005 L1100,996 L950,990 Z' }],
     },
   },
 
