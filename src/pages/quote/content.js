@@ -24,6 +24,34 @@ export const hero = {
   whatsappCta: 'Ask on WhatsApp',
 };
 
+// Film finishes — the boxes directly after the hero.
+// image: add a photo path per film when supplied (e.g. '/img/film-satin-black.webp');
+//        until then the box shows a neutral swatch for its `finish`.
+// description / specs: only Atelier Satin Black has been supplied. The others
+//        are PLACEHOLDERS (null) and render as "to be confirmed" — do not
+//        invent specifications.
+export const films = {
+  title: 'Film finishes',
+  lead: 'Select a film to see its details.',
+  defaultFilm: 'atelier-satin-black',
+  items: [
+    { id: 'lumiere-clear', series: 'Lumière', name: 'Clear', finish: 'clear', image: null, description: null, specs: [] },
+    { id: 'spectre-satin', series: 'Spectre', name: 'Satin', finish: 'satin', image: null, description: null, specs: [] },
+    { id: 'spectre-matte', series: 'Spectre', name: 'Matte', finish: 'matte', image: null, description: null, specs: [] },
+    { id: 'atelier-gloss-black', series: 'Atelier', name: 'Gloss Black', finish: 'gloss-black', image: null, description: null, specs: [] },
+    {
+      id: 'atelier-satin-black',
+      series: 'Atelier',
+      name: 'Satin Black',
+      finish: 'satin-black',
+      image: null,
+      description: 'A muted, low-sheen black color film that protects in a single layer.',
+      specs: ['8.0 mil thick', 'Satin black color, enhanced pigmentation'],
+    },
+  ],
+  pendingDescription: 'Film details to be confirmed.',
+};
+
 // Enquiry details panel — opens inside the coverage section when a quote CTA
 // is pressed and sends the selected coverage with the visitor's details.
 export const form = {

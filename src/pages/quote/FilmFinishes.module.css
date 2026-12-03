@@ -1,0 +1,80 @@
+/* Film finishes — Page 2. Neutral palette; uses page tokens (--max, --gutter,
+   --line, --muted) from QuotePage.module.css. */
+
+.section { max-width: var(--max); margin: 0 auto; padding: clamp(3.5rem, 7vw, 5.5rem) var(--gutter) 0; }
+
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; }
+.title { font-weight: 750; font-size: clamp(1.7rem, 3.1vw, 2.5rem); line-height: 1.08; letter-spacing: -0.018em; }
+.lead { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- boxes ---------- */
+.grid { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
+.box {
+  position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden;
+  padding: 0; border: 1px solid #262626; border-radius: 6px; background: #0d0d0d;
+  text-align: left; isolation: isolate;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.box:hover { border-color: #5a5a5a; }
+.boxOn, .boxOn:hover { border-color: #fff; }
+.box:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.photo, .swatch { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+/* legibility for the label over a photo */
+.box::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0) 70%);
+}
+
+.label { position: absolute; left: 1rem; top: 1rem; display: grid; gap: 0.15rem; }
+.series { color: rgb(255 255 255 / 0.65); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.02em; }
+.name { color: #fff; font-size: 1.15rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.005em; }
+
+/* ---------- placeholder swatches (replaced by photos) ---------- */
+.clear {
+  background:
+    linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.22) 46%, transparent 54%),
+    linear-gradient(180deg, #4e535a 0%, #2c2f33 100%);
+}
+.satin {
+  background:
+    radial-gradient(ellipse 80% 45% at 60% 35%, rgb(255 255 255 / 0.14), transparent 70%),
+    linear-gradient(180deg, #45484d 0%, #2a2c2f 100%);
+}
+.matte { background: linear-gradient(180deg, #3a3c3f 0%, #2b2c2e 100%); }
+.gloss-black {
+  background:
+    linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.16) 47%, transparent 53%),
+    linear-gradient(180deg, #1a1a1b 0%, #050505 100%);
+}
+.satin-black {
+  background:
+    radial-gradient(ellipse 80% 45% at 60% 35%, rgb(255 255 255 / 0.07), transparent 70%),
+    linear-gradient(180deg, #17171a 0%, #0a0a0b 100%);
+}
+
+/* ---------- selected film details ---------- */
+.detail {
+  margin-top: 1.25rem; padding: 1.5rem 0 0; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 1.25rem 3rem; align-items: start;
+}
+.detailSeries { color: var(--muted); font-size: 0.85rem; }
+.detailName { margin-top: 0.2rem; font-weight: 700; font-size: 1.4rem; letter-spacing: -0.01em; }
+.detailText { margin-top: 0.6rem; color: #c8c8c8; font-size: 0.98rem; line-height: 1.7; max-width: 52ch; }
+.specs { display: grid; border-top: 1px solid var(--line); }
+.specs li { padding: 0.75rem 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; color: #e0e0e0; }
+
+/* ---------- smaller screens: one swipeable row ---------- */
+@media (max-width: 999px) {
+  .grid {
+    display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 1.75rem calc(var(--gutter) * -1) 0; padding: 2px var(--gutter) 6px;
+    scroll-padding-left: var(--gutter); scrollbar-width: none;
+  }
+  .grid::-webkit-scrollbar { display: none; }
+  .grid li { flex: 0 0 clamp(170px, 30vw, 240px); scroll-snap-align: start; }
+  .detail { grid-template-columns: 1fr; }
+}
+@media (max-width: 599px) {
+  .grid li { flex-basis: 44%; }
+}

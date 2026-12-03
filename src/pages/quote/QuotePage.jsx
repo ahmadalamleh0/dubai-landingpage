@@ -4,8 +4,9 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, finalCta, form as copy, hero } from './content.js';
+import { brand, coverage, faq, films, finalCta, form as copy, hero } from './content.js';
 import ClientReviews from './ClientReviews.jsx';
+import FilmFinishes from './FilmFinishes.jsx';
 import CoverageSelector from './CoverageSelector.jsx';
 import { useCoveragePlan } from './useCoveragePlan.js';
 import s from './QuotePage.module.css';
@@ -159,6 +160,8 @@ export default function QuotePage() {
             </div>
           </div>
         </section>
+
+        <FilmFinishes config={films} />
 
         <CoverageSelector config={coverage} cov={cov} onQuote={quoteCoverage}>
           {formOpen && (
