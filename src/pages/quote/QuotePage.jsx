@@ -171,6 +171,18 @@ export default function QuotePage() {
   const cov = useCoveragePlan(coverage); // shared by the selector and the form
   const formRef = useRef(null);
   const [formVisible, setFormVisible] = useState(false);
+  // The dock only appears once the visitor has scrolled past the hero.
+  const heroRef = useRef(null);
+  const [heroVisible, setHeroVisible] = useState(true);
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || !('IntersectionObserver' in window)) return undefined;
+    // Ignore the strip under the floating header: hero hidden behind it counts as scrolled past.
+    const io = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting), { threshold: 0, rootMargin: '-120px 0px 0px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const dockHidden = heroVisible || formVisible;
   const [formOpen, setFormOpen] = useState(false);
 
   // Every quote CTA opens the details panel inside the coverage section.
@@ -201,7 +213,7 @@ export default function QuotePage() {
       <SiteHeader onQuote={() => openForm('header')} />
 
       <main id="top">
-        <section className={s.hero} aria-labelledby="hero-title">
+        <section className={s.hero} aria-labelledby="hero-title" ref={heroRef}>
           <h1 id="hero-title" className={s.heroTitle}>{hero.title}</h1>
           <div className={s.heroSide}>
             <p className={s.heroLead}>{hero.lead}</p>
@@ -274,7 +286,7 @@ export default function QuotePage() {
       </footer>
 
       {/* Mobile / tablet floating dock */}
-      <div className={`${s.dock} ${formVisible ? s.dockHidden : ''}`} inert={formVisible}>
+      <div className={`${s.dock} ${dockHidden ? s.dockHidden : ''}`} inert={dockHidden}>
         <a href={brand.phoneHref} className={s.btnWa} onClick={() => track('call_click', { location: 'dock' })}>{header.dockCall}</a>
         <WhatsAppLink className={s.btnPrimary} location="dock">{header.dockText}</WhatsAppLink>
       </div>
