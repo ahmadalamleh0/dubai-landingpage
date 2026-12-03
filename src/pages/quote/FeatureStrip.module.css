@@ -1,6 +1,6 @@
 /* Feature strip — dark smoked-glass panel with three benefits (matches the
    page) + a glossy green call block as the call to action. */
-.section { max-width: var(--max); margin: 0 auto; padding: clamp(3rem, 6vw, 4.5rem) var(--gutter) 0; }
+.section { max-width: var(--max); margin: 0 auto; padding: clamp(3rem, 6vw, 4.5rem) var(--gutter) clamp(3.5rem, 7vw, 5.5rem); }
 
 .strip {
   display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.45fr);
