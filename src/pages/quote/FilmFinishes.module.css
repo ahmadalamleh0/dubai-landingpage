@@ -54,16 +54,17 @@
     linear-gradient(180deg, #17171a 0%, #0a0a0b 100%);
 }
 
-/* ---------- selected film details ---------- */
+/* ---------- selected film details: one compact line ---------- */
 .detail {
-  margin-top: 1.25rem; padding: 1.5rem 0 0; border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 1.25rem 3rem; align-items: start;
+  margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1.25rem;
 }
-.detailSeries { color: var(--muted); font-size: 0.85rem; }
-.detailName { margin-top: 0.2rem; font-weight: 600; font-size: 1.5rem; letter-spacing: -0.025em; }
-.detailText { margin-top: 0.6rem; color: #c8c8c8; font-size: 0.98rem; line-height: 1.7; max-width: 52ch; }
-.specs { display: grid; border-top: 1px solid var(--line); }
-.specs li { padding: 0.75rem 0; border-bottom: 1px solid var(--line); font-size: 0.92rem; color: #e0e0e0; }
+.detailName { font-weight: 600; font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+.detailSeries { margin-left: 0.35rem; color: var(--muted); font-size: 0.8rem; font-weight: 500; letter-spacing: 0; }
+.detailText { color: #c8c8c8; font-size: 0.9rem; line-height: 1.5; }
+.specs { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+.specs li { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+.specs li + li::before { content: '·'; margin-right: 0.9rem; color: #555; }
 
 /* ---------- smaller screens: one swipeable row ---------- */
 @media (max-width: 999px) {
@@ -74,7 +75,6 @@
   }
   .grid::-webkit-scrollbar { display: none; }
   .grid li { flex: 0 0 clamp(170px, 30vw, 240px); scroll-snap-align: start; }
-  .detail { grid-template-columns: 1fr; }
 }
 @media (max-width: 599px) {
   .grid li { flex-basis: 44%; }

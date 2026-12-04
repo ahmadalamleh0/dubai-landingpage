@@ -1,5 +1,4 @@
-/* ══ CLIENT REVIEWS — white section, black cards (deliberate contrast
-   break from the rest of the dark site, matching the reference layout) ══ */
+/* ══ CLIENT REVIEWS — black section, slightly raised dark cards ══ */
 /* REUSED FROM THE LIVE WRAPTORS DUBAI SITE (Wraptors Demo, origin/main ec199b1).
    Layout, sizes and type are unchanged. Differences for this page only:
    - the live site's design tokens are defined below (fonts match live);
@@ -8,10 +7,10 @@
 .section {
   --font-display: 'Bebas Neue', 'Impact', sans-serif;
   --font-ui: 'Rajdhani', 'Arial Narrow', sans-serif;
-  --red: #2a2a2a;        /* live: #d40000 — avatar circle */
+  --red: #3a3a3a;        /* live: #d40000 — avatar circle */
   --red-bright: #ffffff; /* live: #ff1a1a — "Read more" */
   position: relative;
-  background: #f5f3ef;
+  background: #000;
   padding: 72px 48px;
   overflow: hidden;
 }
@@ -50,7 +49,7 @@
   font-weight: 700;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: #6b6b6b;       /* live: var(--red) */
+  color: #9a9a9a;       /* live: var(--red) */
   margin-bottom: 10px;
 }
 
@@ -61,7 +60,7 @@
   font-style: italic;
   letter-spacing: 0.01em;
   text-transform: uppercase;
-  color: #111;
+  color: #fff;
   line-height: 1.0;
   margin: 0 0 10px;
 }
@@ -69,23 +68,22 @@
 .sub {
   font-family: var(--font-ui);
   font-size: clamp(0.82rem, 1.1vw, 0.95rem);
-  color: rgba(20, 20, 20, 0.55);
+  color: rgba(255, 255, 255, 0.55);
   line-height: 1.5;
   margin: 0;
 }
 
-/* ── Google-style summary bar — dark card floating on the white section ── */
+/* ── Google-style summary bar ── */
 .summaryBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  background: #0d0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   padding: 12px 18px;
   margin-bottom: 16px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
 }
 
 .summaryLeft {
@@ -109,7 +107,7 @@
   color: #fff;
 }
 
-/* ── Review cards — desktop grid, black cards on the white section ── */
+/* ── Review cards — desktop grid ── */
 .track {
   display: grid;
   grid-template-columns: repeat(4, 1fr); /* 4 Dubai reviews (as on Wraptors Demo ff1b09c) */
@@ -119,8 +117,8 @@
 .card {
   display: flex;
   flex-direction: column;
-  background: #0d0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   padding: 16px;
 }

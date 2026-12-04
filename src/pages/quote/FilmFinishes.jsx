@@ -49,14 +49,14 @@ export default function FilmFinishes({ config }) {
         })}
       </ul>
 
+      {/* Compact: name + series, description, specs, all on one or two lines. */}
       <div id="film-detail" className={s.detail} aria-live="polite">
-        <div>
-          <p className={s.detailSeries}>{active.series} series</p>
-          <h3 className={s.detailName}>{active.name}</h3>
-          {active.description
-            ? <p className={s.detailText}>{active.description}</p>
-            : <p className={s.detailText} data-tbc>{config.pendingDescription}</p>}
-        </div>
+        <h3 className={s.detailName}>
+          {active.name} <span className={s.detailSeries}>{active.series} series</span>
+        </h3>
+        {active.description
+          ? <p className={s.detailText}>{active.description}</p>
+          : <p className={s.detailText} data-tbc>{config.pendingDescription}</p>}
         {active.specs.length > 0 && (
           <ul className={s.specs}>
             {active.specs.map((spec) => <li key={spec}>{spec}</li>)}
