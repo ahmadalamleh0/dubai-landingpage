@@ -91,8 +91,8 @@
    the left over a dark gradient. Content still lines up with --max. */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
-  min-height: 100svh; display: flex; align-items: center;
-  padding: clamp(8.5rem, 12vw, 10rem) max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))) clamp(3.5rem, 7vw, 6rem);
+  min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 2.5rem;
+  padding: clamp(8rem, 11vw, 9.5rem) max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))) clamp(2.25rem, 5vw, 3.5rem);
 }
 .heroText { position: relative; max-width: 40rem; }
 .heroTitle {
@@ -119,18 +119,20 @@
   margin-bottom: clamp(1rem, 2vw, 1.4rem);
   color: #bdbdbd; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase;
 }
-.heroSide { margin-top: clamp(1.25rem, 2.6vw, 1.9rem); display: grid; justify-items: start; gap: 1.5rem; }
-.heroLead { font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.55; color: #cfcfcf; max-width: 40ch; }
+.heroBottom { position: relative; display: grid; justify-items: start; gap: 1rem; }
+/* Smaller, quieter pills for the hero only. */
+.heroBtn { min-height: 2.75rem; padding: 0 1.35rem; font-size: 0.68rem; letter-spacing: 0.2em; }
+.heroLead { margin-top: clamp(1rem, 2vw, 1.4rem); font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.55; color: #cfcfcf; max-width: 40ch; }
 
 .badge {
   display: inline-flex; align-items: center; gap: 0.65rem;
-  padding: 0.55rem 0.95rem 0.55rem 0.75rem; border-radius: 999px;
+  padding: 0.42rem 0.8rem 0.42rem 0.6rem; border-radius: 999px;
   background: var(--pill-light); border: 1px solid rgb(255 255 255 / 0.9); box-shadow: var(--pill-light-shadow);
   color: #0b0b0b;
 }
 .badge svg { display: block; }
 .stars { display: inline-flex; gap: 2px; color: #fbbc05; filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.15)); }
-.heroActions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.25rem; }
+.heroActions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
 /* ---------- enquiry details panel (inside the coverage section) ---------- */
 .details { width: 100%; max-width: 760px; margin-top: 1.5rem; text-align: left; scroll-margin-top: 6.5rem; }
@@ -217,8 +219,9 @@
 }
 @media (max-width: 600px) {
   .row { grid-template-columns: 1fr; }
-  .heroActions, .finalActions { flex-direction: column; justify-self: stretch; }
-  .heroActions > *, .finalActions > * { width: 100%; }
+  .finalActions { flex-direction: column; justify-self: stretch; }
+  .finalActions > * { width: 100%; }
+  .heroBtn { padding: 0 1.05rem; font-size: 0.62rem; letter-spacing: 0.16em; }
   .capsule { gap: 0.4rem; padding: 0.35rem; }
   .menuBtn { width: 2.9rem; height: 2.9rem; }
   .logo { font-size: 1.15rem; }

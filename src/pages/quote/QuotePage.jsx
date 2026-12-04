@@ -215,27 +215,29 @@ export default function QuotePage() {
 
       <main id="top">
         <section className={s.hero} aria-labelledby="hero-title" ref={heroRef}>
+          {/* Top: the message. Bottom: reviews badge, then the two CTAs, so the
+              middle of the photo stays clear. */}
           <div className={s.heroText}>
-          <p className={s.heroEyebrow}>{hero.eyebrow}</p>
-          <h1 id="hero-title" className={s.heroTitle}>{hero.title}</h1>
-          <div className={s.heroSide}>
+            <p className={s.heroEyebrow}>{hero.eyebrow}</p>
+            <h1 id="hero-title" className={s.heroTitle}>{hero.title}</h1>
             <p className={s.heroLead}>{hero.benefit}</p>
-            <div className={s.heroActions}>
-              <a href="#coverage" className={s.btnPrimary} onClick={scrollToCoverage}>{hero.primaryCta}</a>
-              <WhatsAppLink className={s.btnWa} location="hero">{hero.whatsappCta}</WhatsAppLink>
-            </div>
+          </div>
+          <div className={s.heroBottom}>
             <p className={s.badge}>
               <span className="sr-only">{hero.badgeLabel}</span>
               <GoogleG />
               <span className={s.stars} aria-hidden="true">
                 {Array.from({ length: 5 }, (_, i) => (
-                  <svg key={i} viewBox="0 0 20 20" width="18" height="18" focusable="false">
+                  <svg key={i} viewBox="0 0 20 20" width="16" height="16" focusable="false">
                     <path d="M10 1.6l2.47 5.3 5.8.68-4.29 3.96 1.14 5.73L10 14.4l-5.12 2.87 1.14-5.73L1.73 7.58l5.8-.68z" fill="currentColor" />
                   </svg>
                 ))}
               </span>
             </p>
-          </div>
+            <div className={s.heroActions}>
+              <a href="#coverage" className={`${s.btnPrimary} ${s.heroBtn}`} onClick={scrollToCoverage}>{hero.primaryCta}</a>
+              <WhatsAppLink className={`${s.btnWa} ${s.heroBtn}`} location="hero">{hero.whatsappCta}</WhatsAppLink>
+            </div>
           </div>
           <Picture {...IMG.rangeRover} priority className={s.heroImg} sizes="100vw" alt="Matte black Range Rover under the studio lights" />
         </section>
