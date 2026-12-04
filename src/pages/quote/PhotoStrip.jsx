@@ -1,12 +1,12 @@
 import s from './PhotoStrip.module.css';
 
 // One row of small photo cards, just before the reviews. Photos go in
-// content.js (photoStrip.items: { src, alt }). Until they arrive, the
-// row shows `placeholderCount` empty cards so the layout can be reviewed.
+// content.js (photoStrip.items: { src, alt }); the rest of the row is
+// filled with empty cards up to `placeholderCount` until they arrive.
 export default function PhotoStrip({ config }) {
-  const cards = config.items.length
-    ? config.items
-    : Array.from({ length: config.placeholderCount }, () => null);
+  // Photos first, then empty placeholder cards up to placeholderCount.
+  const empty = Math.max(0, config.placeholderCount - config.items.length);
+  const cards = [...config.items, ...Array.from({ length: empty }, () => null)];
 
   return (
     <section className={s.section} aria-label={config.label}>

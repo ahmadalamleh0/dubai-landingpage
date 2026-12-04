@@ -81,11 +81,13 @@ export const features = {
 
 // Photo strip — one row of small cards just before the reviews.
 // items: add { src: '/img/<name>.webp', alt: '...' } per photo when supplied.
-// Until then the row shows placeholderCount empty cards.
+// Cards without a photo yet show as empty placeholders.
 export const photoStrip = {
   label: 'Recent work',
-  placeholderCount: 6,
-  items: [],
+  placeholderCount: 6, // total cards; empty ones fill the row after the photos
+  items: [
+    { src: '/img/strip-range-rover-urus-600.webp', alt: 'Matte Range Rover and Lamborghini Urus in the studio' },
+  ],
 };
 
 // "Which PPF package works best for you?" — after the reviews.
