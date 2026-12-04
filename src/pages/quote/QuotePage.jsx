@@ -240,7 +240,7 @@ export default function QuotePage() {
               <WhatsAppLink className={`${s.btnWa} ${s.heroBtn}`} location="hero">{hero.whatsappCta}</WhatsAppLink>
             </div>
           </div>
-          <Picture {...IMG.rangeRover} priority className={s.heroImg} sizes="100vw" alt="Matte black Range Rover under the studio lights" />
+          <Picture {...IMG.porscheStudio} priority className={s.heroImg} sizes="100vw" alt="Blue Porsche 911 being worked on in the Wraptors Dubai studio" />
         </section>
 
         <FilmFinishes config={films} />
