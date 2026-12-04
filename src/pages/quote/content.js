@@ -26,18 +26,12 @@ export const header = {
   dockText: 'Text us',
 };
 
-// Offer-first hero for paid-ad traffic. The offer itself (name, price,
-// inclusions) is NOT confirmed yet — those three fields are PLACEHOLDERS
-// (dashed underline on the page). Replace them with the real campaign
-// details from Wraptors / the marketing specialist; never fill them with
-// invented prices, discounts, deadlines, warranties or extras.
+// Offer-first hero for paid-ad traffic. The offer details (name, price,
+// inclusions) are not confirmed yet, so the hero doesn't show them; never
+// add invented prices, discounts, deadlines, warranties or extras.
 export const hero = {
   eyebrow: 'Exclusive PPF offer · Dubai',
   title: 'Keep the paint you paid for.',
-  offerLabel: 'The offer',
-  offerName: '[Offer package name]', // PLACEHOLDER
-  offerPrice: '[Offer price]', // PLACEHOLDER
-  offerDetails: '[What the offer includes: coverage, film and any extras, as confirmed by Wraptors.]', // PLACEHOLDER
   // Confirmed, not an offer claim: what PPF does.
   benefit: 'Clear film that takes the stone chips, so your paint doesn’t.',
   // Google badge under the offer line (Google "G" + five stars, no text)
@@ -139,6 +133,48 @@ export const packageGuide = {
   contactTitle: 'Contact us today for a quote',
   contactPrimary: 'Get a quote',
   contactSecondary: 'Call us',
+};
+
+// PPF Coverage Explorer (yellow Ferrari) — replaces the package guide. Text
+// copied exactly from the live Wraptors Dubai PPF page (CMS section
+// "coverage"); the zones are in the same order as the photos.
+export const explorer = {
+  "eyebrow": "Coverage Explorer",
+  "heading": "PPF Coverage Explorer",
+  "text": "Explore how Paint Protection Film protects each high-impact zone of the vehicle.",
+  "ctaLabel": "Request This Coverage",
+  "zones": [
+    {
+      "label": "Full Car",
+      "title": "Full Vehicle Overview",
+      "desc": "Tap a zone on the car to explore PPF coverage — or select a panel below."
+    },
+    {
+      "label": "Hood",
+      "title": "Hood Protection",
+      "desc": "The hood is the first line of impact — exposed to stone chips, insects, and road debris at speed. PPF preserves the factory finish and self-heals light surface marks."
+    },
+    {
+      "label": "Front Bumper",
+      "title": "Front Bumper",
+      "desc": "Constant low-speed contact and high-speed debris make the front bumper one of the most vulnerable surfaces. Film coverage keeps it chip-free and showroom-ready."
+    },
+    {
+      "label": "Fenders & Mirrors",
+      "title": "Fenders & Mirrors",
+      "desc": "Front fenders take tyre throw-up and edge contact. Mirror housings face daily handling and wash cycles. Both benefit from durable, invisible film protection."
+    },
+    {
+      "label": "Doors & Rear Fender",
+      "title": "Doors & Rear Fender",
+      "desc": "Side panels accumulate parking scratches and door dings. Film adds an invisible barrier that absorbs impact and keeps every panel flawless."
+    },
+    {
+      "label": "Rear Bumper",
+      "title": "Rear Bumper",
+      "desc": "Loading contact and parking wear the rear bumper fastest. PPF protects the surface from abrasion without altering the OEM finish or sensor accuracy."
+    }
+  ]
 };
 
 // Enquiry details panel — opens inside the coverage section when a quote CTA

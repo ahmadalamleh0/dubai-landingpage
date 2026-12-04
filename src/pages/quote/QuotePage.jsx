@@ -4,10 +4,10 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, packageGuide, photoStrip } from './content.js';
+import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, photoStrip } from './content.js';
 import PhotoStrip from './PhotoStrip.jsx';
 import FeatureStrip from './FeatureStrip.jsx';
-import PackageGuide from './PackageGuide.jsx';
+import CoverageExplorer from './CoverageExplorer.jsx';
 import ClientReviews from './ClientReviews.jsx';
 import FilmFinishes from './FilmFinishes.jsx';
 import CoverageSelector from './CoverageSelector.jsx';
@@ -220,16 +220,6 @@ export default function QuotePage() {
           <h1 id="hero-title" className={s.heroTitle}>{hero.title}</h1>
           <div className={s.heroSide}>
             <p className={s.heroLead}>{hero.benefit}</p>
-            {/* The offer — name and price on one line, inclusions under it.
-                All three are placeholders until Wraptors confirms the campaign. */}
-            <div className={s.offer}>
-              <p className={s.offerLabel}>{hero.offerLabel}</p>
-              <p className={s.offerHead}>
-                <span className={s.offerName} data-tbc>{hero.offerName}</span>
-                <span className={s.offerPrice} data-tbc>{hero.offerPrice}</span>
-              </p>
-              <p className={s.offerDetails} data-tbc>{hero.offerDetails}</p>
-            </div>
             <div className={s.heroActions}>
               <a href="#coverage" className={s.btnPrimary} onClick={scrollToCoverage}>{hero.primaryCta}</a>
               <WhatsAppLink className={s.btnWa} location="hero">{hero.whatsappCta}</WhatsAppLink>
@@ -268,7 +258,7 @@ export default function QuotePage() {
           <ClientReviews />
         </div>
 
-        <PackageGuide config={packageGuide} onQuote={(location) => openForm(location)} phoneHref={brand.phoneHref} />
+        <CoverageExplorer section={explorer} onQuote={(zone) => openForm('coverage_explorer', { zone })} />
 
         <section id="faq" className={`${s.faq} ${s.anchor}`} aria-labelledby="faq-title">
           <h2 id="faq-title" className={s.faqTitle}>{faq.title}</h2>

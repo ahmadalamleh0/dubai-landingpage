@@ -1,0 +1,518 @@
+/* PPF COVERAGE EXPLORER — copied from the live Wraptors Dubai PPF page
+   (Wraptors Demo, src/components/PPFPage.module.css, origin/main ec199b1):
+   the explorer rules, its keyframes and its responsive rules, unchanged.
+   Additions for this page only: the live site's fonts/tokens below, and the
+   section's black background (the live page's body colour). */
+@font-face {
+  font-family: 'Ethnocentric';
+  src: url('./explorer/Ethnocentric-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Shared ──────────────────────────────────────────────────────────────── */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-ui, sans-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 14px;
+}
+
+/* ══ COVERAGE EXPLORER ═══════════════════════════════════════════════════════ */
+.explorerSection {
+  --font-ui: 'Rajdhani', 'Arial Narrow', sans-serif;
+  background: #000;
+  background: #05050c;
+  padding: 96px 0 88px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Eyebrow + title now sit centred above the whole explorer (image
+   included) instead of beside the controls panel. */
+.explorerHead {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 48px;
+  padding: 0 32px;
+}
+.explorerHead .eyebrow { margin: 0 0 14px; }
+
+.explorerLayout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 52px;
+  align-items: start;
+}
+
+.photoViewer {
+  position: sticky;
+  top: 100px;
+}
+
+.photoStage {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 3/2;
+  background: #060609;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 24px 64px rgba(0,0,0,0.70);
+}
+
+/* Mobile-only prepared-image stage — hidden on desktop, shown on mobile */
+.mobilePhotoStage {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/2;
+  background: #060609;
+}
+
+.photoSlot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  z-index: 0;
+}
+.photoSlotOn {
+  opacity: 1;
+  z-index: 1;
+}
+
+.stagePhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.filmHighlight {
+  position: absolute;
+  inset: 0;
+  background: rgba(210, 228, 255, 0.42);
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: center;
+  mask-position: center;
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: hlFadeIn 0.45s ease 0.46s forwards;
+  filter:
+    drop-shadow(0 0 2px rgba(255,255,255,0.75))
+    drop-shadow(0 0 10px rgba(255, 255, 255,0.55))
+    drop-shadow(0 0 28px rgba(255, 255, 255,0.18));
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes hlFadeIn {
+  to { opacity: 1; }
+}
+
+.filmShimmer {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.26) 50%,
+    transparent 100%
+  );
+  transform: skewX(-10deg) translateX(-160%);
+  animation: shimmerSweep 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.90s forwards;
+  pointer-events: none;
+}
+
+@keyframes shimmerSweep {
+  from { transform: skewX(-10deg) translateX(-160%); }
+  to   { transform: skewX(-10deg) translateX(360%); }
+}
+
+.photoDesc {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 72px 26px 24px;
+  background: linear-gradient(to top,
+    rgba(2,2,10,0.92) 0%,
+    rgba(2,2,10,0.76) 24%,
+    rgba(2,2,10,0.40) 52%,
+    transparent 100%
+  );
+  z-index: 10;
+  pointer-events: none;
+  animation: descIn 0.40s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.photoDescEye {
+  display: block;
+  font-family: var(--font-ui, sans-serif);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255,0.78);
+  margin-bottom: 6px;
+}
+
+.photoDescTitle {
+  font-family: 'Ethnocentric', 'Cinzel', Georgia, serif;
+  font-size: clamp(0.9rem, 1.6vw, 1.15rem);
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+  line-height: 1.25;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.70);
+}
+
+.photoDescText {
+  font-size: 0.80rem;
+  color: rgba(255,255,255,0.58);
+  line-height: 1.62;
+  margin: 0;
+  max-width: 420px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.55);
+}
+
+.photoDescMobile { display: none; }
+
+.calloutSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 11;
+  overflow: visible;
+}
+
+.calloutRing {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 0.35;
+  animation: ringPulse 2.4s ease-in-out 0.55s infinite;
+}
+
+@keyframes ringPulse {
+  0%, 100% { r: 2.4; opacity: 0.55; }
+  50%       { r: 3.2; opacity: 0.20; }
+}
+
+.calloutDot {
+  fill: rgba(255, 255, 255, 0.92);
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255,0.70));
+}
+
+.calloutLine {
+  stroke: rgba(255, 255, 255, 0.52);
+  stroke-width: 0.25;
+  fill: none;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: lineDrawIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.46s forwards;
+}
+
+@keyframes lineDrawIn {
+  to { stroke-dashoffset: 0; }
+}
+
+.calloutLabel {
+  position: absolute;
+  z-index: 12;
+  pointer-events: none;
+  max-width: 35%;
+  padding: 10px 14px 12px;
+  background: rgba(3, 3, 12, 0.82);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(-5px);
+  animation: labelIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.82s forwards;
+}
+
+@keyframes labelIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.calloutEye {
+  display: block;
+  font-family: var(--font-ui, sans-serif);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+  margin-bottom: 5px;
+}
+
+.calloutTitle {
+  font-family: 'Ethnocentric', 'Cinzel', Georgia, serif;
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: 0.04em;
+  margin: 0 0 6px;
+  line-height: 1.28;
+}
+
+.calloutDesc {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.50);
+  line-height: 1.58;
+  margin: 0;
+}
+
+.hotspotLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  opacity: 0;
+  animation: hotspotIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hotspotIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.55); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.hotspotRing {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  animation: hotspotPulse 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes hotspotPulse {
+  0%, 100% { transform: scale(1);   opacity: 0.45; }
+  60%       { transform: scale(2.0); opacity: 0; }
+}
+
+.hotspotDot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 1.5px rgba(255,255,255,0.20),
+    0 0 7px  rgba(255,255,255,0.55),
+    0 0 16px rgba(255, 255, 255, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  pointer-events: none;
+}
+
+.hotspot:hover .hotspotDot,
+.hotspot:focus-visible .hotspotDot {
+  transform: scale(1.5);
+  box-shadow:
+    0 0 0 2px   rgba(255,255,255,0.32),
+    0 0 10px    rgba(255,255,255,0.75),
+    0 0 24px    rgba(200, 28, 28, 0.42);
+}
+
+.hotspotLabel {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%) translateY(5px);
+  white-space: nowrap;
+  background: rgba(4, 4, 14, 0.88);
+  border: 1px solid rgba(255,255,255,0.11);
+  border-radius: 6px;
+  padding: 4px 9px 5px;
+  font-family: var(--font-ui, sans-serif);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.hotspot:hover .hotspotLabel,
+.hotspot:focus-visible .hotspotLabel {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ctrlPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 4px;
+}
+
+.ctrlHead { }
+
+.explorerTitle {
+  font-family: 'Ethnocentric', 'Cinzel', Georgia, serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+
+.explorerSub {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.38);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.zoneGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.zoneBtn {
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.09);
+  background: rgba(255,255,255,0.03);
+  color: rgba(255,255,255,0.48);
+  font-family: var(--font-ui, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.18s ease;
+  line-height: 1.3;
+}
+.zoneBtn:hover {
+  border-color: rgba(255, 255, 255,0.32);
+  color: rgba(255,255,255,0.84);
+  background: rgba(255, 255, 255,0.06);
+}
+.zoneBtnOn {
+  border-color: rgba(255, 255, 255,0.62) !important;
+  background: rgba(255, 255, 255,0.12) !important;
+  color: #fff !important;
+  box-shadow: 0 0 14px rgba(255, 255, 255,0.13);
+}
+
+@keyframes descIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.explorerCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255,0.36);
+  background: linear-gradient(135deg, rgba(255, 255, 255,0.10) 0%, rgba(255, 255, 255,0.06) 100%);
+  color: rgba(255,255,255,0.88);
+  font-family: var(--font-ui, sans-serif);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.22s ease;
+  align-self: flex-start;
+}
+.explorerCta:hover {
+  border-color: rgba(255, 255, 255,0.68);
+  background: linear-gradient(135deg, rgba(255, 255, 255,0.18) 0%, rgba(255, 255, 255,0.12) 100%);
+  box-shadow: 0 0 28px rgba(255, 255, 255,0.16);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.explorerCtaArrow {
+  font-size: 1rem;
+  transition: transform 0.20s ease;
+}
+.explorerCta:hover .explorerCtaArrow { transform: translateX(4px); }
+
+
+/* ── Responsive (explorer rules only) ── */
+@media (max-width: 1100px) {
+  .explorerLayout  { grid-template-columns: 1fr 340px; gap: 36px; }
+}
+
+@media (max-width: 860px) {
+  .explorerLayout { grid-template-columns: 1fr; }
+  .photoViewer    { position: static; }
+}
+
+@media (max-width: 768px) {
+  .container   { padding: 0 20px; }
+  .explorerSection { padding: 64px 0 52px; }
+  .zoneGrid     { grid-template-columns: 1fr 1fr; }
+  /* ── Coverage Explorer: mobile ── */
+  /* Heading has its own padding since the container's is stripped below */
+  .explorerHead { padding: 0 20px; margin-bottom: 32px; }
+  /* Remove container side-padding so the photo goes full-bleed */
+  .explorerSection > .container { padding-left: 0; padding-right: 0; }
+  /* Collapse gap so photo & controls sit flush */
+  .explorerLayout { gap: 0; }
+  /* Swap stages: hide the live overlay system, show the prepared screenshots */
+  .photoStage { display: none; }
+  .mobilePhotoStage { display: block; aspect-ratio: 4/3; border-radius: 0; min-height: 260px; }
+  /* Hide desktop-only decorations */
+  .calloutSvg, .calloutLabel { display: none; }
+  /* Hide all text overlaid on the photo */
+  .photoDesc { display: none !important; }
+  /* Remove tap-dot hotspots — zone buttons below replace them */
+  .hotspotLayer { display: none; }
+  /* Description is desktop-only copy; nothing to show above the buttons on mobile */
+  .ctrlHead { display: none; }
+  .explorerSub { display: none; }
+  /* Buttons sit directly below the image with a small gap */
+  .ctrlPanel { padding: 14px 20px 0; }
+}

@@ -108,11 +108,11 @@
     linear-gradient(180deg, rgb(0 0 0 / 0.45) 0%, rgb(0 0 0 / 0) 22%, rgb(0 0 0 / 0) 75%, #000 100%);
 }
 @media (max-width: 999px) {
-  /* Phones/tablets: copy at the top, the car shows in full underneath. */
-  .hero { align-items: flex-start; padding-bottom: clamp(16rem, 70vw, 30rem); }
-  .heroImg { top: auto; bottom: 0; height: auto; } /* whole photo, anchored to the bottom */
+  /* Phones/tablets: same full-screen photo from the top, copy over it. */
+  .hero { align-items: flex-start; }
+  .heroImg { object-position: 50% 50%; }
   .hero::after {
-    background: linear-gradient(180deg, rgb(0 0 0 / 0.78) 0%, rgb(0 0 0 / 0.6) 45%, rgb(0 0 0 / 0.1) 68%, rgb(0 0 0 / 0) 85%, #000 100%);
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.5) 40%, rgb(0 0 0 / 0.12) 65%, rgb(0 0 0 / 0.1) 85%, #000 100%);
   }
 }
 .heroEyebrow {
@@ -122,18 +122,6 @@
 .heroSide { margin-top: clamp(1.25rem, 2.6vw, 1.9rem); display: grid; justify-items: start; gap: 1.5rem; }
 .heroLead { font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.55; color: #cfcfcf; max-width: 40ch; }
 
-/* The offer: one quiet glass panel — name + price on a line, inclusions below. */
-.offer {
-  width: min(100%, 34rem); padding: 1.1rem 1.35rem 1.2rem; border-radius: 22px;
-  background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
-}
-.offerLabel { color: var(--muted); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
-.offerHead {
-  margin-top: 0.45rem; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.25rem;
-}
-.offerName { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; }
-.offerPrice { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
-.offerDetails { margin-top: 0.5rem; color: #bdbdbd; font-size: 0.92rem; line-height: 1.55; }
 .badge {
   display: inline-flex; align-items: center; gap: 0.65rem;
   padding: 0.55rem 0.95rem 0.55rem 0.75rem; border-radius: 999px;
