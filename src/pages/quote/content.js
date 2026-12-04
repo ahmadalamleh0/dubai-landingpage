@@ -31,7 +31,7 @@ export const header = {
 // add invented prices, discounts, deadlines, warranties or extras.
 export const hero = {
   eyebrow: 'Exclusive PPF offer · Dubai',
-  title: 'Keep the paint you paid for.',
+  title: 'Limited Time offer available on our Clear Bra & Paint Protection Film',
   // Confirmed, not an offer claim: what PPF does.
   benefit: 'Clear film that takes the stone chips, so your paint doesn’t.',
   // Google badge under the offer line (Google "G" + five stars, no text)

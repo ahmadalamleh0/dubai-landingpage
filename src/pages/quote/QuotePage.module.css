@@ -96,8 +96,8 @@
 }
 .heroText { position: relative; max-width: 40rem; }
 .heroTitle {
-  font-weight: 600; font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: 0.98; letter-spacing: -0.04em;
-  max-width: 14ch; text-wrap: balance;
+  font-weight: 500; font-size: clamp(1.65rem, 2.9vw, 2.7rem); line-height: 1.12; letter-spacing: -0.025em;
+  max-width: 26ch; text-wrap: balance;
 }
 .heroImg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; }
 /* Legibility: dark on the left behind the copy, fading out over the car, plus a fade into the page below. */
@@ -122,16 +122,18 @@
 .heroBottom { position: relative; display: grid; justify-items: start; gap: 1rem; }
 /* Smaller, quieter pills for the hero only. */
 .heroBtn { min-height: 2.75rem; padding: 0 1.35rem; font-size: 0.68rem; letter-spacing: 0.2em; }
-.heroLead { margin-top: clamp(1rem, 2vw, 1.4rem); font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.55; color: #cfcfcf; max-width: 40ch; }
+.heroLead { margin-top: clamp(0.8rem, 1.6vw, 1.1rem); font-size: clamp(0.95rem, 1.2vw, 1.05rem); line-height: 1.6; color: #bdbdbd; max-width: 42ch; }
 
+/* Hero reviews badge: small dark glass pill — G mark, stars, label. */
 .badge {
-  display: inline-flex; align-items: center; gap: 0.65rem;
-  padding: 0.42rem 0.8rem 0.42rem 0.6rem; border-radius: 999px;
-  background: var(--pill-light); border: 1px solid rgb(255 255 255 / 0.9); box-shadow: var(--pill-light-shadow);
-  color: #0b0b0b;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.38rem 0.75rem 0.38rem 0.55rem; border-radius: 999px;
+  background: rgb(10 10 10 / 0.55); border: 1px solid rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 }
 .badge svg { display: block; }
-.stars { display: inline-flex; gap: 2px; color: #fbbc05; filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.15)); }
+.stars { display: inline-flex; gap: 1px; color: #fbbc05; }
+.badgeText { color: #e6e6e6; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; }
 .heroActions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
 /* ---------- enquiry details panel (inside the coverage section) ---------- */
