@@ -214,9 +214,25 @@ export default function QuotePage() {
 
       <main id="top">
         <section className={s.hero} aria-labelledby="hero-title" ref={heroRef}>
+          <div className={s.heroText}>
+          <p className={s.heroEyebrow}>{hero.eyebrow}</p>
           <h1 id="hero-title" className={s.heroTitle}>{hero.title}</h1>
           <div className={s.heroSide}>
-            <p className={s.heroLead}>{hero.lead}</p>
+            <p className={s.heroLead}>{hero.benefit}</p>
+            {/* The offer — name and price on one line, inclusions under it.
+                All three are placeholders until Wraptors confirms the campaign. */}
+            <div className={s.offer}>
+              <p className={s.offerLabel}>{hero.offerLabel}</p>
+              <p className={s.offerHead}>
+                <span className={s.offerName} data-tbc>{hero.offerName}</span>
+                <span className={s.offerPrice} data-tbc>{hero.offerPrice}</span>
+              </p>
+              <p className={s.offerDetails} data-tbc>{hero.offerDetails}</p>
+            </div>
+            <div className={s.heroActions}>
+              <a href="#coverage" className={s.btnPrimary} onClick={scrollToCoverage}>{hero.primaryCta}</a>
+              <WhatsAppLink className={s.btnWa} location="hero">{hero.whatsappCta}</WhatsAppLink>
+            </div>
             <p className={s.badge}>
               <span className="sr-only">{hero.badgeLabel}</span>
               <GoogleG />
@@ -228,11 +244,9 @@ export default function QuotePage() {
                 ))}
               </span>
             </p>
-            <div className={s.heroActions}>
-              <a href="#coverage" className={s.btnPrimary} onClick={scrollToCoverage}>{hero.primaryCta}</a>
-              <WhatsAppLink className={s.btnWa} location="hero">{hero.whatsappCta}</WhatsAppLink>
-            </div>
           </div>
+          </div>
+          <Picture {...IMG.rangeRover} priority className={s.heroImg} sizes="(min-width: 1000px) 40vw, 100vw" alt="Matte black Range Rover under the studio lights" />
         </section>
 
         <FilmFinishes config={films} />

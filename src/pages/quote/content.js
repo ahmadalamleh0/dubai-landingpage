@@ -26,12 +26,23 @@ export const header = {
   dockText: 'Text us',
 };
 
+// Offer-first hero for paid-ad traffic. The offer itself (name, price,
+// inclusions) is NOT confirmed yet — those three fields are PLACEHOLDERS
+// (dashed underline on the page). Replace them with the real campaign
+// details from Wraptors / the marketing specialist; never fill them with
+// invented prices, discounts, deadlines, warranties or extras.
 export const hero = {
-  title: 'PAINT PROTECTION FILM',
-  lead: 'Limited Time offer available on our Clear Bra & Paint Protection Film',
+  eyebrow: 'Exclusive PPF offer · Dubai',
+  title: 'Keep the paint you paid for.',
+  offerLabel: 'The offer',
+  offerName: '[Offer package name]', // PLACEHOLDER
+  offerPrice: '[Offer price]', // PLACEHOLDER
+  offerDetails: '[What the offer includes: coverage, film and any extras, as confirmed by Wraptors.]', // PLACEHOLDER
+  // Confirmed, not an offer claim: what PPF does.
+  benefit: 'Clear film that takes the stone chips, so your paint doesn’t.',
   // Google badge under the offer line (Google "G" + five stars, no text)
   badgeLabel: '5-star Google reviews', // read by screen readers only
-  primaryCta: 'Build your coverage', // scrolls to the coverage selector
+  primaryCta: 'Claim your PPF offer', // scrolls to the coverage selector, where the quote form opens
   whatsappCta: 'Ask on WhatsApp',
 };
 
