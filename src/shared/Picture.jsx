@@ -34,5 +34,5 @@ export const IMG = {
   bentayga: { name: 'bentayga-front', widths: [480, 800, 1080], w: 1080, h: 1439 },
   carbon: { name: 'carbon-detail', widths: [480, 800, 1080], w: 1080, h: 1920 },
   gtrWide: { name: 'gtr-studio-wide', widths: [800, 1280], w: 1280, h: 528 },
-  rangeRover: { name: 'range-rover-studio', widths: [480, 800, 1200], w: 1200, h: 1600 },
+  rangeRover: { name: 'range-rover-studio', widths: [480, 800, 1200, 1600, 2000], w: 2000, h: 2667 },
 };

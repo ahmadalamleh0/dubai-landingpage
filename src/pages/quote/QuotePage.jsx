@@ -4,7 +4,8 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, packageGuide } from './content.js';
+import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, packageGuide, photoStrip } from './content.js';
+import PhotoStrip from './PhotoStrip.jsx';
 import FeatureStrip from './FeatureStrip.jsx';
 import PackageGuide from './PackageGuide.jsx';
 import ClientReviews from './ClientReviews.jsx';
@@ -246,7 +247,7 @@ export default function QuotePage() {
             </p>
           </div>
           </div>
-          <Picture {...IMG.rangeRover} priority className={s.heroImg} sizes="(min-width: 1000px) 40vw, 100vw" alt="Matte black Range Rover under the studio lights" />
+          <Picture {...IMG.rangeRover} priority className={s.heroImg} sizes="100vw" alt="Matte black Range Rover under the studio lights" />
         </section>
 
         <FilmFinishes config={films} />
@@ -260,6 +261,8 @@ export default function QuotePage() {
         </CoverageSelector>
 
         <FeatureStrip config={features} phoneDisplay={brand.phoneDisplay} phoneHref={brand.phoneHref} />
+
+        <PhotoStrip config={photoStrip} />
 
         <div id="reviews" className={s.anchor}>
           <ClientReviews />
@@ -280,7 +283,6 @@ export default function QuotePage() {
         </section>
 
         <section className={s.final} aria-labelledby="final-title">
-          <Picture {...IMG.yellowFront} className={s.finalImg} sizes="(min-width: 760px) 40vw, 100vw" alt="Yellow Ferrari front end under studio lights" />
           <div className={s.finalText}>
             <h2 id="final-title" className={s.finalTitle}>{finalCta.title}</h2>
             <p className={s.muted}>{finalCta.lead}</p>

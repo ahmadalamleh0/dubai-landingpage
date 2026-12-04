@@ -87,17 +87,33 @@
 .menu a:hover, .menu a:focus-visible { background: rgb(255 255 255 / 0.06); color: #fff; }
 
 /* ---------- hero: one stacked column ---------- */
-.hero { max-width: var(--max); margin: 0 auto; padding: clamp(8.5rem, 14vw, 12rem) var(--gutter) clamp(3.5rem, 7vw, 6rem); }
+/* Full-bleed photo hero: the Range Rover fills the screen, the copy sits on
+   the left over a dark gradient. Content still lines up with --max. */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100svh; display: flex; align-items: center;
+  padding: clamp(8.5rem, 12vw, 10rem) max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))) clamp(3.5rem, 7vw, 6rem);
+}
+.heroText { position: relative; max-width: 40rem; }
 .heroTitle {
   font-weight: 600; font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: 0.98; letter-spacing: -0.04em;
   max-width: 14ch; text-wrap: balance;
 }
-/* Desktop: copy left, photo right. Below 1000px the photo follows the CTAs. */
-.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
-.heroImg { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; border-radius: 28px; border: 1px solid var(--glass-border); }
+.heroImg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; }
+/* Legibility: dark on the left behind the copy, fading out over the car, plus a fade into the page below. */
+.hero::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.88) 0%, rgb(0 0 0 / 0.62) 38%, rgb(0 0 0 / 0.08) 72%),
+    linear-gradient(180deg, rgb(0 0 0 / 0.45) 0%, rgb(0 0 0 / 0) 22%, rgb(0 0 0 / 0) 75%, #000 100%);
+}
 @media (max-width: 999px) {
-  .hero { grid-template-columns: 1fr; }
-  .heroImg { aspect-ratio: 4 / 3.4; }
+  /* Phones/tablets: copy at the top, the car shows in full underneath. */
+  .hero { align-items: flex-start; padding-bottom: clamp(16rem, 70vw, 30rem); }
+  .heroImg { top: auto; bottom: 0; height: auto; } /* whole photo, anchored to the bottom */
+  .hero::after {
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.78) 0%, rgb(0 0 0 / 0.6) 45%, rgb(0 0 0 / 0.1) 68%, rgb(0 0 0 / 0) 85%, #000 100%);
+  }
 }
 .heroEyebrow {
   margin-bottom: clamp(1rem, 2vw, 1.4rem);
@@ -192,9 +208,7 @@
 /* ---------- closing CTA ---------- */
 .final {
   max-width: var(--max); margin: clamp(4rem, 8vw, 6.5rem) auto 0; padding: 0 var(--gutter);
-  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4rem); align-items: center;
 }
-.finalImg { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 28px; }
 .finalTitle { font-weight: 600; font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1.04; letter-spacing: -0.04em; }
 .finalText .muted { margin-top: 1rem; font-size: 1.05rem; }
 .finalActions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -212,10 +226,6 @@
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .faq { grid-template-columns: 1fr; }
-}
-@media (max-width: 860px) {
-  .final { grid-template-columns: 1fr; }
-  .finalImg { aspect-ratio: 16 / 10; }
 }
 @media (max-width: 600px) {
   .row { grid-template-columns: 1fr; }

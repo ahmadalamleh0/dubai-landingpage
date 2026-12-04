@@ -85,6 +85,15 @@ export const features = {
   callLabel: 'Call',
 };
 
+// Photo strip — one row of small cards just before the reviews.
+// items: add { src: '/img/<name>.webp', alt: '...' } per photo when supplied.
+// Until then the row shows placeholderCount empty cards.
+export const photoStrip = {
+  label: 'Recent work',
+  placeholderCount: 6,
+  items: [],
+};
+
 // "Which PPF package works best for you?" — after the reviews.
 // areas = which panels the car drawing tints for each package (PLACEHOLDER,
 // same caveat as coverage.packages). selectorPackage links a card to the
