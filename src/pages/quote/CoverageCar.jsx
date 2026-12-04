@@ -38,8 +38,8 @@ function Wheel({ cx, cy, rx, ry, far, uid }) {
   );
 }
 
-// variant="tan": static display (no hover/clicks), selected panels tinted tan —
-// used by the package cards.
+// variant="static": display only (no hover/clicks) — used by the package
+// cards; selected panels use the same neutral sheen as the selector.
 export default function CoverageCar({ view, selected, hovered = null, onToggle = () => {}, onHover = () => {}, variant }) {
   const art = vehicleViews[view];
   const uid = `car${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
@@ -58,7 +58,7 @@ export default function CoverageCar({ view, selected, hovered = null, onToggle =
   const areaIds = art.order ? art.order.filter((id) => art.areas[id]) : Object.keys(art.areas);
 
   return (
-    <svg className={`${s.car} ${variant === 'tan' ? s.tan : ''} ${art.image ? s.photoCar : ''}`} viewBox={`${X} ${Y} ${W} ${H}`} aria-hidden="true" focusable="false">
+    <svg className={`${s.car} ${variant === 'static' ? s.static : ''} ${art.image ? s.photoCar : ''}`} viewBox={`${X} ${Y} ${W} ${H}`} aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={`${uid}-top`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={tones.top[0]} y2={tones.top[1]}>
           <stop offset="0" stopColor="#a3a9b1" />

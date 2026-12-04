@@ -43,7 +43,7 @@ To replace the artwork with real renders, edit only `vehicleArt.js`: per view, s
 
 The enquiry carries `coverage` (package id, `custom` or `unsure`), `coverage_label` (e.g. "Track Pack (customised)") and `coverage_areas` (area names).
 
-Page 2 order: hero → film finishes → coverage selector (the enquiry details panel opens inside it from any quote CTA, `#get-price`) → feature strip → reviews → package guide → FAQ → closing CTA. Base palette is neutral (black, charcoal, white, greys); exceptions: green call block, tan package guide, Google-yellow stars.
+Page 2 order: hero → film finishes → coverage selector (the enquiry details panel opens inside it from any quote CTA, `#get-price`) → feature strip → reviews → package guide → FAQ → closing CTA. Base palette is neutral (black, charcoal, white, greys); exceptions: green call block, Google-yellow stars.
 
 The reviews section (`ClientReviews.jsx` / `.module.css`) reuses the live Wraptors Dubai site's section design (`Wraptors Demo`, origin/main `ec199b1`) with the four Wraptors Dubai Google reviews supplied by the client (same set as Wraptors Demo commit `ff1b09c`). Owner replies and rating-only reviews are not shown; its red details are neutral here.
 
