@@ -4,7 +4,7 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, photoStrip, reviews } from './content.js';
+import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, photoStrip, reviews, trustStats } from './content.js';
 import PhotoStrip from './PhotoStrip.jsx';
 import NeonLogo from './NeonLogo.jsx';
 import FeatureStrip from './FeatureStrip.jsx';
@@ -285,6 +285,15 @@ export default function QuotePage() {
               <WhatsAppLink className={s.btnWa} location="final">{finalCta.whatsapp}</WhatsAppLink>
             </div>
           </div>
+          {/* Trust box: reviews, years, network, studio (content.js trustStats) */}
+          <ul className={s.stats}>
+            {trustStats.map((st) => (
+              <li key={st.title} className={s.stat}>
+                <p className={s.statTitle}>{st.title}</p>
+                <p className={s.statText}>{st.text}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
 
