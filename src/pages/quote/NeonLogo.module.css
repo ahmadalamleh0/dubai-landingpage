@@ -41,6 +41,12 @@
   animation: powerOnPlace 0.9s linear 1.05s backwards;
 }
 
+/* Sign scenes (toggled from JS). Neon drops out almost instantly and
+   comes back just as fast; the unlit glass stays visible underneath. */
+.wordOff .lit { opacity: 0.08; transition: none; }
+.wordDim .lit { opacity: 0.45; transition: none; }
+.placeOff .place { color: rgb(200 170 225 / 0.3); text-shadow: none; }
+
 /* Off → on: two brief catches, a dip, then it settles and stays lit. */
 @keyframes powerOn {
   0%, 7%, 13% { opacity: 0; }
