@@ -72,7 +72,7 @@ export const films = {
   pendingDescription: 'Film details to be confirmed.',
 };
 
-// Feature strip after the coverage / quote section. The call block uses
+// Feature strip right after the coverage selector, before the photos. The call block uses
 // brand.phoneDisplay / phoneHref.
 export const features = {
   items: [
