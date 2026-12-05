@@ -115,15 +115,13 @@ export const films = {
   pendingDescription: 'Details to be confirmed.',
 };
 
-// Feature strip right after the coverage selector, before the photos. The call block uses
-// brand.phoneHref (the button shows no number).
+// Feature strip right after the coverage selector, before the photos.
 export const features = {
   items: [
     { id: 'invisible', label: 'Invisible layer of protection' },
     { id: 'self-healing', label: 'Self-healing properties' },
     { id: 'resale', label: 'Increase resale value' },
   ],
-  callLabel: 'Call us', // button only; the number itself is in the footer
 };
 
 // Photo strip — large photo cards between the coverage selector and the film finishes.

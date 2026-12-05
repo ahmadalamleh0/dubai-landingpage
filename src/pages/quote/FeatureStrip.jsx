@@ -1,7 +1,6 @@
-import { track } from '../../shared/tracking.js';
 import s from './FeatureStrip.module.css';
 
-// Three benefits on a glossy white panel + a call block on the right.
+// Three benefits on a dark glass panel.
 const ICONS = {
   invisible: (
     <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
@@ -27,7 +26,7 @@ const ICONS = {
   ),
 };
 
-export default function FeatureStrip({ config, phoneHref }) {
+export default function FeatureStrip({ config }) {
   return (
     <section className={s.section} aria-label="Why paint protection film">
       <div className={s.strip}>
@@ -39,9 +38,6 @@ export default function FeatureStrip({ config, phoneHref }) {
             </li>
           ))}
         </ul>
-        <a className={s.call} href={phoneHref} onClick={() => track('call_click', { location: 'feature_strip' })}>
-          <span>{config.callLabel}</span>
-        </a>
       </div>
     </section>
   );

@@ -252,7 +252,7 @@ export default function QuotePage() {
           )}
         </CoverageSelector>
 
-        <FeatureStrip config={features} phoneHref={brand.phoneHref} />
+        <FeatureStrip config={features} />
 
         <PhotoStrip config={photoStrip} />
 
