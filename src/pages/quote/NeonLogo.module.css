@@ -5,7 +5,7 @@
   --glow: 178 48 255;        /* violet halo */
   --deep: 104 16 190;        /* deep purple spill */
   --unlit: rgb(150 110 175 / 0.22);
-  --w: clamp(92px, 8.4vw, 118px);
+  --w: clamp(92px, 7.4vw, 104px);
   position: relative; display: inline-block; width: var(--w);
   /* room for the DUBAI line under the underline's right end */
   padding-bottom: calc(var(--w) * 0.02);
