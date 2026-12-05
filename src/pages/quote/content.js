@@ -301,7 +301,7 @@ export const faq = {
   ],
 };
 
-// Trust box (2x2) beside the closing CTA.
+// Trust box (2x2) right after the photos.
 // Sources: established 2016 and 1,000+ reviews are the client's own figures
 // (2026-12-05; the Dubai site's Academy badge says "EST. 2015"); "16
 // locations worldwide" is stated on the live Wraptors Dubai site. The

@@ -256,6 +256,18 @@ export default function QuotePage() {
 
         <PhotoStrip config={photoStrip} />
 
+        {/* Trust box: reviews, years, network, studio (content.js trustStats) */}
+        <section className={s.trust} aria-label="About Wraptors">
+          <ul className={s.stats}>
+            {trustStats.map((st) => (
+              <li key={st.title} className={s.stat}>
+                <p className={s.statTitle}>{st.title}</p>
+                <p className={s.statText}>{st.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <FilmFinishes config={films} />
 
         <div id="reviews" className={s.anchor}>
@@ -285,15 +297,6 @@ export default function QuotePage() {
               <WhatsAppLink className={s.btnWa} location="final">{finalCta.whatsapp}</WhatsAppLink>
             </div>
           </div>
-          {/* Trust box: reviews, years, network, studio (content.js trustStats) */}
-          <ul className={s.stats}>
-            {trustStats.map((st) => (
-              <li key={st.title} className={s.stat}>
-                <p className={s.statTitle}>{st.title}</p>
-                <p className={s.statText}>{st.text}</p>
-              </li>
-            ))}
-          </ul>
         </section>
       </main>
 
