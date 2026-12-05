@@ -72,10 +72,7 @@
 .menuOpen .menuIcon { background: transparent; }
 .menuOpen .menuIcon::before { transform: translateY(6px) rotate(45deg); }
 .menuOpen .menuIcon::after { transform: translateY(-6px) rotate(-45deg); }
-.logo {
-  justify-self: center; text-decoration: none; color: #fff;
-  font-weight: 800; font-style: italic; font-size: 1.35rem; letter-spacing: -0.02em; text-transform: uppercase;
-}
+.logo { justify-self: center; display: inline-flex; text-decoration: none; border-radius: 12px; }
 .headerCta { justify-self: end; min-height: 3.25rem; padding: 0 1.6rem; }
 .menu {
   margin-top: 0.5rem; padding: 0.5rem; border-radius: 26px;
@@ -229,7 +226,6 @@
   .heroBtn { padding: 0 1.05rem; font-size: 0.62rem; letter-spacing: 0.16em; }
   .capsule { gap: 0.4rem; padding: 0.35rem; }
   .menuBtn { width: 2.9rem; height: 2.9rem; }
-  .logo { font-size: 1.15rem; }
   .headerCta { min-height: 2.9rem; padding: 0 0.95rem; font-size: 0.66rem; letter-spacing: 0.14em; }
   .capsule { grid-template-columns: 2.9rem 1fr auto; }
 }

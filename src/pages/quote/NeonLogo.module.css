@@ -1,0 +1,60 @@
+/* Header neon sign — the Wraptors wordmark tubes (neonSignPaths.js) at
+   header size. Unlit glass underneath, the lit tube (violet body + pale core)
+   on top. The glow is a tight, static filter; only opacity animates. */
+.sign {
+  --glow: 178 48 255;        /* violet halo */
+  --deep: 104 16 190;        /* deep purple spill */
+  --unlit: rgb(150 110 175 / 0.22);
+  --w: clamp(92px, 8.4vw, 118px);
+  position: relative; display: inline-block; width: var(--w);
+  /* room for the DUBAI line under the underline's right end */
+  padding-bottom: calc(var(--w) * 0.02);
+  line-height: 0;
+}
+.word { position: relative; display: block; width: 100%; }
+.word svg {
+  display: block; width: 100%; height: auto; overflow: visible;
+  fill: none; stroke-linecap: round; stroke-linejoin: round;
+}
+.unlit { stroke: var(--unlit); stroke-width: 1px; }
+.lit {
+  position: absolute; inset: 0;
+  filter:
+    drop-shadow(0 0 0.6px rgb(var(--glow) / 0.95))
+    drop-shadow(0 0 3px rgb(var(--glow) / 0.55))
+    drop-shadow(0 0 7px rgb(var(--deep) / 0.4));
+  animation: powerOn 1.7s cubic-bezier(0.3, 0, 0.2, 1) 0.35s backwards;
+}
+.body { stroke: rgb(186 72 255); stroke-width: 1.6px; }
+.core { stroke: #f0d4ff; stroke-width: 0.5px; }
+
+/* DUBAI: small tracked caps in its place on the real sign — right of the
+   underline, level with its lowest point. */
+.place {
+  position: absolute; right: 2%; bottom: calc(var(--w) * -0.035);
+  margin-right: -0.42em;
+  font-family: 'Manrope', system-ui, sans-serif; font-weight: 700;
+  font-size: max(7px, calc(var(--w) * 0.072)); line-height: 1;
+  letter-spacing: 0.42em; text-transform: uppercase; white-space: nowrap;
+  color: #dcb0ff;
+  text-shadow: 0 0 2px rgb(var(--glow) / 0.95), 0 0 6px rgb(var(--glow) / 0.5);
+  animation: powerOnPlace 0.9s linear 1.05s backwards;
+}
+
+/* Off → on: two brief catches, a dip, then it settles and stays lit. */
+@keyframes powerOn {
+  0%, 7%, 13% { opacity: 0; }
+  4%          { opacity: 0.7; }
+  10%         { opacity: 0.9; }
+  18%         { opacity: 0.4; }
+  34%         { opacity: 0.82; }
+  100%        { opacity: 1; }
+}
+@keyframes powerOnPlace {
+  0%, 25% { color: var(--unlit); text-shadow: none; }
+  14%     { color: rgb(240 225 255 / 0.8); text-shadow: 0 0 4px rgb(var(--glow) / 0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lit, .place { animation: none; }
+}

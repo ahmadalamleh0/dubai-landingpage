@@ -6,6 +6,7 @@ import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, photoStrip } from './content.js';
 import PhotoStrip from './PhotoStrip.jsx';
+import NeonLogo from './NeonLogo.jsx';
 import FeatureStrip from './FeatureStrip.jsx';
 import CoverageExplorer from './CoverageExplorer.jsx';
 import ClientReviews from './ClientReviews.jsx';
@@ -149,7 +150,7 @@ function SiteHeader({ onQuote }) {
         >
           <span className={s.menuIcon} aria-hidden="true" />
         </button>
-        <a href="#top" className={s.logo}>{brand.name}</a>
+        <a href="#top" className={s.logo} aria-label={`${brand.name} — back to top`}><NeonLogo /></a>
         <button type="button" className={`${s.btnPrimary} ${s.headerCta}`} onClick={() => { setOpen(false); onQuote(); }}>
           {header.cta}
         </button>
