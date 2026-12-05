@@ -93,8 +93,9 @@
 }
 .heroText { position: relative; max-width: 40rem; }
 .heroTitle {
-  font-weight: 500; font-size: clamp(1.65rem, 2.9vw, 2.7rem); line-height: 1.12; letter-spacing: -0.025em;
-  max-width: 26ch; text-wrap: balance;
+  /* Heavier and tighter for more presence; still sized to leave the photo room. */
+  font-weight: 650; font-size: clamp(1.85rem, 3.25vw, 3rem); line-height: 1.06; letter-spacing: -0.035em;
+  max-width: 22ch; text-wrap: balance;
 }
 .heroImg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; }
 /* Legibility: dark on the left behind the copy, fading out over the car, plus a fade into the page below. */
@@ -119,7 +120,7 @@
 .heroBottom { position: relative; display: grid; justify-items: start; gap: 1rem; }
 /* Smaller, quieter pills for the hero only. */
 .heroBtn { min-height: 2.75rem; padding: 0 1.35rem; font-size: 0.68rem; letter-spacing: 0.2em; }
-.heroLead { margin-top: clamp(0.8rem, 1.6vw, 1.1rem); font-size: clamp(0.95rem, 1.2vw, 1.05rem); line-height: 1.6; color: #bdbdbd; max-width: 42ch; }
+.heroLead { margin-top: clamp(0.9rem, 1.6vw, 1.2rem); font-size: clamp(0.92rem, 1.1vw, 1rem); font-weight: 400; line-height: 1.6; letter-spacing: 0.005em; color: #a9a9a9; max-width: 40ch; }
 
 /* Hero reviews badge: small dark glass pill — G mark, stars, label. */
 .badge {

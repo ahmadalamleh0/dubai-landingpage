@@ -4,11 +4,11 @@
 .section { max-width: var(--max); margin: 0 auto; padding: clamp(3.5rem, 7vw, 5.5rem) var(--gutter) 0; }
 
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; }
-.title { font-weight: 600; font-size: clamp(1.7rem, 3.1vw, 2.5rem); line-height: 1.1; letter-spacing: -0.03em; }
-.lead { color: var(--muted); font-size: 0.95rem; }
+.title { font-weight: 600; font-size: clamp(1.7rem, 3.1vw, 2.5rem); line-height: 1.1; letter-spacing: -0.025em; }
+.lead { color: var(--muted); font-size: 0.92rem; }
 
 /* ---------- boxes ---------- */
-.grid { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
+.grid { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(var(--count, 5), minmax(0, 1fr)); gap: 0.75rem; }
 .box {
   position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden;
   padding: 0; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 26px; background: #0d0d0d;
@@ -56,14 +56,14 @@
 
 /* ---------- selected film details: one compact line ---------- */
 .detail {
-  margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line);
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1.25rem;
+  margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.25rem;
 }
 .detailName { font-weight: 600; font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
-.detailSeries { margin-left: 0.35rem; color: var(--muted); font-size: 0.8rem; font-weight: 500; letter-spacing: 0; }
-.detailText { color: #c8c8c8; font-size: 0.9rem; line-height: 1.5; }
+.detailSeries { margin-left: 0.6rem; color: var(--muted); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+.detailText { color: #bdbdbd; font-size: 0.95rem; line-height: 1.55; }
 .specs { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
-.specs li { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+.specs li { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
 .specs li + li::before { content: '·'; margin-right: 0.9rem; color: #555; }
 
 /* ---------- smaller screens: one swipeable row ---------- */

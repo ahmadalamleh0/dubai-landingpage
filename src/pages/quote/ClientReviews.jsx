@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { track } from '../../shared/tracking.js';
 import styles from './ClientReviews.module.css';
 
 // REUSED FROM THE LIVE WRAPTORS DUBAI SITE — copied verbatim from
@@ -72,7 +73,10 @@ function ReviewCard({ review }) {
   );
 }
 
-export default function ClientReviews() {
+// googleUrl / linkLabel come from content.js (reviews). With a URL the summary
+// bar links to the Wraptors Dubai Google reviews (new tab); without one it
+// stays a plain bar marked "to be confirmed".
+export default function ClientReviews({ googleUrl = null, linkLabel = 'See all reviews on Google' }) {
   const headerRef = useRef(null);
   const summaryRef = useRef(null);
   const trackRef = useRef(null);
@@ -105,14 +109,39 @@ export default function ClientReviews() {
           </p>
         </div>
 
-        <div ref={summaryRef} className={`${styles.summaryBar} ${styles.animUp}`}>
-          <div className={styles.summaryLeft}>
-            <GoogleG className={styles.summaryGoogleG} />
-            <div className={styles.summaryText}>
-              <span className={styles.summarySource}>Google Reviews</span>
+        {googleUrl ? (
+          <a
+            ref={summaryRef}
+            className={`${styles.summaryBar} ${styles.summaryLink} ${styles.animUp}`}
+            href={googleUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${linkLabel} — Wraptors Dubai (opens in a new tab)`}
+            onClick={() => track('reviews_click', { location: 'reviews_bar' })}
+          >
+            <div className={styles.summaryLeft}>
+              <GoogleG className={styles.summaryGoogleG} />
+              <div className={styles.summaryText}>
+                <span className={styles.summarySource}>Google Reviews</span>
+              </div>
             </div>
+            <span className={styles.summaryCta} aria-hidden="true">
+              {linkLabel}
+              <svg viewBox="0 0 16 16" width="12" height="12" focusable="false"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </span>
+          </a>
+        ) : (
+          <div ref={summaryRef} className={`${styles.summaryBar} ${styles.animUp}`}>
+            <div className={styles.summaryLeft}>
+              <GoogleG className={styles.summaryGoogleG} />
+              <div className={styles.summaryText}>
+                <span className={styles.summarySource}>Google Reviews</span>
+              </div>
+            </div>
+            {/* Placeholder until the verified Dubai URL is set in content.js (reviews.googleUrl). */}
+            <span className={styles.summaryCta} data-tbc>Google link to be confirmed</span>
           </div>
-        </div>
+        )}
 
         <div ref={trackRef} className={`${styles.track} ${styles.animUp}`}>
           {REVIEWS.map((review) => (

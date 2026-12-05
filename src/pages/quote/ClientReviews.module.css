@@ -107,6 +107,22 @@
   color: #fff;
 }
 
+/* Right side of the bar: "See all reviews on Google ↗" (or the placeholder). */
+.summaryCta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #bdbdbd; white-space: nowrap;
+}
+/* Clickable bar: same look, plus hover / keyboard focus. */
+.summaryLink {
+  color: inherit; text-decoration: none; cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.summaryLink:hover { border-color: rgba(255, 255, 255, 0.28); background: #1a1a1a; }
+.summaryLink:hover .summaryCta { color: #fff; }
+.summaryLink:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
 /* ── Review cards — desktop grid ── */
 .track {
   display: grid;
@@ -251,4 +267,5 @@
   }
 
   .summaryBar { gap: 12px; padding: 12px 14px; }
+  .summaryCta { font-size: 0.66rem; letter-spacing: 0.04em; }
 }

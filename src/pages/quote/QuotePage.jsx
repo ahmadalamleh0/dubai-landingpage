@@ -4,7 +4,7 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, photoStrip } from './content.js';
+import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, photoStrip, reviews } from './content.js';
 import PhotoStrip from './PhotoStrip.jsx';
 import NeonLogo from './NeonLogo.jsx';
 import FeatureStrip from './FeatureStrip.jsx';
@@ -259,7 +259,7 @@ export default function QuotePage() {
         <FilmFinishes config={films} />
 
         <div id="reviews" className={s.anchor}>
-          <ClientReviews />
+          <ClientReviews googleUrl={reviews.googleUrl} linkLabel={reviews.linkLabel} />
         </div>
 
         <CoverageExplorer section={explorer} onQuote={(zone) => openForm('coverage_explorer', { zone })} />

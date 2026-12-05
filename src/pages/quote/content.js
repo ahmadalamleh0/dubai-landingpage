@@ -16,6 +16,18 @@ export const brand = {
   instagram: 'https://www.instagram.com/wraptors.dubai/',
 };
 
+// Google reviews link for the reviews section.
+// ┌──────────────────────────────────────────────────────────────────────┐
+// │ PLACEHOLDER — paste the verified Wraptors DUBAI Google reviews URL    │
+// │ here (Google Maps → Wraptors Dubai → Reviews → Share → Copy link).    │
+// │ Not Toronto or any other location. While null, the reviews bar is not │
+// │ a link and shows "Google link to be confirmed".                       │
+// └──────────────────────────────────────────────────────────────────────┘
+export const reviews = {
+  googleUrl: null,
+  linkLabel: 'See all reviews on Google',
+};
+
 // Floating glass header: menu (section links), wordmark, quote pill.
 // Mobile dock: Call + Text us (WhatsApp).
 export const header = {
@@ -35,7 +47,8 @@ export const header = {
 // add invented prices, discounts, deadlines, warranties or extras.
 export const hero = {
   eyebrow: 'Exclusive PPF offer · Dubai',
-  title: 'Limited Time offer available on our Clear Bra & Paint Protection Film',
+  // \u00a0 (no-break spaces) keep 'Clear Bra &' together when the headline wraps.
+  title: 'Limited Time offer available on our Clear\u00a0Bra\u00a0& Paint Protection Film',
   // Confirmed, not an offer claim: what PPF does.
   benefit: 'Clear film that takes the stone chips, so your paint doesn’t.',
   // Google badge under the offer line (Google "G" + five stars, no text)
@@ -44,32 +57,57 @@ export const hero = {
   whatsappCta: 'Ask on WhatsApp',
 };
 
-// Film finishes — the boxes after the coverage selector.
-// image: add a photo path per film when supplied (e.g. '/img/film-satin-black.webp');
-//        until then the box shows a neutral swatch for its `finish`.
-// description / specs: only Atelier Satin Black has been supplied. The others
-//        are PLACEHOLDERS (null) and render as "to be confirmed" — do not
-//        invent specifications.
+// Film finishes — the boxes after the photos.
+// NOTHING HERE IS CONFIRMED BY WRAPTORS DUBAI YET: which finishes they offer,
+// the series names (Lumière / Spectre / Atelier), and the Satin Black specs.
+// Per film:
+//   enabled     false hides the film (the row re-flows; nothing else to change)
+//   confirmed   false marks its series, description and specs "to be confirmed"
+//               (dashed underline); set true once Wraptors signs it off
+//   series      product line name, or null to show none
+//   image       photo path when supplied (e.g. '/img/film-satin-black.webp');
+//               until then the box shows a neutral swatch for its `finish`
+//   description one plain sentence about how the finish looks — no brands,
+//               warranties or technical claims unless Wraptors supplies them
+//   specs       supplied facts only ([] for none)
 export const films = {
   title: 'Film finishes',
-  lead: 'Select a film to see its details.',
-  defaultFilm: 'atelier-satin-black',
+  lead: 'Select a finish to see what it looks like.',
+  defaultFilm: 'lumiere-clear', // falls back to the first enabled film
   items: [
-    { id: 'lumiere-clear', series: 'Lumière', name: 'Clear', finish: 'clear', image: null, description: null, specs: [] },
-    { id: 'spectre-satin', series: 'Spectre', name: 'Satin', finish: 'satin', image: null, description: null, specs: [] },
-    { id: 'spectre-matte', series: 'Spectre', name: 'Matte', finish: 'matte', image: null, description: null, specs: [] },
-    { id: 'atelier-gloss-black', series: 'Atelier', name: 'Gloss Black', finish: 'gloss-black', image: null, description: null, specs: [] },
     {
-      id: 'atelier-satin-black',
-      series: 'Atelier',
-      name: 'Satin Black',
-      finish: 'satin-black',
-      image: null,
-      description: 'A muted, low-sheen black color film that protects in a single layer.',
-      specs: ['8.0 mil thick', 'Satin black color, enhanced pigmentation'],
+      id: 'lumiere-clear', enabled: true, confirmed: false,
+      series: 'Lumière', name: 'Clear', finish: 'clear', image: null,
+      description: 'Clear film that keeps your paint’s original colour and gloss on show.',
+      specs: [],
+    },
+    {
+      id: 'spectre-satin', enabled: true, confirmed: false,
+      series: 'Spectre', name: 'Satin', finish: 'satin', image: null,
+      description: 'Turns gloss paint into a soft, low-sheen satin finish.',
+      specs: [],
+    },
+    {
+      id: 'spectre-matte', enabled: true, confirmed: false,
+      series: 'Spectre', name: 'Matte', finish: 'matte', image: null,
+      description: 'Gives the paint a flat, non-reflective matte look.',
+      specs: [],
+    },
+    {
+      id: 'atelier-gloss-black', enabled: true, confirmed: false,
+      series: 'Atelier', name: 'Gloss Black', finish: 'gloss-black', image: null,
+      description: 'A gloss black colour film that changes the look of the car.',
+      specs: [],
+    },
+    {
+      id: 'atelier-satin-black', enabled: true, confirmed: false,
+      series: 'Atelier', name: 'Satin Black', finish: 'satin-black', image: null,
+      // Description and specs were supplied earlier, but not confirmed for Dubai.
+      description: 'A muted, low-sheen black colour film applied in a single layer.',
+      specs: ['8.0 mil thick'],
     },
   ],
-  pendingDescription: 'Film details to be confirmed.',
+  pendingDescription: 'Details to be confirmed.',
 };
 
 // Feature strip right after the coverage selector, before the photos. The call block uses
