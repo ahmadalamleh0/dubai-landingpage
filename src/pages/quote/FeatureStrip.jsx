@@ -27,7 +27,7 @@ const ICONS = {
   ),
 };
 
-export default function FeatureStrip({ config, phoneDisplay, phoneHref }) {
+export default function FeatureStrip({ config, phoneHref }) {
   return (
     <section className={s.section} aria-label="Why paint protection film">
       <div className={s.strip}>
@@ -40,7 +40,7 @@ export default function FeatureStrip({ config, phoneDisplay, phoneHref }) {
           ))}
         </ul>
         <a className={s.call} href={phoneHref} onClick={() => track('call_click', { location: 'feature_strip' })}>
-          <span>{config.callLabel} {phoneDisplay}</span>
+          <span>{config.callLabel}</span>
         </a>
       </div>
     </section>
