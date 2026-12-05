@@ -96,7 +96,8 @@ const MOBILE_IMAGES = {
 
 export default function CoverageExplorer({ section: s, onQuote }) {
   const zones = ZONES.map((z, i) => ({ ...z, label: '', title: '', desc: '', ...s.zones?.[i] }));
-  const [activeId, setActiveId] = useState('full-car');
+  // Opens on the hood so visitors see the film highlight straight away.
+  const [activeId, setActiveId] = useState('hood');
   const activeZone = zones.find(z => z.id === activeId);
 
   const select = (id) => {
