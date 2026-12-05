@@ -302,15 +302,15 @@ export const faq = {
 };
 
 // Trust box (2x2) beside the closing CTA.
-// Sources: "EST. 2015" and "16 locations worldwide" are both stated on the
-// live Wraptors Dubai site (Academy badge, footer brand mark / locations
-// section); 1,000+ reviews is the client's own figure (2026-12-05). The
+// Sources: established 2016 and 1,000+ reviews are the client's own figures
+// (2026-12-05; the Dubai site's Academy badge says "EST. 2015"); "16
+// locations worldwide" is stated on the live Wraptors Dubai site. The
 // address is the Dubai studio. Don't add a vehicles-completed count unless
 // Wraptors supplies one.
 export const trustStats = [
   { title: '1,000+ reviews', text: 'From Wraptors clients worldwide' },
-  { title: '10+ years in business', text: 'Established in 2015' },
-  { title: '16 locations worldwide', text: 'Canada, the USA, the UAE and South Africa' },
+  { title: '10+ years in business', text: 'Established in 2016' },
+  { title: '16 locations worldwide', text: 'Canada, USA, UAE and South Africa' },
   { title: 'Dubai studio', text: '32 9B St, Unit B05, Al Quoz Industrial Area 4' },
 ];
 
