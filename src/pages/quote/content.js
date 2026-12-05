@@ -65,6 +65,7 @@ export const hero = {
 //   confirmed   false marks its series, description and specs "to be confirmed"
 //               (dashed underline); set true once Wraptors signs it off
 //   series      product line name, or null to show none
+//   nameAr      Arabic name, shown small above the English name
 //   image       photo path when supplied (e.g. '/img/film-satin-black.webp');
 //               until then the box shows a neutral swatch for its `finish`
 //   description one plain sentence about how the finish looks — no brands,
@@ -72,36 +73,40 @@ export const hero = {
 //   specs       supplied facts only ([] for none)
 export const films = {
   title: 'Film finishes',
-  lead: 'Select a finish to see what it looks like.',
+  // Cards show the finish names only. Set showDetails: true (and a lead such
+  // as 'Select a finish to see what it looks like.') to make the cards
+  // selectable with the description/specs line underneath again.
+  showDetails: false,
+  lead: null,
   defaultFilm: 'clear', // falls back to the first enabled film
   items: [
     {
       id: 'clear', enabled: true, confirmed: false,
-      series: null, name: 'Clear', finish: 'clear', image: null,
+      series: null, name: 'Clear', nameAr: 'شفاف', finish: 'clear', image: null,
       description: 'Clear film that keeps your paint’s original colour and gloss on show.',
       specs: [],
     },
     {
       id: 'satin', enabled: true, confirmed: false,
-      series: null, name: 'Satin', finish: 'satin', image: null,
+      series: null, name: 'Satin', nameAr: 'ساتان', finish: 'satin', image: null,
       description: 'Turns gloss paint into a soft, low-sheen satin finish.',
       specs: [],
     },
     {
       id: 'matte', enabled: true, confirmed: false,
-      series: null, name: 'Matte', finish: 'matte', image: null,
+      series: null, name: 'Matte', nameAr: 'مطفي', finish: 'matte', image: null,
       description: 'Gives the paint a flat, non-reflective matte look.',
       specs: [],
     },
     {
       id: 'gloss-black', enabled: true, confirmed: false,
-      series: null, name: 'Gloss Black', finish: 'gloss-black', image: null,
+      series: null, name: 'Gloss Black', nameAr: 'أسود لامع', finish: 'gloss-black', image: null,
       description: 'A gloss black colour film that changes the look of the car.',
       specs: [],
     },
     {
       id: 'satin-black', enabled: true, confirmed: false,
-      series: null, name: 'Satin Black', finish: 'satin-black', image: null,
+      series: null, name: 'Satin Black', nameAr: 'أسود ساتان', finish: 'satin-black', image: null,
       // Description and specs were supplied earlier, but not confirmed for Dubai.
       description: 'A muted, low-sheen black colour film applied in a single layer.',
       specs: ['8.0 mil thick'],

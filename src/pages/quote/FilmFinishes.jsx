@@ -13,6 +13,7 @@ export default function FilmFinishes({ config }) {
   const active = items.find((f) => f.id === activeId) || items[0];
   if (!active) return null; // every film disabled: no section
   const tbc = active.confirmed ? undefined : true;
+  const details = config.showDetails !== false;
 
   const select = (id) => {
     setActiveId(id);
@@ -23,21 +24,22 @@ export default function FilmFinishes({ config }) {
     <section id="films" className={s.section} aria-labelledby="films-title">
       <div className={s.head}>
         <h2 id="films-title" className={s.title}>{config.title}</h2>
-        <p className={s.lead}>{config.lead}</p>
+        {config.lead && <p className={s.lead}>{config.lead}</p>}
       </div>
 
-      <ul className={s.grid} role="radiogroup" aria-label="Film" style={{ '--count': items.length }}>
+      <ul className={s.grid} role={details ? 'radiogroup' : undefined} aria-label={details ? 'Film' : undefined} style={{ '--count': items.length }}>
         {items.map((film) => {
-          const on = film.id === active.id;
+          const on = details && film.id === active.id;
+          // Names only: a plain card. With details: a selectable radio button.
+          const Box = details ? 'button' : 'div';
+          const boxProps = details
+            ? { type: 'button', role: 'radio', 'aria-checked': on, 'aria-controls': 'film-detail', onClick: () => select(film.id) }
+            : {};
           return (
             <li key={film.id}>
-              <button
-                type="button"
-                role="radio"
-                aria-checked={on}
-                aria-controls="film-detail"
-                className={`${s.box} ${on ? s.boxOn : ''}`}
-                onClick={() => select(film.id)}
+              <Box
+                {...boxProps}
+                className={`${s.box} ${details ? '' : s.boxStatic} ${on ? s.boxOn : ''}`}
               >
                 {film.image ? (
                   <img className={s.photo} src={film.image} alt="" loading="lazy" decoding="async" />
@@ -45,17 +47,18 @@ export default function FilmFinishes({ config }) {
                   <span className={`${s.swatch} ${s[film.finish] || ''}`} aria-hidden="true" />
                 )}
                 <span className={s.label}>
+                  {film.nameAr && <span className={s.nameAr} lang="ar" dir="rtl">{film.nameAr}</span>}
                   {film.series && <span className={s.series} data-tbc={film.confirmed ? undefined : true}>{film.series}</span>}
                   <span className={s.name}>{film.name}</span>
                 </span>
-              </button>
+              </Box>
             </li>
           );
         })}
       </ul>
 
       {/* Compact: name + series, description, specs, all on one or two lines. */}
-      <div id="film-detail" className={s.detail} aria-live="polite">
+      {details && <div id="film-detail" className={s.detail} aria-live="polite">
         <h3 className={s.detailName}>
           {active.name}
           {active.series && <span className={s.detailSeries} data-tbc={tbc}>{active.series} series</span>}
@@ -68,7 +71,7 @@ export default function FilmFinishes({ config }) {
             {active.specs.map((spec) => <li key={spec} data-tbc={tbc}>{spec}</li>)}
           </ul>
         )}
-      </div>
+      </div>}
     </section>
   );
 }
