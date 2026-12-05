@@ -252,11 +252,11 @@ export default function QuotePage() {
           )}
         </CoverageSelector>
 
+        <PhotoStrip config={photoStrip} />
+
         <FilmFinishes config={films} />
 
         <FeatureStrip config={features} phoneDisplay={brand.phoneDisplay} phoneHref={brand.phoneHref} />
-
-        <PhotoStrip config={photoStrip} />
 
         <div id="reviews" className={s.anchor}>
           <ClientReviews />

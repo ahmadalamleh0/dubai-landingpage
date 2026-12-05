@@ -1,6 +1,6 @@
 import s from './PhotoStrip.module.css';
 
-// One row of small photo cards, just before the reviews. Photos go in
+// Photo cards, just before the film finishes. Photos go in
 // content.js (photoStrip.items: { src, alt }); the rest of the row is
 // filled with empty cards up to `placeholderCount` until they arrive.
 export default function PhotoStrip({ config }) {

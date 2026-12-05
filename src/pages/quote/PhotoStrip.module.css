@@ -1,4 +1,4 @@
-/* Photo strip — large photo cards before the reviews (3 across on desktop). Page tokens from QuotePage.module.css. */
+/* Photo strip — large photo cards before the film finishes (3 across on desktop). Page tokens from QuotePage.module.css. */
 .section { max-width: var(--max); margin: 0 auto; padding: clamp(3.5rem, 7vw, 5rem) var(--gutter) 0; }
 .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .card {

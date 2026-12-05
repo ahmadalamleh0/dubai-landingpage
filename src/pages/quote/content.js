@@ -83,7 +83,7 @@ export const features = {
   callLabel: 'Call',
 };
 
-// Photo strip — one row of small cards just before the reviews.
+// Photo strip — large photo cards between the coverage selector and the film finishes.
 // items: add { src: '/img/<name>.webp', alt: '...' } per photo when supplied.
 // Cards without a photo yet show as empty placeholders.
 export const photoStrip = {
