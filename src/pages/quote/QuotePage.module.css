@@ -175,7 +175,10 @@
 
 /* ---------- FAQ ---------- */
 .faq {
-  max-width: var(--max); margin: 0 auto; padding: clamp(4rem, 8vw, 6.5rem) var(--gutter) 0;
+  /* White band, full width; content still lines up with --max. */
+  --line: #e2e2e2; --focus: #0b0b0b; background: #fff; color: #0b0b0b;
+  margin-top: clamp(4rem, 8vw, 6.5rem);
+  padding: clamp(4rem, 8vw, 6rem) max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
   display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start;
 }
 .faqTitle { font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: -0.025em; max-width: 14ch; }
@@ -187,15 +190,15 @@
   font-weight: 500; font-size: 1.02rem; line-height: 1.45;
   transition: color 0.15s ease;
 }
-.faqItem summary:hover { color: #d9d9d9; }
+.faqItem summary:hover { color: #555; }
 .faqItem summary::-webkit-details-marker { display: none; }
 .faqItem summary::after {
   content: ''; position: absolute; right: 0.35rem; top: 50%; width: 0.45rem; height: 0.45rem;
-  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
+  border-right: 1.5px solid #8a8a8a; border-bottom: 1.5px solid #8a8a8a;
   transform: translateY(-70%) rotate(45deg); transition: transform 0.2s ease, border-color 0.2s ease;
 }
-.faqItem[open] summary::after { transform: translateY(-25%) rotate(225deg); border-color: #fff; }
-.faqItem p { padding: 0 2.25rem 1.3rem 0; color: var(--muted); font-size: 0.98rem; line-height: 1.75; max-width: 62ch; }
+.faqItem[open] summary::after { transform: translateY(-25%) rotate(225deg); border-color: #0b0b0b; }
+.faqItem p { padding: 0 2.25rem 1.3rem 0; color: #555; font-size: 0.98rem; line-height: 1.75; max-width: 62ch; }
 
 /* ---------- closing CTA ---------- */
 .final {
