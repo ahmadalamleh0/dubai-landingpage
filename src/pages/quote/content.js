@@ -51,6 +51,8 @@ export const hero = {
   title: 'Limited Time offer available on our Clear\u00a0Bra\u00a0& Paint Protection Film',
   // Confirmed, not an offer claim: what PPF does.
   benefit: 'Clear film that takes the stone chips, so your paint doesn’t.',
+  // Confirmed by the client on 2026-12-05: Wraptors Dubai offers a 12-year warranty.
+  warranty: '12-year warranty',
   // Google badge under the offer line (Google "G" + five stars, no text)
   badgeLabel: '5-star Google reviews', // read by screen readers only
   primaryCta: 'Claim your PPF offer', // scrolls to the coverage selector, where the quote form opens
@@ -296,7 +298,7 @@ export const faq = {
     { q: 'How long does installation take?', a: 'It depends on the car and the coverage you choose. We confirm the timing with your quote.' },
     { q: 'Will I be able to see the film?', a: 'Clear gloss film is designed to sit almost invisibly on the paint. Ask us if you would like a different finish.' },
     { q: 'Can the film be removed later?', a: 'Yes. When it is removed professionally, the film comes off and leaves the factory paint underneath intact.' },
-    { q: 'Is there a warranty?', a: 'Warranty terms depend on the film installed. [Warranty details to be confirmed.]', tbc: true },
+    { q: 'Is there a warranty?', a: 'Yes. Our paint protection film comes with a 12-year warranty. Ask us for the full terms with your quote.' },
     { q: 'How do I look after the car afterwards?', a: 'We give you aftercare instructions at handover, including when it is safe to wash the car.' },
   ],
 };

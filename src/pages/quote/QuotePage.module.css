@@ -133,6 +133,8 @@
 .stars { display: inline-flex; gap: 1px; color: #fbbc05; }
 .badgeText { color: #e6e6e6; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; }
 .heroActions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.shield { color: #e6e6e6; }
 
 /* ---------- enquiry details panel (inside the coverage section) ---------- */
 .details { width: 100%; max-width: 760px; margin-top: 1.5rem; text-align: left; scroll-margin-top: 6.5rem; }
