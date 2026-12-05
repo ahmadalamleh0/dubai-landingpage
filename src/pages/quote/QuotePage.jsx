@@ -149,7 +149,7 @@ function SiteHeader({ onQuote }) {
         >
           <span className={s.menuIcon} aria-hidden="true" />
         </button>
-        <a href="#top" className={s.logo}><span data-tbc>{brand.name}</span></a>
+        <a href="#top" className={s.logo}>{brand.name}</a>
         <button type="button" className={`${s.btnPrimary} ${s.headerCta}`} onClick={() => { setOpen(false); onQuote(); }}>
           {header.cta}
         </button>
@@ -288,9 +288,11 @@ export default function QuotePage() {
       </main>
 
       <footer className={s.footer}>
-        <span className={s.wordmark} data-tbc>{brand.name}</span>
-        <span data-tbc>{brand.address}</span>
-        <a href={brand.phoneHref} data-tbc>{brand.phoneDisplay}</a>
+        <span className={s.wordmark}>{brand.name}</span>
+        <span>{brand.address}</span>
+        <a href={brand.phoneHref} onClick={() => track('call_click', { location: 'footer' })}>{brand.phoneDisplay}</a>
+        <a href={`mailto:${brand.email}`}>{brand.email}</a>
+        <a href={brand.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
         <span>© {new Date().getFullYear()} {brand.name}</span>
       </footer>
 

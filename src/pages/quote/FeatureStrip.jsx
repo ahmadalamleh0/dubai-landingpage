@@ -40,7 +40,7 @@ export default function FeatureStrip({ config, phoneDisplay, phoneHref }) {
           ))}
         </ul>
         <a className={s.call} href={phoneHref} onClick={() => track('call_click', { location: 'feature_strip' })}>
-          <span>{config.callLabel} <span data-tbc>{phoneDisplay}</span></span>
+          <span>{config.callLabel} {phoneDisplay}</span>
         </a>
       </div>
     </section>

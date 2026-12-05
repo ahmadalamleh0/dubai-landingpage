@@ -3,13 +3,17 @@
 // a dashed underline until confirmed. Do not replace placeholders with
 // invented figures — use real numbers or remove the item.
 
+// Wraptors Dubai studio details — same as the live site
+// (Wraptors Demo: src/lib/studioContact.js and the index.html schema).
 export const brand = {
-  name: 'Brand B', // PLACEHOLDER
+  name: 'Wraptors Dubai',
   city: 'Dubai',
-  phoneDisplay: '+971 XX XXX XXXX', // PLACEHOLDER
-  phoneHref: 'tel:+971000000000', // PLACEHOLDER
-  whatsapp: '971000000000', // PLACEHOLDER — digits only
-  address: 'Studio address, Dubai', // PLACEHOLDER
+  phoneDisplay: '+971 56 727 9727',
+  phoneHref: 'tel:+971567279727',
+  whatsapp: '971567279727', // digits only
+  email: 'Wrap@wraptorsdubai.com',
+  address: '32 9B St, Unit B05, Al Quoz Industrial Area 4, Dubai',
+  instagram: 'https://www.instagram.com/wraptors.dubai/',
 };
 
 // Floating glass header: menu (section links), wordmark, quote pill.
@@ -69,7 +73,7 @@ export const films = {
 };
 
 // Feature strip after the coverage / quote section. The call block uses
-// brand.phoneDisplay / phoneHref (placeholder until the real number arrives).
+// brand.phoneDisplay / phoneHref.
 export const features = {
   items: [
     { id: 'invisible', label: 'Invisible layer of protection' },
