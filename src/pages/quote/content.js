@@ -125,7 +125,7 @@ export const packageGuide = {
       eyebrow: 'Enthusiast option',
       name: 'Track Pack',
       text: 'Protects the highest-impact areas without the cost of full coverage. Ideal for high-mileage highway drivers.',
-      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'windshield', 'front-pillars', 'front-roof', 'rockers'],
+      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'windshield', 'front-roof', 'rockers'],
       selectorPackage: 'track-pack',
     },
     {
@@ -133,7 +133,7 @@ export const packageGuide = {
       eyebrow: 'Complete protection',
       name: 'Full Coverage',
       text: 'Every exterior painted surface covered, for the most complete protection we offer.',
-      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'front-pillars', 'front-roof', 'doors', 'rockers', 'rear-quarters', 'trunk', 'rear-bumper'],
+      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'front-roof', 'doors', 'rockers', 'rear-quarters', 'trunk', 'rear-bumper'],
       selectorPackage: 'full-body',
     },
   ],
@@ -219,7 +219,6 @@ export const coverage = {
     { id: 'headlights', label: 'Headlights' },
     { id: 'mirrors', label: 'Mirrors' },
     { id: 'windshield', label: 'Windshield' },
-    { id: 'front-pillars', label: 'Front Pillars' },
     { id: 'front-roof', label: 'Front Roof' },
     { id: 'doors', label: 'Doors' },
     { id: 'rockers', label: 'Lower Rockers' },
@@ -236,12 +235,12 @@ export const coverage = {
     {
       id: 'track-pack',
       name: 'Track Pack',
-      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'windshield', 'front-pillars', 'front-roof', 'rockers'],
+      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'windshield', 'front-roof', 'rockers'],
     },
     {
       id: 'full-body',
       name: 'Full Body',
-      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'front-pillars', 'front-roof', 'doors', 'rockers', 'rear-quarters', 'trunk', 'rear-bumper'],
+      areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'front-roof', 'doors', 'rockers', 'rear-quarters', 'trunk', 'rear-bumper'],
     },
   ],
 };
