@@ -55,32 +55,35 @@
 .areaOn.areaHover .overlay { fill: rgb(255 255 255 / 0.4); stroke: var(--sel); }
 
 /* ---------- area grid ---------- */
+/* Compact column: the area list doesn't span the page. */
+.gridHead, .grid, .statusRow { width: 100%; max-width: 520px; margin-inline: auto; }
 .gridHead { margin-top: clamp(1.75rem, 3vw, 2.5rem); display: flex; align-items: center; gap: 1rem; }
 .gridHead::before, .gridHead::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #333, transparent); }
-.gridLabel { color: #8f8f8f; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; }
-.grid { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 0.6rem; }
+.gridLabel { color: #8f8f8f; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; text-align: center; max-width: 14em; }
+.grid { margin-top: 1.1rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1rem; }
 .areaBtn {
-  width: 100%; min-height: 3.3rem; padding: 0 1.15rem;
-  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-  background: var(--pill-dark); color: #e2e2e2; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 999px;
+  width: 100%; min-height: 2.5rem; padding: 0 1rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+  background: var(--pill-dark); color: #e2e2e2; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 10px;
   box-shadow: var(--pill-dark-shadow);
-  font-family: inherit; font-weight: 600; font-size: 0.9rem; text-align: left;
+  font-family: inherit; font-weight: 700; font-size: 0.84rem; line-height: 1.2; text-align: left;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 .areaBtn:hover, .areaBtnHover { border-color: rgb(255 255 255 / 0.3); color: #fff; }
 .areaBtnOn, .areaBtnOn:hover, .areaBtnOn.areaBtnHover { background: var(--pill-light); border-color: rgb(255 255 255 / 0.9); color: #0b0b0b; box-shadow: var(--pill-light-shadow); }
 .areaBtn:focus-visible { outline: 2px solid var(--sel); outline-offset: 3px; }
-.check { width: 1.05rem; height: 1.05rem; flex: none; color: #0b0b0b; opacity: 0; transform: scale(0.6); transition: opacity 0.2s ease, transform 0.2s ease; }
+.check { width: 0.9rem; height: 0.9rem; flex: none; color: #0b0b0b; opacity: 0; transform: scale(0.6); transition: opacity 0.2s ease, transform 0.2s ease; }
 .areaBtnOn .check { opacity: 1; transform: scale(1); }
 
 /* ---------- summary + CTA ---------- */
 .summary { margin-top: 1.75rem; display: grid; justify-items: center; gap: 1rem; text-align: center; }
-.status { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.35rem 0.75rem; font-size: 1.15rem; }
+.statusRow { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.35rem 1.25rem; }
+.status { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.35rem; font-size: 1rem; }
 .status strong { font-weight: 700; }
 .statusCount { color: var(--muted); }
-.resets { display: flex; gap: 1.5rem; }
+.resets { display: flex; gap: 1.25rem; }
 .textBtn {
-  background: none; border: 0; padding: 0.3rem 0; color: var(--muted); font-family: inherit; font-weight: 500; font-size: 0.95rem;
+  background: none; border: 0; padding: 0.3rem 0; color: var(--muted); font-family: inherit; font-weight: 500; font-size: 0.92rem;
   text-decoration: underline; text-underline-offset: 0.25em;
 }
 .textBtn:hover:not(:disabled) { color: #fff; }
@@ -101,8 +104,8 @@
   .pkg { flex: 1 1 0; padding: 0 0.4rem; font-size: 0.68rem; letter-spacing: 0.12em; }
   .packages { flex-wrap: nowrap; width: 100%; }
   .stage { margin-left: calc(var(--gutter) * -0.5); margin-right: calc(var(--gutter) * -0.5); }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-  .areaBtn { min-height: 3.3rem; padding: 0 0.95rem; font-size: 0.86rem; }
+  .grid { gap: 0.6rem 0.75rem; }
+  .areaBtn { min-height: 2.6rem; padding: 0 0.85rem; font-size: 0.8rem; }
   .cta { width: 100%; padding: 0 1rem; font-size: 0.74rem; letter-spacing: 0.16em; }
 }
 

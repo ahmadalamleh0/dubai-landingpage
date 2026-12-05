@@ -103,15 +103,17 @@ export default function CoverageSelector({ config, cov, onQuote, children }) {
         </ul>
 
         <div className={s.summary}>
-          <p className={s.status} aria-live="polite">
-            <strong>{cov.label}</strong>
-            <span className={s.statusCount}>{count} {count === 1 ? 'area' : 'areas'} protected</span>
-          </p>
-          <div className={s.resets}>
-            <button type="button" className={s.textBtn} onClick={cov.resetToPackage} disabled={cov.base ? !cov.customised : false}>
-              {cov.base ? `Reset to ${cov.base.name}` : 'Reset to default'}
-            </button>
-            <button type="button" className={s.textBtn} onClick={cov.clearAll} disabled={!count}>Clear all</button>
+          <div className={s.statusRow}>
+            <p className={s.status} aria-live="polite">
+              <strong>{cov.label}</strong>
+              <span className={s.statusCount}>· {count} {count === 1 ? 'area' : 'areas'} protected</span>
+            </p>
+            <div className={s.resets}>
+              <button type="button" className={s.textBtn} onClick={cov.resetToPackage} disabled={cov.base ? !cov.customised : false}>
+                {cov.base ? `Reset to ${cov.base.name}` : 'Reset to default'}
+              </button>
+              <button type="button" className={s.textBtn} onClick={cov.clearAll} disabled={!count}>Clear</button>
+            </div>
           </div>
           <button type="button" className={s.cta} onClick={onQuote} disabled={!count}>
             {config.cta}<span aria-hidden="true"> →</span>

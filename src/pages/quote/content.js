@@ -17,8 +17,8 @@ export const brand = {
 export const header = {
   cta: 'Get a quote', // opens the enquiry panel in the coverage section
   links: [
-    { label: 'Film finishes', href: '#films' },
     { label: 'Build your coverage', href: '#coverage' },
+    { label: 'Film finishes', href: '#films' },
     { label: 'Reviews', href: '#reviews' },
     { label: 'Questions', href: '#faq' },
   ],
@@ -40,7 +40,7 @@ export const hero = {
   whatsappCta: 'Ask on WhatsApp',
 };
 
-// Film finishes — the boxes directly after the hero.
+// Film finishes — the boxes after the coverage selector.
 // image: add a photo path per film when supplied (e.g. '/img/film-satin-black.webp');
 //        until then the box shows a neutral swatch for its `finish`.
 // description / specs: only Atelier Satin Black has been supplied. The others

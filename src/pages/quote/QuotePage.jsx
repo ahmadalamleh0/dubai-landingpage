@@ -243,8 +243,6 @@ export default function QuotePage() {
           <Picture {...IMG.porscheStudio} priority className={s.heroImg} sizes="100vw" alt="Blue Porsche 911 being worked on in the Wraptors Dubai studio" />
         </section>
 
-        <FilmFinishes config={films} />
-
         <CoverageSelector config={coverage} cov={cov} onQuote={quoteCoverage}>
           {formOpen && (
             <div id="get-price" className={s.details} ref={formRef}>
@@ -252,6 +250,8 @@ export default function QuotePage() {
             </div>
           )}
         </CoverageSelector>
+
+        <FilmFinishes config={films} />
 
         <FeatureStrip config={features} phoneDisplay={brand.phoneDisplay} phoneHref={brand.phoneHref} />
 
