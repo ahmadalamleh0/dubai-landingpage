@@ -283,8 +283,6 @@ export default function QuotePage() {
           <ClientReviews googleUrl={reviews.googleUrl} linkLabel={reviews.linkLabel} />
         </div>
 
-        <CoverageExplorer section={explorer} onQuote={(zone) => openForm('coverage_explorer', { zone })} />
-
         <section id="faq" className={`${s.faq} ${s.anchor}`} aria-labelledby="faq-title">
           <h2 id="faq-title" className={s.faqTitle}>{faq.title}</h2>
           <div className={s.faqList}>
@@ -296,6 +294,8 @@ export default function QuotePage() {
             ))}
           </div>
         </section>
+
+        <CoverageExplorer section={explorer} onQuote={(zone) => openForm('coverage_explorer', { zone })} />
 
         <section className={s.final} aria-labelledby="final-title">
           <div className={s.finalText}>

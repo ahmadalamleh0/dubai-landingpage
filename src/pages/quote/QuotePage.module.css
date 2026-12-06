@@ -181,8 +181,8 @@
   padding: clamp(4rem, 8vw, 6rem) max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
   display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start;
 }
-/* Same type as the Coverage Explorer right above it: Ethnocentric title
-   (its @font-face is in CoverageExplorer.module.css), Rajdhani text. */
+/* Same type as the Coverage Explorer right after it: Ethnocentric title and
+   questions (its @font-face is in CoverageExplorer.module.css), Rajdhani answers. */
 .faqTitle {
   font-family: 'Ethnocentric', 'Rajdhani', sans-serif; font-weight: 400; text-transform: uppercase;
   font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.3; letter-spacing: 0.04em; text-wrap: balance;
@@ -192,7 +192,8 @@
 .faqItem summary {
   list-style: none; cursor: pointer; position: relative;
   padding: 1.15rem 2.25rem 1.15rem 0;
-  font-family: 'Rajdhani', 'Arial Narrow', sans-serif; font-weight: 600; font-size: 1.15rem; line-height: 1.4; letter-spacing: 0.01em;
+  font-family: 'Ethnocentric', 'Rajdhani', sans-serif; font-weight: 400; text-transform: uppercase;
+  font-size: clamp(0.72rem, 0.95vw, 0.82rem); line-height: 1.5; letter-spacing: 0.04em;
   transition: color 0.15s ease;
 }
 .faqItem summary:hover { color: #555; }
