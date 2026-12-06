@@ -261,10 +261,6 @@ export default function QuotePage() {
           )}
         </CoverageSelector>
 
-        <FeatureStrip config={features} />
-
-        <PhotoStrip config={photoStrip} />
-
         {/* Trust box: reviews, years, network, studio (content.js trustStats) */}
         <section className={s.trust} aria-label="About Wraptors">
           <ul className={s.stats}>
@@ -276,6 +272,10 @@ export default function QuotePage() {
             ))}
           </ul>
         </section>
+
+        <PhotoStrip config={photoStrip} />
+
+        <FeatureStrip config={features} />
 
         <FilmFinishes config={films} />
 
