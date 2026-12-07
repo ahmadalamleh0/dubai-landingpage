@@ -253,14 +253,6 @@ export default function QuotePage() {
           <Picture {...IMG.porscheStudio} priority className={s.heroImg} sizes="100vw" alt="Blue Porsche 911 being worked on in the Wraptors Dubai studio" />
         </section>
 
-        <CoverageSelector config={coverage} cov={cov} onQuote={quoteCoverage}>
-          {formOpen && (
-            <div id="get-price" className={s.details} ref={formRef}>
-              <QuoteDetails f={f} cov={cov} />
-            </div>
-          )}
-        </CoverageSelector>
-
         {/* Trust box: reviews, years, network, studio (content.js trustStats) */}
         <section className={s.trust} aria-label="About Wraptors">
           <ul className={s.stats}>
@@ -272,6 +264,14 @@ export default function QuotePage() {
             ))}
           </ul>
         </section>
+
+        <CoverageSelector config={coverage} cov={cov} onQuote={quoteCoverage}>
+          {formOpen && (
+            <div id="get-price" className={s.details} ref={formRef}>
+              <QuoteDetails f={f} cov={cov} />
+            </div>
+          )}
+        </CoverageSelector>
 
         <PhotoStrip config={photoStrip} />
 
