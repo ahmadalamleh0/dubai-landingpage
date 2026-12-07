@@ -311,16 +311,15 @@ export const method = {
 
 // Explore other services: compact photo boxes like the film finishes.
 // Names, photos and links are the Wraptors Dubai site's own service pages.
-// Arabic names: CONFIRM translations with Wraptors.
 export const otherServices = {
   title: 'Explore other services',
   linkBase: 'https://wraptorsdubai.com',
   items: [
-    { id: 'wraps', name: 'Vehicle Wraps', nameAr: 'تغليف السيارات', href: '/services/wraps/', image: '/img/svc-wraps-480.webp' },
-    { id: 'ceramic', name: 'Ceramic Coating', nameAr: 'طلاء السيراميك', href: '/services/ceramic/', image: '/img/svc-ceramic-480.webp' },
-    { id: 'tint', name: 'Window Tint', nameAr: 'تظليل النوافذ', href: '/services/tint/', image: '/img/svc-tint-480.webp' },
-    { id: 'starlight', name: 'Starlight Headliner', nameAr: 'سقف النجوم', href: '/services/starlight/', image: '/img/svc-starlight-480.webp' },
-    { id: 'custom-builds', name: 'Custom Builds', nameAr: 'تعديلات مخصصة', href: '/services/custom-builds/', image: '/img/svc-custom-builds-480.webp' },
+    { id: 'wraps', name: 'Vehicle Wraps', href: '/services/wraps/', image: '/img/svc-wraps-480.webp' },
+    { id: 'ceramic', name: 'Ceramic Coating', href: '/services/ceramic/', image: '/img/svc-ceramic-480.webp' },
+    { id: 'tint', name: 'Window Tint', href: '/services/tint/', image: '/img/svc-tint-480.webp' },
+    { id: 'starlight', name: 'Starlight Headliner', href: '/services/starlight/', image: '/img/svc-starlight-480.webp' },
+    { id: 'custom-builds', name: 'Custom Builds', href: '/services/custom-builds/', image: '/img/svc-custom-builds-480.webp' },
   ],
 };
 
