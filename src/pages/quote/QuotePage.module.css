@@ -169,6 +169,7 @@
 .error::before { content: '— '; color: var(--soft); }
 .submit { width: 100%; margin-top: 0.25rem; }
 .privacy { font-size: 0.82rem; color: var(--muted); }
+.formError { font-size: 0.88rem; color: #ffb4b4; }
 .sent { display: grid; gap: 1rem; justify-items: start; align-content: start; }
 .sent h3 { font-weight: 600; font-size: 1.5rem; letter-spacing: -0.02em; }
 .sent p { color: var(--muted); line-height: 1.65; }

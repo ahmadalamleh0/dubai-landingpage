@@ -1,17 +1,34 @@
-// Conversion-tracking seam for Google Ads / Meta Ads.
+// Conversion tracking for Google Ads / Meta Ads.
 //
-// Nothing is sent anywhere yet. Every meaningful action calls `track()`,
-// which pushes a structured event onto `window.dataLayer` (what Google Tag
-// Manager reads) and, if a Meta Pixel has been installed, mirrors it to
-// `fbq`. When the ad accounts exist, install GTM / the Pixel in each page's
-// index.html and map these event names to conversions — no component code
-// has to change.
+// Every meaningful action calls `track()`, which pushes a structured event onto
+// `window.dataLayer` (what Google Tag Manager reads) and mirrors it to the Meta
+// Pixel when one is loaded. Nothing is sent to an ad platform until the IDs are
+// set (Netlify env vars, or a local .env file):
 //
-// Event names used across the three pages:
-//   cta_click        — any "Get a quote" style button (params: location)
-//   whatsapp_click   — any WhatsApp link (params: location)
-//   form_start       — first interaction with an enquiry form
-//   generate_lead    — enquiry form passed validation and was submitted
+//   VITE_GTM_ID=GTM-XXXXXXX          Google Tag Manager container
+//   VITE_META_PIXEL_ID=123456789     Meta Pixel (optional if Meta runs via GTM)
+//
+// loadTags() injects those tags on page load. In GTM, map events to Google Ads
+// conversions with "Custom Event" triggers on the names below.
+//
+// Events (all carry page_id; lead events also carry the ad attribution):
+//   cta_click          any quote button               { location, ... }
+//   whatsapp_click     any WhatsApp link              { location }
+//   call_click         any phone link                 { location }
+//   email_click        email link                     { location }
+//   social_click       Instagram link                 { location, network }
+//   nav_click          header menu link               { target }
+//   service_click      "Other services" box           { service }
+//   reviews_click      Google reviews bar             { location }
+//   coverage_package_select / coverage_area_toggle    selector use
+//   form_start         first field typed in           { form_id }
+//   form_submit        submit pressed                 { form_id }
+//   form_error         submit blocked by validation   { form_id, fields }
+//   form_submit_error  sending failed                 { form_id }
+//   generate_lead      enquiry SENT successfully      { form_id, coverage, event_id, utm_*, gclid… }
+//
+// generate_lead is the primary ad conversion. Its event_id is also sent to
+// Meta as eventID so a future Conversions API (server) event can be deduped.
 
 const ATTR_KEY = 'ppf_attribution';
 const ATTR_PARAMS = [
@@ -19,17 +36,66 @@ const ATTR_PARAMS = [
   'gclid', 'gbraid', 'wbraid', 'fbclid',
 ];
 
-const META_EVENT = { generate_lead: 'Lead', whatsapp_click: 'Contact' };
+// Meta standard events; everything else goes as a custom event.
+const META_EVENT = {
+  generate_lead: 'Lead',
+  whatsapp_click: 'Contact',
+  call_click: 'Contact',
+  form_start: 'InitiateCheckout',
+};
+const META_CUSTOM = new Set(['cta_click', 'form_submit', 'service_click']);
 
 export function track(event, params = {}) {
   const payload = { event, page_id: document.body.dataset.page, ...params };
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(payload);
 
-  if (typeof window.fbq === 'function' && META_EVENT[event]) {
-    window.fbq('track', META_EVENT[event], params);
+  if (typeof window.fbq === 'function') {
+    const opts = params.event_id ? { eventID: params.event_id } : undefined;
+    if (META_EVENT[event]) window.fbq('track', META_EVENT[event], params, opts);
+    else if (META_CUSTOM.has(event)) window.fbq('trackCustom', event, params, opts);
   }
   if (import.meta.env.DEV) console.info('[track]', payload);
+}
+
+// Unique id per lead, shared by the browser event and any server-side copy.
+export function newEventId() {
+  try {
+    if (crypto?.randomUUID) return crypto.randomUUID();
+  } catch { /* fall through */ }
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+// Inject GTM and the Meta Pixel when their IDs are configured.
+export function loadTags() {
+  const gtm = import.meta.env.VITE_GTM_ID;
+  const pixel = import.meta.env.VITE_META_PIXEL_ID;
+
+  if (gtm && /^GTM-[A-Z0-9]+$/.test(gtm)) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtm.js?id=${gtm}`;
+    document.head.appendChild(s);
+  }
+
+  if (pixel && /^\d+$/.test(pixel) && typeof window.fbq !== 'function') {
+    // Standard Meta Pixel bootstrap.
+    const n = function fbq(...args) {
+      if (n.callMethod) n.callMethod(...args);
+      else n.queue.push(args);
+    };
+    window.fbq = n;
+    if (!window._fbq) window._fbq = n;
+    n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(s);
+    window.fbq('init', pixel);
+    window.fbq('track', 'PageView');
+  }
 }
 
 // Ad-click identifiers arrive on the landing URL only. Keep them for the

@@ -109,6 +109,12 @@ function QuoteDetails({ f, cov }) {
       <button type="submit" className={`${s.btnPrimary} ${s.submit}`} disabled={f.status === 'sending'}>
         {f.status === 'sending' ? copy.sending : copy.submit}
       </button>
+      {f.status === 'error' && (
+        <p className={s.formError} role="alert">
+          {copy.errorText}{' '}
+          <WhatsAppLink className={s.textLink} location="form_error" text={enquiryWhatsAppText(brand.name, f.form, coverageText(f.form))}>Send on WhatsApp</WhatsAppLink>
+        </p>
+      )}
       <div className={s.formFoot}>
         <p className={s.privacy}>{copy.privacy}</p>
         {cov.plan.pkg !== 'unsure' && (
@@ -159,7 +165,7 @@ function SiteHeader({ onQuote }) {
         <nav id="site-menu" className={s.menu} aria-label="Page sections">
           <ul>
             {header.links.map((l) => (
-              <li key={l.href}><a href={l.href} onClick={() => setOpen(false)}>{l.label}</a></li>
+              <li key={l.href}><a href={l.href} onClick={() => { track('nav_click', { target: l.href }); setOpen(false); }}>{l.label}</a></li>
             ))}
           </ul>
         </nav>
@@ -313,8 +319,8 @@ export default function QuotePage() {
         <span className={s.wordmark}>{brand.name}</span>
         <span>{brand.address}</span>
         <a href={brand.phoneHref} onClick={() => track('call_click', { location: 'footer' })}>{brand.phoneDisplay}</a>
-        <a href={`mailto:${brand.email}`}>{brand.email}</a>
-        <a href={brand.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href={`mailto:${brand.email}`} onClick={() => track('email_click', { location: 'footer' })}>{brand.email}</a>
+        <a href={brand.instagram} target="_blank" rel="noopener noreferrer" onClick={() => track('social_click', { location: 'footer', network: 'instagram' })}>Instagram</a>
         <span>© {new Date().getFullYear()} {brand.name}</span>
       </footer>
 

@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react';
 import { EMPTY_ENQUIRY, submitEnquiry, validateEnquiry } from './enquiry.js';
-import { track } from './tracking.js';
+import { getAttribution, newEventId, track } from './tracking.js';
 
 // State + behaviour shared by every enquiry form. Each page renders its own
 // markup around it so the three brands don't share one look.
 export function useEnquiryForm({ pageId, formId, required, initial = {} }) {
   const [form, setForm] = useState({ ...EMPTY_ENQUIRY, ...initial });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | sending | sent
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const started = useRef(false);
 
   const markStarted = () => {
@@ -39,10 +39,32 @@ export function useEnquiryForm({ pageId, formId, required, initial = {} }) {
 
   const submit = async (e) => {
     e?.preventDefault();
-    if (!check()) return false;
+    track('form_submit', { form_id: formId });
+    const invalid = Object.keys(validateEnquiry(form, required));
+    if (!check()) {
+      track('form_error', { form_id: formId, fields: invalid.join(',') });
+      return false;
+    }
     setStatus('sending');
-    await submitEnquiry(pageId, form);
-    track('generate_lead', { form_id: formId, coverage: form.coverage || undefined });
+    // Same id goes to the backend and to the ad tags, for deduplication.
+    const eventId = newEventId();
+    let ok = false;
+    try {
+      const res = await submitEnquiry(pageId, { ...form, event_id: eventId });
+      ok = Boolean(res?.ok);
+    } catch { ok = false; }
+    if (!ok) {
+      track('form_submit_error', { form_id: formId });
+      setStatus('error');
+      return false;
+    }
+    // The ad conversion: only after the enquiry was actually accepted.
+    track('generate_lead', {
+      form_id: formId,
+      coverage: form.coverage || undefined,
+      event_id: eventId,
+      ...getAttribution(),
+    });
     setStatus('sent');
     return true;
   };

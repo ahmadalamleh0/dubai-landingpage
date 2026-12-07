@@ -239,6 +239,7 @@ export const form = {
   unsureCta: 'Not sure which coverage? Let us advise',
   submit: 'Get my price',
   sending: 'Sending…',
+  errorText: 'Your request didn’t go through. Please try again, or send it on WhatsApp.',
   privacy: 'We only use your details to reply to this enquiry.',
   sentTitle: 'Request received',
   sentBody: 'We will contact you with your price. Want an answer faster? Send the same details on WhatsApp.',
