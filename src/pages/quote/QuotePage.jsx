@@ -4,13 +4,15 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, photoStrip, reviews, trustStats } from './content.js';
+import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, method, otherServices, photoStrip, reviews, trustStats } from './content.js';
 import PhotoStrip from './PhotoStrip.jsx';
 import NeonLogo from './NeonLogo.jsx';
 import FeatureStrip from './FeatureStrip.jsx';
 import CoverageExplorer from './CoverageExplorer.jsx';
 import ClientReviews from './ClientReviews.jsx';
 import FilmFinishes from './FilmFinishes.jsx';
+import WraptorsMethod from './WraptorsMethod.jsx';
+import OtherServices from './OtherServices.jsx';
 import CoverageSelector from './CoverageSelector.jsx';
 import { useCoveragePlan } from './useCoveragePlan.js';
 import s from './QuotePage.module.css';
@@ -293,6 +295,8 @@ export default function QuotePage() {
 
         <FeatureStrip config={features} />
 
+        <WraptorsMethod config={method} />
+
         <FilmFinishes config={films} />
 
         <div id="reviews" className={s.anchor}>
@@ -312,6 +316,8 @@ export default function QuotePage() {
         </section>
 
         <CoverageExplorer section={explorer} onQuote={(zone) => openForm('coverage_explorer', { zone })} />
+
+        <OtherServices config={otherServices} />
 
         <section className={s.final} aria-labelledby="final-title">
           <div className={s.finalText}>
