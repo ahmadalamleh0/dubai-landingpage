@@ -5,7 +5,7 @@ import s from './WraptorsMethod.module.css';
 export default function WraptorsMethod({ config }) {
   return (
     <section id="method" className={s.section} aria-labelledby="method-title">
-      <p className={s.eyebrow}>{config.eyebrow}</p>
+      {config.eyebrow && <p className={s.eyebrow}>{config.eyebrow}</p>}
       <h2 id="method-title" className={s.title}>{config.title}</h2>
       <ol className={s.steps}>
         {config.steps.map((step, i) => (

@@ -297,7 +297,7 @@ export const coverage = {
 // Written from standard PPF practice (the Dubai site has no PPF process yet).
 // CONFIRM WITH WRAPTORS before launch; edit or reword steps freely.
 export const method = {
-  eyebrow: 'The Wraptors Method',
+  eyebrow: null, // removed on request
   title: 'From prep to handover, in six steps.',
   steps: [
     { title: 'Inspection', text: 'We check the paint and agree the coverage with you.' },

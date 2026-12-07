@@ -3,8 +3,9 @@
 
 .section { max-width: var(--max); margin: 0 auto; padding: clamp(3.5rem, 7vw, 5.5rem) var(--gutter) 0; text-align: center; }
 .eyebrow { color: #8f8f8f; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; }
+.eyebrow + .title { margin-top: 0.6rem; }
 .title {
-  margin: 0.6rem auto 0; max-width: 22ch;
+  margin: 0 auto; max-width: 22ch;
   font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance;
 }
 
