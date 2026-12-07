@@ -248,6 +248,8 @@
 .poweredBrand:hover { color: #ff1a1a; }
 
 .dock { display: none; }
+.dockWa { display: inline-flex; align-items: center; justify-content: center; color: #25d366; }
+.dockWa svg { display: block; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {

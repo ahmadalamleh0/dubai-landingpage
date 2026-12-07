@@ -39,7 +39,7 @@ export const header = {
     { label: 'Questions', href: '#faq' },
   ],
   dockCall: 'Call',
-  dockText: 'Text us',
+  dockText: 'WhatsApp', // the dock shows the WhatsApp logo; this is its accessible name
 };
 
 // Offer-first hero for paid-ad traffic. The offer details (name, price,
