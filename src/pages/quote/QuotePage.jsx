@@ -4,7 +4,7 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, method, otherServices, photoStrip, reviews, trustStats } from './content.js';
+import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, method, otherServices, showExplorer, photoStrip, reviews, trustStats } from './content.js';
 import PhotoStrip from './PhotoStrip.jsx';
 import NeonLogo from './NeonLogo.jsx';
 import FeatureStrip from './FeatureStrip.jsx';
@@ -315,9 +315,9 @@ export default function QuotePage() {
           </div>
         </section>
 
-        <CoverageExplorer section={explorer} onQuote={(zone) => openForm('coverage_explorer', { zone })} />
-
         <OtherServices config={otherServices} />
+
+        {showExplorer && <CoverageExplorer section={explorer} onQuote={(zone) => openForm('coverage_explorer', { zone })} />}
 
         <section className={s.final} aria-labelledby="final-title">
           <div className={s.finalText}>

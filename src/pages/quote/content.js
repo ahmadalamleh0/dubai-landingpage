@@ -296,6 +296,9 @@ export const coverage = {
 // The Wraptors Method: 6-step PPF process, after the feature strip.
 // Written from standard PPF practice (the Dubai site has no PPF process yet).
 // CONFIRM WITH WRAPTORS before launch; edit or reword steps freely.
+// Ferrari PPF Coverage Explorer: hidden for now (2026-12-07). Set true to show it again.
+export const showExplorer = false;
+
 export const method = {
   eyebrow: null, // removed on request
   title: 'From prep to handover, in six steps.',
