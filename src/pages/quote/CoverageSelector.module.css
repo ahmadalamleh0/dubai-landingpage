@@ -88,8 +88,9 @@
 }
 .textBtn:hover:not(:disabled) { color: #fff; }
 .textBtn:disabled { opacity: 0.35; cursor: default; text-decoration: none; }
+.ctaRow { display: flex; justify-content: center; width: 100%; max-width: 520px; margin: clamp(1.25rem, 2.5vw, 1.75rem) auto 0; }
 .cta {
-  margin-top: 0.5rem; min-height: 3.8rem; padding: 0 2.6rem; border-radius: 999px;
+  min-height: 3.8rem; padding: 0 2.6rem; border-radius: 999px;
   background: var(--pill-light); color: #0b0b0b; border: 1px solid rgb(255 255 255 / 0.9); box-shadow: var(--pill-light-shadow);
   font-family: inherit; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.22em; text-transform: uppercase;
   transition: filter 0.2s ease, transform 0.1s ease;

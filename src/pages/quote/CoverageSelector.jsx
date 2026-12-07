@@ -76,6 +76,13 @@ export default function CoverageSelector({ config, cov, onQuote, children }) {
           ))}
         </div>
 
+        {/* Quote button sits right under the photo, above the area list. */}
+        <div className={s.ctaRow}>
+          <button type="button" className={s.cta} onClick={onQuote} disabled={!count}>
+            {config.cta}<span aria-hidden="true"> →</span>
+          </button>
+        </div>
+
         <div className={s.gridHead}>
           <h3 className={s.gridLabel} id="coverage-areas-label">{config.gridLabel}</h3>
         </div>
@@ -115,9 +122,6 @@ export default function CoverageSelector({ config, cov, onQuote, children }) {
               <button type="button" className={s.textBtn} onClick={cov.clearAll} disabled={!count}>Clear</button>
             </div>
           </div>
-          <button type="button" className={s.cta} onClick={onQuote} disabled={!count}>
-            {config.cta}<span aria-hidden="true"> →</span>
-          </button>
           <p className={s.note}>{config.placeholderNote}</p>
           {/* Enquiry details panel (opened by the quote CTAs) */}
           {children}
