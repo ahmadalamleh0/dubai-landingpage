@@ -256,7 +256,7 @@ export const coverage = {
   title: 'Choose Your Coverage',
   lead: 'Choose a package, then add or remove individual areas on the car or in the list below.',
   gridLabel: 'Select areas to protect',
-  placeholderNote: 'Package contents are placeholders until final packages are confirmed.',
+  placeholderNote: null, // hidden on request; package contents are still unconfirmed
   cta: 'Get a quote for this coverage',
   defaultPackage: 'full-front',
   areas: [

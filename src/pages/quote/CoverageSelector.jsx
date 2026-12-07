@@ -122,7 +122,7 @@ export default function CoverageSelector({ config, cov, onQuote, children }) {
               <button type="button" className={s.textBtn} onClick={cov.clearAll} disabled={!count}>Clear</button>
             </div>
           </div>
-          <p className={s.note}>{config.placeholderNote}</p>
+          {config.placeholderNote && <p className={s.note}>{config.placeholderNote}</p>}
           {/* Enquiry details panel (opened by the quote CTAs) */}
           {children}
         </div>
