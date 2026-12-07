@@ -349,7 +349,7 @@ export default function QuotePage() {
       {/* Mobile / tablet floating dock */}
       <div className={`${s.dock} ${dockHidden ? s.dockHidden : ''}`} inert={dockHidden}>
         <a href={brand.phoneHref} className={s.btnWa} onClick={() => track('call_click', { location: 'dock' })}>{header.dockCall}</a>
-        <WhatsAppLink className={`${s.btnPrimary} ${s.dockWa}`} location="dock">
+        <WhatsAppLink className={`${s.btnWa} ${s.dockWa}`} location="dock">
           <WhatsAppIcon />
           <span className="sr-only">{header.dockText}</span>
         </WhatsAppLink>
