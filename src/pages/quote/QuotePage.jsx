@@ -318,6 +318,12 @@ export default function QuotePage() {
         <span>© {new Date().getFullYear()} {brand.name}</span>
       </footer>
 
+      {/* Powered-by credit, same as the Wraptors Dubai site footer. */}
+      <div className={s.powered}>
+        <span className={s.poweredLabel}>Powered By</span>
+        <a href="https://thediablo.co/" target="_blank" rel="noopener noreferrer" className={s.poweredBrand}>Diablo</a>
+      </div>
+
       {/* Mobile / tablet floating dock */}
       <div className={`${s.dock} ${dockHidden ? s.dockHidden : ''}`} inert={dockHidden}>
         <a href={brand.phoneHref} className={s.btnWa} onClick={() => track('call_click', { location: 'dock' })}>{header.dockCall}</a>
