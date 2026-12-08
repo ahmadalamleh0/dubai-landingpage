@@ -78,6 +78,7 @@
 
 /* ---------- summary + CTA ---------- */
 .summary { margin-top: 1.75rem; display: grid; justify-items: center; gap: 1rem; text-align: center; }
+.summary:empty { display: none; } /* nothing to show until the quote form opens */
 .statusRow { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.35rem 1.25rem; }
 .status { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.35rem; font-size: 1rem; }
 .status strong { font-weight: 700; }

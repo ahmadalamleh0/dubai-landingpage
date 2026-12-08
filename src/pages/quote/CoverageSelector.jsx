@@ -144,18 +144,9 @@ export default function CoverageSelector({ config, cov, onQuote, children }) {
         </ul>
 
         <div className={s.summary}>
-          <div className={s.statusRow}>
-            <p className={s.status} aria-live="polite">
-              <strong>{cov.label}</strong>
-              <span className={s.statusCount}>· {count} {count === 1 ? 'area' : 'areas'} protected</span>
-            </p>
-            <div className={s.resets}>
-              <button type="button" className={s.textBtn} onClick={cov.resetToPackage} disabled={cov.base ? !cov.customised : false}>
-                {cov.base ? `Reset to ${cov.base.name}` : 'Reset to default'}
-              </button>
-              <button type="button" className={s.textBtn} onClick={cov.clearAll} disabled={!count}>Clear</button>
-            </div>
-          </div>
+          {/* Status line ("Full Front · 5 areas protected", Reset, Clear)
+              removed on request (2026-12-08). The package buttons and the
+              area list above already show the selection. */}
           {config.placeholderNote && <p className={s.note}>{config.placeholderNote}</p>}
           {/* Enquiry details panel (opened by the quote CTAs) */}
           {children}
