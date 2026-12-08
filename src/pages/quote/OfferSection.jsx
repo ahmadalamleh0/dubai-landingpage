@@ -12,7 +12,10 @@ export default function OfferSection({ config, onSelect, ctaClass = '' }) {
       <div className={s.head}>
         <p className={s.eyebrow}>{config.eyebrow}</p>
         <h2 id="offers-title" className={s.title}>{config.title}</h2>
-        <p className={s.lead}>{config.lead}</p>
+        <p className={s.lead}>
+          <span className={config.leadShort ? s.leadFull : undefined}>{config.lead}</span>
+          {config.leadShort && <span className={s.leadShort}>{config.leadShort}</span>}
+        </p>
       </div>
 
       <ul className={s.grid}>

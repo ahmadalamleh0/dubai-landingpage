@@ -217,7 +217,16 @@ export default function QuotePage() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  const dockHidden = heroVisible || formVisible;
+  // ...and while the offer cards are on screen, so it never covers them.
+  const [offersVisible, setOffersVisible] = useState(false);
+  useEffect(() => {
+    const el = document.querySelector('#offers ul');
+    if (!el || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(([entry]) => setOffersVisible(entry.isIntersecting), { threshold: 0 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const dockHidden = heroVisible || formVisible || offersVisible;
   const [formOpen, setFormOpen] = useState(false);
   // The offer chosen with "Get this offer" (null = none). It is dropped if
   // the visitor then switches the coverage selector to another package.

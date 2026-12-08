@@ -72,6 +72,7 @@ export const offers = {
   eyebrow: 'Dubai PPF offers',
   title: 'Full body protection, priced up front.',
   lead: 'Both offers include a 12-year warranty and free window tint. Choose colour PPF and the ceramic coating is free too.',
+  leadShort: '12-year warranty + free window tint on both.', // phones: one line
   includedLabel: 'Included',
   bonusLabel: 'Free with this offer',
   freeTag: 'Free',
