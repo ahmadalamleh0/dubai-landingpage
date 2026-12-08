@@ -296,7 +296,7 @@ export default function QuotePage() {
               <WhatsAppLink className={`${s.btnWa} ${s.heroBtn}`} location="hero">{hero.whatsappCta}</WhatsAppLink>
             </div>
           </div>
-          <Picture {...IMG.rangeRover} priority className={s.heroImg} sizes="100vw" alt="Matte black Range Rover under the studio lights" />
+          <Picture {...IMG.gclassStudio} priority className={s.heroImg} sizes="100vw" alt="Black Mercedes G-Class in the Wraptors Dubai studio" />
         </section>
 
         <OfferSection config={offers} onSelect={chooseOffer} ctaClass={s.btnPrimary} />
