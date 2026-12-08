@@ -35,7 +35,7 @@ export const header = {
   links: [
     { label: 'Offers', href: '#offers' },
     { label: 'Build your coverage', href: '#coverage' },
-    { label: 'Film finishes', href: '#films' },
+    { label: 'Other services', href: '#services' },
     { label: 'Reviews', href: '#reviews' },
     { label: 'Questions', href: '#faq' },
   ],
@@ -346,6 +346,9 @@ export const coverage = {
 // CONFIRM WITH WRAPTORS before launch; edit or reword steps freely.
 // Ferrari PPF Coverage Explorer: hidden for now (2026-12-07). Set true to show it again.
 export const showExplorer = false;
+// Film finishes section: hidden for now (2026-12-08). Set true to show it again
+// (and put its 'Film finishes' #films link back in header.links).
+export const showFilms = false;
 
 export const method = {
   eyebrow: null, // removed on request
