@@ -101,9 +101,9 @@ export const offers = {
       package: 'full-body',
       included: ['Full body colour PPF', '12-year warranty'],
       bonuses: ['Window tint', 'Ceramic coating'],
-      image: 'yellowF8',
-      imagePosition: '50% 58%',
-      imageAlt: 'Yellow Ferrari F8 in the Wraptors Dubai studio',
+      image: 'rangeRover',
+      imagePosition: '50% 56%',
+      imageAlt: 'Matte black Range Rover under the studio lights',
     },
   ],
 };
