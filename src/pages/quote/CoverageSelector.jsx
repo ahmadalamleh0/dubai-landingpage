@@ -112,10 +112,15 @@ export default function CoverageSelector({ config, cov, onQuote, children }) {
           </button>
         </div>
 
-        <div className={s.gridHead}>
-          <h3 className={s.gridLabel} id="coverage-areas-label">{config.gridLabel}</h3>
-        </div>
-        <ul className={s.grid} aria-labelledby="coverage-areas-label">
+        {config.gridLabel && (
+          <div className={s.gridHead}>
+            <h3 className={s.gridLabel} id="coverage-areas-label">{config.gridLabel}</h3>
+          </div>
+        )}
+        <ul
+          className={`${s.grid} ${config.gridLabel ? '' : s.gridNoHead}`}
+          {...(config.gridLabel ? { 'aria-labelledby': 'coverage-areas-label' } : { 'aria-label': 'Areas to protect' })}
+        >
           {config.areas.map((a) => {
             const on = cov.plan.areas.includes(a.id);
             return (

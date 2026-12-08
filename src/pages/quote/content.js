@@ -308,7 +308,7 @@ export const coverage = {
   eyebrow: 'Build your protection plan',
   title: 'Choose Your Coverage',
   lead: 'Choose a package, then add or remove individual areas in the list below.',
-  gridLabel: 'Select areas to protect',
+  gridLabel: null, // heading above the area list; removed on request (2026-12-08)
   placeholderNote: null, // hidden on request; package contents are still unconfirmed
   cta: 'Get a quote for this coverage',
   defaultPackage: 'full-front',
