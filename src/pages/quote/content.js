@@ -301,9 +301,9 @@ export const form = {
 // packages = PLACEHOLDER definitions — which areas each package includes
 // has NOT been confirmed by Wraptors. Edit their areas arrays when it is.
 // No prices here on purpose: the quote is per car.
-// image = the car photo shown for each package (client's Audi coverage
-// renders, 2026-12-08: public/img/coverage-<id>-{760,1100}.webp, all the same
-// size and framing so they switch in place). Remove the images to go back to
+// image = the car photo shown for each package (client's Audi triptych,
+// 2026-12-08: public/img/coverage-<id>-{600,900}.webp, all the same size and
+// framing so they switch in place). Remove the images to go back to
 // the clickable traced photo in vehicleArt.js.
 export const coverage = {
   eyebrow: null, // 'Build your protection plan' removed on request (2026-12-08)

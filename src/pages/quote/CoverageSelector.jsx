@@ -77,11 +77,11 @@ export default function CoverageSelector({ config, cov, onQuote, children }) {
                 <img
                   key={p.id}
                   className={`${s.pkgPhoto} ${shownPkg === p.id ? s.pkgPhotoOn : ''}`}
-                  src={`/img/${p.image}-1100.webp`}
-                  srcSet={`/img/${p.image}-760.webp 760w, /img/${p.image}-1100.webp 1100w`}
+                  src={`/img/${p.image}-900.webp`}
+                  srcSet={`/img/${p.image}-600.webp 600w, /img/${p.image}-900.webp 900w`}
                   sizes="(max-width: 1240px) 100vw, 1240px"
-                  width="1100"
-                  height="542"
+                  width="900"
+                  height="330"
                   alt={shownPkg === p.id ? `Audi showing the ${p.name} coverage area highlighted in blue` : ''}
                   aria-hidden={shownPkg === p.id ? undefined : true}
                   loading="lazy"
