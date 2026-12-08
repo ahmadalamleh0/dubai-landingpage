@@ -29,15 +29,19 @@ export default function OfferSection({ config, onSelect, ctaClass = '' }) {
                 alt={offer.imageAlt}
               />
               <span className={s.index} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              {/* Name and price sit over the bottom of the photo, so the
+                  photo can be large without making the card taller. */}
+              <div className={s.caption}>
+                <h3 className={s.name}>{offer.name}</h3>
+                <p className={s.price}>
+                  <span className={s.currency}>{offer.currency}</span>
+                  <span className={s.amount}>{offer.price}</span>
+                  <span className={s.vat}>{offer.priceNote}</span>
+                </p>
+              </div>
             </div>
 
             <div className={s.body}>
-              <h3 className={s.name}>{offer.name}</h3>
-              <p className={s.price}>
-                <span className={s.currency}>{offer.currency}</span>
-                <span className={s.amount}>{offer.price}</span>
-                <span className={s.vat}>{offer.priceNote}</span>
-              </p>
 
               <div className={s.block}>
                 <p className={s.label}>{config.includedLabel}</p>
