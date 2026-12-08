@@ -36,4 +36,5 @@ export const IMG = {
   gtrWide: { name: 'gtr-studio-wide', widths: [800, 1280], w: 1280, h: 528 },
   rangeRover: { name: 'range-rover-studio', widths: [480, 800, 1200, 1600, 2000], w: 2000, h: 2667 },
   porscheStudio: { name: 'porsche-studio', widths: [480, 640], w: 640, h: 853 },
+  porscheInstall: { name: 'strip-photo-5', widths: [600], w: 600, h: 800 },
 };

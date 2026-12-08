@@ -87,9 +87,9 @@ export const offers = {
       package: 'full-body',
       included: ['Full body clear PPF', '12-year warranty'],
       bonuses: ['Window tint'],
-      image: 'ferrariNose',
-      imagePosition: '50% 42%',
-      imageAlt: 'Front of a white Ferrari with clear paint protection film',
+      image: 'porscheInstall',
+      imagePosition: '50% 30%',
+      imageAlt: 'Installer fitting clear film to the front of a blue Porsche',
     },
     {
       id: 'full-body-colour',
@@ -181,7 +181,7 @@ export const photoStrip = {
   label: 'Recent work',
   placeholderCount: 6, // total cards; empty ones fill the row after the photos
   items: [
-    { src: '/img/strip-range-rover-studio-600.webp', alt: 'Matte black Range Rover under the studio lights' },
+    { src: '/img/strip-porsche-studio-600.webp', alt: 'Blue Porsche 911 being worked on in the Wraptors Dubai studio' },
     { src: '/img/strip-photo-6-600.webp', alt: 'Black Mercedes G-Class in the Wraptors Dubai studio' },
     { src: '/img/strip-photo-5-600.webp', alt: 'Installer applying film to the front of a blue Porsche' },
     { src: '/img/strip-range-rover-urus-600.webp', alt: 'Matte Range Rover and Lamborghini Urus in the studio' },
