@@ -27,7 +27,7 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 18px 44px rgb(0 0 0 / 0.55);
 }
 
-.media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; isolation: isolate; }
+.media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate; } /* photos lead the card */
 .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); z-index: -1; }
 /* Keep the photo clear: only a light shade behind the "01" label and a thin
    blend into the card at the very bottom edge. */
@@ -93,7 +93,7 @@
 
 @media (max-width: 760px) {
   .grid { grid-template-columns: 1fr; max-width: 32rem; }
-  .media { aspect-ratio: 16 / 8; }
+  .media { aspect-ratio: 16 / 11; }
 }
 
 /* Phones: same cards, more compact. Photo ~22% shorter, tighter spacing;
@@ -106,7 +106,7 @@
   .leadShort { display: inline; }
   .grid { margin-top: 1.25rem; gap: 0.75rem; }
   .card { border-radius: 22px; }
-  .media { aspect-ratio: 16 / 6.2; }
+  .media { aspect-ratio: 16 / 11; }
   .index { top: 0.8rem; left: 1rem; }
   .body { padding: 0.15rem 1.1rem 1.1rem; }
   .price { margin-top: 0.4rem; }

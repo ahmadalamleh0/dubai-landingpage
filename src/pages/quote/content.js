@@ -51,7 +51,7 @@ export const hero = {
   // \u00a0 (no-break spaces) keep the price together when the headline wraps.
   title: 'Full body PPF from AED\u00a07,999\u00a0+\u00a0VAT',
   // Confirmed, not an offer claim: what PPF does.
-  benefit: 'Clear film that takes the stone chips, so your paint doesn’t.',
+  benefit: 'Clear film takes the stone chips and road impact so your paint doesn’t have to.',
   // Confirmed by the client on 2026-12-05: Wraptors Dubai offers a 12-year warranty.
   warranty: '12-year warranty',
   // Google badge under the offer line (Google "G" + five stars, no text)
@@ -102,7 +102,7 @@ export const offers = {
       included: ['Full body colour PPF', '12-year warranty'],
       bonuses: ['Window tint', 'Ceramic coating'],
       image: 'rangeRover',
-      imagePosition: '50% 56%',
+      imagePosition: '50% 68%',
       imageAlt: 'Matte black Range Rover under the studio lights',
     },
   ],
