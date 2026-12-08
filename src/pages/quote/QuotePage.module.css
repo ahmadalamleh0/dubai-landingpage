@@ -92,7 +92,7 @@
   /* Top: the heading starts just under the floating menu, leaving the photo room. */
   padding: clamp(5.25rem, 6vw, 5.75rem) max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))) clamp(2.25rem, 5vw, 3.5rem);
 }
-.heroText { position: relative; max-width: 40rem; }
+.heroText { position: relative; max-width: 40rem; text-shadow: 0 1px 14px rgb(0 0 0 / 0.6); } /* legibility without darkening the photo */
 .heroTitle {
   /* Heavier and tighter for more presence; still sized to leave the photo room. */
   font-weight: 650; font-size: clamp(1.85rem, 3.25vw, 3rem); line-height: 1.06; letter-spacing: -0.035em;
@@ -103,15 +103,15 @@
 .hero::after {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    linear-gradient(90deg, rgb(0 0 0 / 0.88) 0%, rgb(0 0 0 / 0.62) 38%, rgb(0 0 0 / 0.08) 72%),
-    linear-gradient(180deg, rgb(0 0 0 / 0.45) 0%, rgb(0 0 0 / 0) 22%, rgb(0 0 0 / 0) 75%, #000 100%);
+    linear-gradient(90deg, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.3) 36%, rgb(0 0 0 / 0) 60%),
+    linear-gradient(180deg, rgb(0 0 0 / 0.3) 0%, rgb(0 0 0 / 0) 20%, rgb(0 0 0 / 0) 80%, #000 100%);
 }
 @media (max-width: 999px) {
   /* Phones/tablets: same full-screen photo from the top, copy over it. */
   .hero { align-items: flex-start; }
   .heroImg { object-position: 50% 50%; }
   .hero::after {
-    background: linear-gradient(180deg, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.5) 40%, rgb(0 0 0 / 0.12) 65%, rgb(0 0 0 / 0.1) 85%, #000 100%);
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.25) 32%, rgb(0 0 0 / 0) 55%, rgb(0 0 0 / 0) 82%, #000 100%);
   }
 }
 .heroEyebrow {
