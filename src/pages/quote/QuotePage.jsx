@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Picture, { IMG } from '../../shared/Picture.jsx';
 import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
-import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
+import { enquiryWhatsAppText, validateEnquiry, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, method, offers, otherServices, showExplorer, showFilms, visitUs, photoStrip, reviews, trustStats } from './content.js';
 import PhotoStrip from './PhotoStrip.jsx';
@@ -21,6 +21,7 @@ import s from './QuotePage.module.css';
 
 const PAGE_ID = 'ppf-funnel';
 const FORM_ID = 'funnel-quote';
+const REQUIRED = ['name', 'phone', 'vehicle'];
 const tbc = (flag) => (flag ? true : undefined);
 
 const offerText = (o) => `${o.name} offer (${o.currency} ${o.price} ${o.priceNote})`;
@@ -103,6 +104,19 @@ function QuoteDetails({ f, cov, offer }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [started, cov.formValue, cov.label, areaKey, offer]);
 
+  // Submitting sends the enquiry to WhatsApp, pre-filled with the details.
+  // WhatsApp opens in the same tap (before any await) so it isn't blocked
+  // as a pop-up; the form then records the lead as before. If it didn't
+  // open, the success panel has a "Send on WhatsApp" button.
+  const onSubmit = (e) => {
+    e.preventDefault();
+    if (Object.keys(validateEnquiry(f.form, REQUIRED)).length === 0) {
+      track('whatsapp_click', { location: 'form_submit' });
+      window.open(whatsappUrl(brand.whatsapp, enquiryWhatsAppText(brand.name, f.form, coverageText(f.form))), '_blank', 'noopener');
+    }
+    f.submit(e);
+  };
+
   if (f.status === 'sent') {
     return (
       <div className={s.sent} role="status">
@@ -116,7 +130,7 @@ function QuoteDetails({ f, cov, offer }) {
   }
 
   return (
-    <form className={s.form} onSubmit={f.submit} noValidate data-form-id={FORM_ID} aria-labelledby={`${FORM_ID}-title`}>
+    <form className={s.form} onSubmit={onSubmit} noValidate data-form-id={FORM_ID} aria-labelledby={`${FORM_ID}-title`}>
       <div className={s.formHead}>
         <h3 id={`${FORM_ID}-title`} className={s.formTitle}>{copy.title}</h3>
         <p className={s.formLead}>{copy.lead}</p>
@@ -203,7 +217,7 @@ function SiteHeader({ onQuote }) {
 }
 
 export default function QuotePage() {
-  const f = useEnquiryForm({ pageId: PAGE_ID, formId: FORM_ID, required: ['name', 'phone', 'vehicle'] });
+  const f = useEnquiryForm({ pageId: PAGE_ID, formId: FORM_ID, required: REQUIRED });
   const cov = useCoveragePlan(coverage); // shared by the selector and the form
   const formRef = useRef(null);
   const [formVisible, setFormVisible] = useState(false);

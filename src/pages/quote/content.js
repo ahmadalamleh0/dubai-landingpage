@@ -286,12 +286,12 @@ export const form = {
   title: 'Your details',
   lead: 'We reply with a fixed price for the coverage above.',
   unsureCta: 'Not sure which coverage? Let us advise',
-  submit: 'Get my price',
+  submit: 'Get my price on WhatsApp', // opens WhatsApp with the details filled in
   sending: 'Sending…',
   errorText: 'Your request didn’t go through. Please try again, or send it on WhatsApp.',
   privacy: 'We only use your details to reply to this enquiry.',
-  sentTitle: 'Request received',
-  sentBody: 'We will contact you with your price. Want an answer faster? Send the same details on WhatsApp.',
+  sentTitle: 'Almost done',
+  sentBody: 'We’ve opened WhatsApp with your details. Just press send and we’ll reply with your price. If it didn’t open, use the button below.',
 };
 
 // Interactive coverage selector ("Build your protection plan").
