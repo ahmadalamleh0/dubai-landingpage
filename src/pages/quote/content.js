@@ -363,6 +363,15 @@ export const method = {
   ],
 };
 
+// "Visit Us" location section, before Explore other services. Same address,
+// map query and pin as the Wraptors Dubai site (Wraptors Demo: VisitUs.jsx).
+export const visitUs = {
+  title: 'Visit Us',
+  addressLine: '32 9B St, Al Quoz Industrial Area 4, Dubai — Unit B05',
+  mapsQuery: 'Unit B05, 32 9B St, Al Quoz Industrial Area 4, Dubai',
+  coords: '25.1225728,55.2354906', // where Google places Unit B05
+};
+
 // Explore other services: compact photo boxes like the film finishes.
 // Names, photos and links are the Wraptors Dubai site's own service pages.
 export const otherServices = {

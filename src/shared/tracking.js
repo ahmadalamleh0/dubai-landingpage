@@ -17,6 +17,8 @@
 //   call_click         any phone link                 { location }
 //   email_click        email link                     { location }
 //   social_click       Instagram link                 { location, network }
+//   directions_click   Get Directions / Open in Maps  { location }
+//   map_open           Explore Location (live map)    { location }
 //   nav_click          header menu link               { target }
 //   offer_select       "Get this offer" (Page 2)       { offer, price, currency }
 //   service_click      "Other services" box           { service }

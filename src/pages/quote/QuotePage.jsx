@@ -4,7 +4,7 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, method, offers, otherServices, showExplorer, showFilms, photoStrip, reviews, trustStats } from './content.js';
+import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, method, offers, otherServices, showExplorer, showFilms, visitUs, photoStrip, reviews, trustStats } from './content.js';
 import PhotoStrip from './PhotoStrip.jsx';
 import NeonLogo from './NeonLogo.jsx';
 import FeatureStrip from './FeatureStrip.jsx';
@@ -14,6 +14,7 @@ import FilmFinishes from './FilmFinishes.jsx';
 import WraptorsMethod from './WraptorsMethod.jsx';
 import OtherServices from './OtherServices.jsx';
 import OfferSection from './OfferSection.jsx';
+import VisitUs from './VisitUs.jsx';
 import CoverageSelector from './CoverageSelector.jsx';
 import { useCoveragePlan } from './useCoveragePlan.js';
 import s from './QuotePage.module.css';
@@ -328,6 +329,8 @@ export default function QuotePage() {
         <WraptorsMethod config={method} />
 
         {showFilms && <FilmFinishes config={films} />}
+
+        <VisitUs config={visitUs} />
 
         <OtherServices config={otherServices} />
 
