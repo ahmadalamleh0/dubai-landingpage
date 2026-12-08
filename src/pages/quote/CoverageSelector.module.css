@@ -125,3 +125,18 @@
 @media (max-width: 599px) {
   .photoCar { clip-path: inset(0 round 18px); }
 }
+
+/* ---------- package photos (content.js coverage.packages[].image) ----------
+   Three same-size renders stacked in one frame; the selected package's
+   photo fades in over the others, so switching never shifts the layout. */
+.pkgPhotos {
+  position: relative; display: grid; width: 100%; max-width: 1240px;
+  aspect-ratio: 1100 / 542; overflow: hidden; border-radius: 28px; background: #0b0b0b;
+}
+.pkgPhoto {
+  grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 0.45s ease;
+}
+.pkgPhotoOn { opacity: 1; }
+@media (max-width: 599px) { .pkgPhotos { border-radius: 18px; } }
+@media (prefers-reduced-motion: reduce) { .pkgPhoto { transition: none; } }

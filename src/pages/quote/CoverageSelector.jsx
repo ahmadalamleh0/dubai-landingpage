@@ -34,6 +34,13 @@ export default function CoverageSelector({ config, cov, onQuote, children }) {
   const count = cov.selected.length;
   const activePkg = cov.plan.pkg && cov.plan.pkg !== 'unsure' && !cov.customised ? cov.plan.pkg : null;
   const basePkg = cov.base?.id;
+  // Package photos: one image per package, stacked and cross-faded. Shows the
+  // package the selection is based on; with no package (cleared / not sure)
+  // it keeps the last one shown.
+  const photoPkgs = config.packages.filter((p) => p.image);
+  const usePhotos = photoPkgs.length === config.packages.length;
+  const [shownPkg, setShownPkg] = useState(basePkg || config.defaultPackage);
+  useEffect(() => { if (basePkg) setShownPkg(basePkg); }, [basePkg]);
 
   return (
     <section id="coverage" className={s.section} aria-labelledby="coverage-title">
@@ -63,6 +70,27 @@ export default function CoverageSelector({ config, cov, onQuote, children }) {
           })}
         </div>
 
+        {usePhotos ? (
+          <div className={s.stage}>
+            <div className={s.pkgPhotos}>
+              {photoPkgs.map((p) => (
+                <img
+                  key={p.id}
+                  className={`${s.pkgPhoto} ${shownPkg === p.id ? s.pkgPhotoOn : ''}`}
+                  src={`/img/${p.image}-1100.webp`}
+                  srcSet={`/img/${p.image}-760.webp 760w, /img/${p.image}-1100.webp 1100w`}
+                  sizes="(max-width: 1240px) 100vw, 1240px"
+                  width="1100"
+                  height="542"
+                  alt={shownPkg === p.id ? `Audi showing the ${p.name} coverage area highlighted in blue` : ''}
+                  aria-hidden={shownPkg === p.id ? undefined : true}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
         <div className={`${s.stage} ${views.length > 1 ? s.stageTwo : ''}`}>
           {views.map((v) => (
             <CoverageCar
@@ -75,6 +103,7 @@ export default function CoverageSelector({ config, cov, onQuote, children }) {
             />
           ))}
         </div>
+        )}
 
         {/* Quote button sits right under the photo, above the area list. */}
         <div className={s.ctaRow}>

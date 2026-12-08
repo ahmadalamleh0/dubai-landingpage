@@ -300,10 +300,14 @@ export const form = {
 // packages = PLACEHOLDER definitions — which areas each package includes
 // has NOT been confirmed by Wraptors. Edit their areas arrays when it is.
 // No prices here on purpose: the quote is per car.
+// image = the car photo shown for each package (client's Audi coverage
+// renders, 2026-12-08: public/img/coverage-<id>-{760,1100}.webp, all the same
+// size and framing so they switch in place). Remove the images to go back to
+// the clickable traced photo in vehicleArt.js.
 export const coverage = {
   eyebrow: 'Build your protection plan',
   title: 'Choose Your Coverage',
-  lead: 'Choose a package, then add or remove individual areas on the car or in the list below.',
+  lead: 'Choose a package, then add or remove individual areas in the list below.',
   gridLabel: 'Select areas to protect',
   placeholderNote: null, // hidden on request; package contents are still unconfirmed
   cta: 'Get a quote for this coverage',
@@ -327,16 +331,19 @@ export const coverage = {
       id: 'full-front',
       name: 'Full Front',
       areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors'],
+      image: 'coverage-full-front',
     },
     {
       id: 'track-pack',
       name: 'Track Pack',
       areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'windshield', 'front-roof', 'rockers'],
+      image: 'coverage-track-pack',
     },
     {
       id: 'full-body',
       name: 'Full Body',
       areas: ['front-bumper', 'hood', 'fenders', 'headlights', 'mirrors', 'front-roof', 'doors', 'rockers', 'rear-quarters', 'trunk', 'rear-bumper'],
+      image: 'coverage-full-body',
     },
   ],
 };
