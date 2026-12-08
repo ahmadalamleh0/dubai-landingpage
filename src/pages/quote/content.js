@@ -33,6 +33,7 @@ export const reviews = {
 export const header = {
   cta: 'Get a quote', // opens the enquiry panel in the coverage section
   links: [
+    { label: 'Offers', href: '#offers' },
     { label: 'Build your coverage', href: '#coverage' },
     { label: 'Film finishes', href: '#films' },
     { label: 'Reviews', href: '#reviews' },
@@ -42,21 +43,68 @@ export const header = {
   dockText: 'WhatsApp', // the dock shows the WhatsApp logo; this is its accessible name
 };
 
-// Offer-first hero for paid-ad traffic. The offer details (name, price,
-// inclusions) are not confirmed yet, so the hero doesn't show them; never
-// add invented prices, discounts, deadlines, warranties or extras.
+// Offer-first hero for paid-ad traffic. Prices and inclusions come from the
+// confirmed offers below (client, 2026-12-08); never add invented discounts,
+// deadlines, savings or extras.
 export const hero = {
-  eyebrow: 'Exclusive PPF offer · Dubai',
-  // \u00a0 (no-break spaces) keep 'Clear Bra &' together when the headline wraps.
-  title: 'Limited Time offer available on our Clear\u00a0Bra\u00a0& Paint Protection Film',
+  eyebrow: 'PPF offers · Dubai',
+  // \u00a0 (no-break spaces) keep the price together when the headline wraps.
+  title: 'Full body PPF from AED\u00a07,999\u00a0+\u00a0VAT',
   // Confirmed, not an offer claim: what PPF does.
   benefit: 'Clear film that takes the stone chips, so your paint doesn’t.',
   // Confirmed by the client on 2026-12-05: Wraptors Dubai offers a 12-year warranty.
   warranty: '12-year warranty',
   // Google badge under the offer line (Google "G" + five stars, no text)
   badgeLabel: '5-star Google reviews', // read by screen readers only
-  primaryCta: 'Claim your PPF offer', // scrolls to the coverage selector, where the quote form opens
+  primaryCta: 'See the offers', // scrolls to the offers section right under the hero
   whatsappCta: 'Ask on WhatsApp',
+};
+
+// PPF offers: the section right after the hero. CONFIRMED by the client
+// (2026-12-08): names, prices and inclusions exactly as below. Do not add
+// discounts, deadlines, savings or bonuses that Wraptors hasn't confirmed.
+//   package        coverage package the offer selects (id in coverage.packages)
+//   image          key from IMG in src/shared/Picture.jsx
+//   imagePosition  CSS object-position for the photo crop
+//   included       what the price covers
+//   bonuses        free extras, each shown with a FREE tag
+export const offers = {
+  eyebrow: 'Dubai PPF offers',
+  title: 'Full body protection, priced up front.',
+  lead: 'Both offers include a 12-year warranty and free window tint. Choose colour PPF and the ceramic coating is free too.',
+  includedLabel: 'Included',
+  bonusLabel: 'Free with this offer',
+  freeTag: 'Free',
+  cta: 'Get this offer',
+  selectedLabel: 'Selected offer', // shown at the top of the enquiry form
+  items: [
+    {
+      id: 'full-body-clear',
+      name: 'Full Body Clear PPF',
+      currency: 'AED',
+      price: '7,999',
+      priceNote: '+ VAT',
+      package: 'full-body',
+      included: ['Full body clear PPF', '12-year warranty'],
+      bonuses: ['Window tint'],
+      image: 'ferrariNose',
+      imagePosition: '50% 42%',
+      imageAlt: 'Front of a white Ferrari with clear paint protection film',
+    },
+    {
+      id: 'full-body-colour',
+      name: 'Full Body Colour PPF',
+      currency: 'AED',
+      price: '9,999',
+      priceNote: '+ VAT',
+      package: 'full-body',
+      included: ['Full body colour PPF', '12-year warranty'],
+      bonuses: ['Window tint', 'Ceramic coating'],
+      image: 'yellowF8',
+      imagePosition: '50% 58%',
+      imageAlt: 'Yellow Ferrari F8 in the Wraptors Dubai studio',
+    },
+  ],
 };
 
 // Film finishes — the boxes after the photos.

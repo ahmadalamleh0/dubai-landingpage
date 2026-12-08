@@ -4,7 +4,7 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, method, otherServices, showExplorer, photoStrip, reviews, trustStats } from './content.js';
+import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, method, offers, otherServices, showExplorer, photoStrip, reviews, trustStats } from './content.js';
 import PhotoStrip from './PhotoStrip.jsx';
 import NeonLogo from './NeonLogo.jsx';
 import FeatureStrip from './FeatureStrip.jsx';
@@ -13,6 +13,7 @@ import ClientReviews from './ClientReviews.jsx';
 import FilmFinishes from './FilmFinishes.jsx';
 import WraptorsMethod from './WraptorsMethod.jsx';
 import OtherServices from './OtherServices.jsx';
+import OfferSection from './OfferSection.jsx';
 import CoverageSelector from './CoverageSelector.jsx';
 import { useCoveragePlan } from './useCoveragePlan.js';
 import s from './QuotePage.module.css';
@@ -21,7 +22,10 @@ const PAGE_ID = 'ppf-funnel';
 const FORM_ID = 'funnel-quote';
 const tbc = (flag) => (flag ? true : undefined);
 
+const offerText = (o) => `${o.name} offer (${o.currency} ${o.price} ${o.priceNote})`;
+
 function coverageText(form) {
+  if (form.offer) return form.offer;
   if (!form.coverage_label) return '';
   const areas = form.coverage_areas || [];
   return areas.length ? `${form.coverage_label}: ${areas.join(', ')}` : form.coverage_label;
@@ -72,17 +76,18 @@ function GoogleG() {
   );
 }
 
-function scrollToCoverage(e) {
+function scrollToOffers(e) {
   e.preventDefault();
   track('cta_click', { location: 'hero' });
-  document.getElementById('coverage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('offers')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // Enquiry details. Opens inside the coverage section, under its summary and
 // CTA, when the visitor asks for a quote — the coverage is already shown right
 // above, so this panel only collects their details. Coverage comes from the
-// shared `cov` state and is copied into the enquiry once they start typing.
-function QuoteDetails({ f, cov }) {
+// shared `cov` state and is copied into the enquiry once they start typing,
+// along with the offer when they came from "Get this offer".
+function QuoteDetails({ f, cov, offer }) {
   const started = Boolean(f.form.vehicle || f.form.name || f.form.phone);
   const areaKey = cov.selected.map((a) => a.id).join(',');
   useEffect(() => {
@@ -90,9 +95,11 @@ function QuoteDetails({ f, cov }) {
     f.set('coverage', cov.formValue);
     f.set('coverage_label', cov.label);
     f.set('coverage_areas', cov.selected.map((a) => a.label));
+    f.set('offer', offer ? offerText(offer) : '');
+    f.set('offer_id', offer ? offer.id : '');
     // f.set is recreated each render; the values below are what matter
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [started, cov.formValue, cov.label, areaKey]);
+  }, [started, cov.formValue, cov.label, areaKey, offer]);
 
   if (f.status === 'sent') {
     return (
@@ -111,6 +118,13 @@ function QuoteDetails({ f, cov }) {
       <div className={s.formHead}>
         <h3 id={`${FORM_ID}-title`} className={s.formTitle}>{copy.title}</h3>
         <p className={s.formLead}>{copy.lead}</p>
+        {offer && (
+          <p className={s.formOffer}>
+            <span className={s.formOfferLabel}>{offers.selectedLabel}</span>
+            <strong>{offer.name}</strong>
+            <span>{offer.currency} {offer.price} {offer.priceNote}</span>
+          </p>
+        )}
       </div>
       <Field s={s} formId={FORM_ID} field="vehicle" label="Car make and model" placeholder="e.g. Range Rover Sport, 2025" error={f.errors.vehicle} {...f.bind('vehicle')} />
       <div className={s.row}>
@@ -204,6 +218,12 @@ export default function QuotePage() {
   }, []);
   const dockHidden = heroVisible || formVisible;
   const [formOpen, setFormOpen] = useState(false);
+  // The offer chosen with "Get this offer" (null = none). It is dropped if
+  // the visitor then switches the coverage selector to another package.
+  const [offer, setOffer] = useState(null);
+  useEffect(() => {
+    if (offer && cov.formValue !== offer.package) setOffer(null);
+  }, [offer, cov.formValue]);
 
   // Every quote CTA opens the details panel inside the coverage section.
   const openForm = (location, params) => {
@@ -221,6 +241,14 @@ export default function QuotePage() {
     io.observe(el);
     return () => io.disconnect();
   }, [formOpen]);
+
+  // "Get this offer": select its package, carry the offer into the form.
+  const chooseOffer = (o) => {
+    setOffer(o);
+    cov.selectPackage(o.package);
+    track('offer_select', { offer: o.id, price: o.price, currency: o.currency });
+    openForm('offer', { offer: o.id });
+  };
 
   // "Get a quote for this coverage": accept the selection, go to the form.
   const quoteCoverage = () => {
@@ -264,12 +292,14 @@ export default function QuotePage() {
             </p>
             </div>
             <div className={s.heroActions}>
-              <a href="#coverage" className={`${s.btnPrimary} ${s.heroBtn}`} onClick={scrollToCoverage}>{hero.primaryCta}</a>
+              <a href="#offers" className={`${s.btnPrimary} ${s.heroBtn}`} onClick={scrollToOffers}>{hero.primaryCta}</a>
               <WhatsAppLink className={`${s.btnWa} ${s.heroBtn}`} location="hero">{hero.whatsappCta}</WhatsAppLink>
             </div>
           </div>
           <Picture {...IMG.porscheStudio} priority className={s.heroImg} sizes="100vw" alt="Blue Porsche 911 being worked on in the Wraptors Dubai studio" />
         </section>
+
+        <OfferSection config={offers} onSelect={chooseOffer} ctaClass={s.btnPrimary} />
 
         {/* Trust box: reviews, years, network, studio (content.js trustStats) */}
         <section className={s.trust} aria-label="About Wraptors">
@@ -286,7 +316,7 @@ export default function QuotePage() {
         <CoverageSelector config={coverage} cov={cov} onQuote={quoteCoverage}>
           {formOpen && (
             <div id="get-price" className={s.details} ref={formRef}>
-              <QuoteDetails f={f} cov={cov} />
+              <QuoteDetails f={f} cov={cov} offer={offer} />
             </div>
           )}
         </CoverageSelector>

@@ -18,6 +18,7 @@
 //   email_click        email link                     { location }
 //   social_click       Instagram link                 { location, network }
 //   nav_click          header menu link               { target }
+//   offer_select       "Get this offer" (Page 2)       { offer, price, currency }
 //   service_click      "Other services" box           { service }
 //   reviews_click      Google reviews bar             { location }
 //   coverage_package_select / coverage_area_toggle    selector use
@@ -25,7 +26,7 @@
 //   form_submit        submit pressed                 { form_id }
 //   form_error         submit blocked by validation   { form_id, fields }
 //   form_submit_error  sending failed                 { form_id }
-//   generate_lead      enquiry SENT successfully      { form_id, coverage, event_id, utm_*, gclid… }
+//   generate_lead      enquiry SENT successfully      { form_id, coverage, offer, event_id, utm_*, gclid… }
 //
 // generate_lead is the primary ad conversion. Its event_id is also sent to
 // Meta as eventID so a future Conversions API (server) event can be deduped.
@@ -43,7 +44,7 @@ const META_EVENT = {
   call_click: 'Contact',
   form_start: 'InitiateCheckout',
 };
-const META_CUSTOM = new Set(['cta_click', 'form_submit', 'service_click']);
+const META_CUSTOM = new Set(['cta_click', 'form_submit', 'service_click', 'offer_select']);
 
 export function track(event, params = {}) {
   const payload = { event, page_id: document.body.dataset.page, ...params };

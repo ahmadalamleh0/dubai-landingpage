@@ -62,6 +62,7 @@ export function useEnquiryForm({ pageId, formId, required, initial = {} }) {
     track('generate_lead', {
       form_id: formId,
       coverage: form.coverage || undefined,
+      offer: form.offer_id || undefined, // Page 2 offers only
       event_id: eventId,
       ...getAttribution(),
     });
