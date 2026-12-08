@@ -93,9 +93,10 @@ function QuoteDetails({ f, cov, offer }) {
   const areaKey = cov.selected.map((a) => a.id).join(',');
   useEffect(() => {
     if (!started) return;
-    f.set('coverage', cov.formValue);
-    f.set('coverage_label', cov.label);
-    f.set('coverage_areas', cov.selected.map((a) => a.label));
+    // An offer sets the enquiry's coverage; otherwise the selector does.
+    f.set('coverage', offer ? offer.package : cov.formValue);
+    f.set('coverage_label', offer ? offer.name : cov.label);
+    f.set('coverage_areas', offer ? [] : cov.selected.map((a) => a.label));
     f.set('offer', offer ? offerText(offer) : '');
     f.set('offer_id', offer ? offer.id : '');
     // f.set is recreated each render; the values below are what matter
@@ -228,12 +229,12 @@ export default function QuotePage() {
   }, []);
   const dockHidden = heroVisible || formVisible || offersVisible;
   const [formOpen, setFormOpen] = useState(false);
-  // The offer chosen with "Get this offer" (null = none). It is dropped if
-  // the visitor then switches the coverage selector to another package.
+  // The offer chosen with "Get this offer" (null = none). It doesn't touch
+  // the coverage selector (which stays on Full Front unless the visitor
+  // changes it); if the visitor does change the selector afterwards, the
+  // offer is dropped so the enquiry follows their own choice.
   const [offer, setOffer] = useState(null);
-  useEffect(() => {
-    if (offer && cov.formValue !== offer.package) setOffer(null);
-  }, [offer, cov.formValue]);
+  useEffect(() => { setOffer(null); }, [cov.plan]);
 
   // Every quote CTA opens the details panel inside the coverage section.
   const openForm = (location, params) => {
@@ -255,7 +256,6 @@ export default function QuotePage() {
   // "Get this offer": select its package, carry the offer into the form.
   const chooseOffer = (o) => {
     setOffer(o);
-    cov.selectPackage(o.package);
     track('offer_select', { offer: o.id, price: o.price, currency: o.currency });
     openForm('offer', { offer: o.id });
   };

@@ -46,7 +46,7 @@ export default function CoverageSelector({ config, cov, onQuote, children }) {
     <section id="coverage" className={s.section} aria-labelledby="coverage-title">
       <div className={s.inner}>
         <header className={s.head}>
-          <p className={s.eyebrow}>{config.eyebrow}</p>
+          {config.eyebrow && <p className={s.eyebrow}>{config.eyebrow}</p>}
           <h2 id="coverage-title" className={s.title}>{config.title}</h2>
           <p className={s.lead}>{config.lead}</p>
         </header>

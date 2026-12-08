@@ -306,13 +306,13 @@ export const form = {
 // size and framing so they switch in place). Remove the images to go back to
 // the clickable traced photo in vehicleArt.js.
 export const coverage = {
-  eyebrow: 'Build your protection plan',
+  eyebrow: null, // 'Build your protection plan' removed on request (2026-12-08)
   title: 'Choose Your Coverage',
-  lead: 'Choose a package, then add or remove individual areas in the list below.',
+  lead: 'Choose your package and see what areas it covers.',
   gridLabel: null, // heading above the area list; removed on request (2026-12-08)
   placeholderNote: null, // hidden on request; package contents are still unconfirmed
   cta: 'Get a quote for this coverage',
-  defaultPackage: 'full-front',
+  defaultPackage: 'full-front', // the selector always starts here; offers don't change it
   areas: [
     { id: 'front-bumper', label: 'Front Bumper' },
     { id: 'hood', label: 'Hood' },
