@@ -46,6 +46,7 @@ export default function OfferSection({ config, onSelect, ctaClass = '' }) {
                 </ul>
               </div>
 
+              {/* Free extras box, with the CTA in its bottom-right corner. */}
               <div className={`${s.block} ${s.bonus}`}>
                 <p className={s.label}>{config.bonusLabel}</p>
                 <ul className={s.bonusList}>
@@ -56,16 +57,15 @@ export default function OfferSection({ config, onSelect, ctaClass = '' }) {
                     </li>
                   ))}
                 </ul>
+                <button
+                  type="button"
+                  className={`${ctaClass} ${s.cta}`}
+                  onClick={() => onSelect(offer)}
+                  aria-label={`${config.cta}: ${offer.name}, ${offer.currency} ${offer.price} ${offer.priceNote}`}
+                >
+                  {config.cta}
+                </button>
               </div>
-
-              <button
-                type="button"
-                className={`${ctaClass} ${s.cta}`}
-                onClick={() => onSelect(offer)}
-                aria-label={`${config.cta}: ${offer.name}, ${offer.currency} ${offer.price} ${offer.priceNote}`}
-              >
-                {config.cta}
-              </button>
             </div>
           </li>
         ))}
