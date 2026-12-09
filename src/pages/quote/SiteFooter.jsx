@@ -110,7 +110,7 @@ export default function SiteFooter({ brand, config, onQuote, whatsappHref }) {
         </div>
 
         <div className={s.bar}>
-          <p>© {year} {brand.name}. All rights reserved.</p>
+          <p suppressHydrationWarning>© {year} {brand.name}. All rights reserved.</p>
           <p className={s.network}>{config.network}</p>
           {config.legal.length > 0 && (
             <ul className={s.legal}>

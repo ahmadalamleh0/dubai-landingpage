@@ -5,10 +5,13 @@ import s from './CoverageSelector.module.css';
 
 const TWO_VIEWS = '(min-width: 900px)';
 
+// Starts false (the page HTML is pre-rendered at build time, where there is
+// no window) and picks up the real value right after load.
 function useMatch(query) {
-  const [match, setMatch] = useState(() => window.matchMedia(query).matches);
+  const [match, setMatch] = useState(false);
   useEffect(() => {
     const m = window.matchMedia(query);
+    setMatch(m.matches);
     const onChange = (e) => setMatch(e.matches);
     m.addEventListener('change', onChange);
     return () => m.removeEventListener('change', onChange);

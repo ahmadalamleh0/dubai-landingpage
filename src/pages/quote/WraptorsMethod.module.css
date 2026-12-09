@@ -37,12 +37,14 @@
 /* ---------- reveal (WraptorsMethod.jsx arms it; once, on first view) ----------
    Each box starts slightly faded and 14px low, then eases into place,
    staggered 90ms apart. Only opacity/transform: no layout change. */
-.armed .step {
-  opacity: 0; transform: translateY(14px);
+/* The page HTML is pre-rendered with the boxes visible, so arming hides
+   them instantly (no transition); only the reveal itself animates. */
+.armed .step { opacity: 0; transform: translateY(14px); }
+.armed.shown .step {
+  opacity: 1; transform: none;
   transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: calc(var(--i, 0) * 90ms);
 }
-.armed.shown .step { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .armed .step { opacity: 1; transform: none; transition: none; }
 }

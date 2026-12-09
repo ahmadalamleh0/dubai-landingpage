@@ -27,11 +27,19 @@
 //   form_start         first field typed in           { form_id }
 //   form_submit        submit pressed                 { form_id }
 //   form_error         submit blocked by validation   { form_id, fields }
-//   form_submit_error  sending failed                 { form_id }
-//   generate_lead      enquiry SENT successfully      { form_id, coverage, offer, event_id, utm_*, gclid… }
+//   form_submit_error  not delivered                  { form_id, reason: no_endpoint | delivery_failed }
+//   generate_lead      enquiry DELIVERED (lead endpoint answered 2xx)
+//                                                     { form_id, coverage, offer, event_id, utm_*, gclid… }
+//   enquiry_whatsapp_handoff  Page 2 with no lead endpoint: form valid and
+//                      WhatsApp opened with the details, but the visitor may
+//                      not press send. NOT a delivered lead; same params.
 //
-// generate_lead is the primary ad conversion. Its event_id is also sent to
-// Meta as eventID so a future Conversions API (server) event can be deduped.
+// generate_lead is the primary ad conversion and never fires unless the
+// enquiry reached the endpoint (src/shared/enquiry.js). Its event_id is also
+// sent to Meta as eventID so a Conversions API (server) event can be deduped.
+// Note: submitting the Page 2 form also fires whatsapp_click
+// (location form_submit), because it opens WhatsApp. Don't count both
+// whatsapp_click and generate_lead as primary conversions.
 
 const ATTR_KEY = 'ppf_attribution';
 const ATTR_PARAMS = [
@@ -44,9 +52,10 @@ const META_EVENT = {
   generate_lead: 'Lead',
   whatsapp_click: 'Contact',
   call_click: 'Contact',
-  form_start: 'InitiateCheckout',
 };
-const META_CUSTOM = new Set(['cta_click', 'form_submit', 'service_click', 'offer_select']);
+// form_start is custom on purpose: Meta's InitiateCheckout is an e-commerce
+// event and would mislead campaign optimisation for a lead form.
+const META_CUSTOM = new Set(['cta_click', 'form_start', 'form_submit', 'service_click', 'offer_select', 'enquiry_whatsapp_handoff']);
 
 export function track(event, params = {}) {
   const payload = { event, page_id: document.body.dataset.page, ...params };

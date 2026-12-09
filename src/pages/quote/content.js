@@ -286,6 +286,10 @@ export const form = {
   sending: 'Sending…',
   errorText: 'Your request didn’t go through. Please try again, or send it on WhatsApp.',
   privacy: 'We only use your details to reply to this enquiry.',
+  // Shown when the lead endpoint (VITE_LEAD_ENDPOINT) received the enquiry.
+  sentTitleDelivered: 'Thanks, we’ve got your details',
+  sentBodyDelivered: 'We’ll reply with your price shortly. WhatsApp has opened too, so you can message us there now if you prefer.',
+  // Shown when only WhatsApp carries the enquiry (no endpoint set).
   sentTitle: 'Almost done',
   sentBody: 'We’ve opened WhatsApp with your details. Just press send and we’ll reply with your price. If it didn’t open, use the button below.',
 };

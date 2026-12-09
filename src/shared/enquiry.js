@@ -26,14 +26,53 @@ export function validateEnquiry(form, required = ['name', 'phone', 'vehicle']) {
   return errors;
 }
 
-// NOT CONNECTED YET. This is the single place to wire a backend later
-// (CRM, form service, Netlify function…). It currently resolves after a
-// short delay so the UI flow can be reviewed end to end; nothing is sent.
+// Lead delivery. Set VITE_LEAD_ENDPOINT (Netlify env var or .env) to any
+// HTTPS endpoint that accepts a JSON POST (Netlify function, CRM webhook,
+// Make/Zapier hook, form service). The enquiry only counts as delivered when
+// that endpoint answers 2xx.
+//
+// Returns { ok, delivered }:
+//   { ok: true,  delivered: true }   endpoint accepted it
+//   { ok: false, delivered: false }  endpoint failed / timed out
+//   { ok: false, delivered: false, notConfigured: true }  no endpoint set
+// Nothing ever reports success for an enquiry that wasn't delivered.
+//
+// `website` is a honeypot field (hidden from people, filled in by bots). The
+// endpoint should also drop payloads where it is filled; here they are
+// never sent at all.
+const LEAD_TIMEOUT_MS = 12000;
+
 export async function submitEnquiry(pageId, form) {
-  const payload = { page_id: pageId, ...form, ...getAttribution(), submitted_at: new Date().toISOString() };
-  if (import.meta.env.DEV) console.info('[enquiry — not sent, no backend yet]', payload);
-  await new Promise((r) => setTimeout(r, 600));
-  return { ok: true };
+  const endpoint = import.meta.env.VITE_LEAD_ENDPOINT;
+  if (!endpoint) {
+    if (import.meta.env.DEV) console.info('[enquiry — not sent: VITE_LEAD_ENDPOINT not set]', form);
+    return { ok: false, delivered: false, notConfigured: true };
+  }
+  if (form.website) return { ok: false, delivered: false, spam: true };
+
+  const { website, ...fields } = form; // eslint-disable-line no-unused-vars
+  const payload = {
+    page_id: pageId,
+    page_url: window.location.href.split('#')[0],
+    ...fields,
+    ...getAttribution(),
+    submitted_at: new Date().toISOString(),
+  };
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), LEAD_TIMEOUT_MS);
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal,
+    });
+    return { ok: res.ok, delivered: res.ok };
+  } catch {
+    return { ok: false, delivered: false };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export function whatsappUrl(number, text) {

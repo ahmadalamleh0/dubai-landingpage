@@ -3,15 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Not for indexing until brand + domain are final. Remove when going live. -->
+    <!-- Paid-ad landing page: kept out of search results on purpose. Ads
+         can still point at a noindex page. Only remove this if the page
+         should also rank organically; it would then compete with
+         wraptorsdubai.com/services/ppf/ for the same searches. -->
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="icon" href="data:," /><!-- PLACEHOLDER: brand favicon -->
-    <title>Get a PPF Price in Dubai | Wraptors Dubai</title>
-    <meta name="description" content="Paint protection film in Dubai. Send your car and the coverage you want and get a fixed price." />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <title>Full Body PPF from AED 7,999 + VAT | Wraptors Dubai</title>
+    <meta name="description" content="Full body PPF in Dubai from AED 7,999 + VAT, with a 12-year warranty and free window tint. Get your price on WhatsApp from the Wraptors Dubai studio in Al Quoz." />
+    <!-- Social sharing (WhatsApp / Instagram link previews). Add og:url,
+         og:image (absolute https URL) and <link rel="canonical"> once the
+         production domain is final. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wraptors Dubai" />
+    <meta property="og:locale" content="en_AE" />
+    <meta property="og:title" content="Full Body PPF from AED 7,999 + VAT | Wraptors Dubai" />
+    <meta property="og:description" content="12-year warranty and free window tint on both offers. Get your price on WhatsApp." />
     <meta name="theme-color" content="#000000" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Fonts are self-hosted (src/pages/quote/fonts.css). Manrope sets the
+         headline, so fetch it straight away. -->
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <!-- TRACKING: Google Tag Manager / Google Ads / Meta Pixel snippets go here.
          Events are already pushed to window.dataLayer — see src/shared/tracking.js -->
   </head>

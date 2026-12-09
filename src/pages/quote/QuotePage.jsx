@@ -23,6 +23,7 @@ import s from './QuotePage.module.css';
 const PAGE_ID = 'ppf-funnel';
 const FORM_ID = 'funnel-quote';
 const REQUIRED = ['name', 'phone', 'vehicle'];
+const FIELD_ORDER = ['vehicle', 'name', 'phone', 'email']; // as laid out in the form
 const tbc = (flag) => (flag ? true : undefined);
 
 const offerText = (o) => `${o.name} offer (${o.currency} ${o.price} ${o.priceNote})`;
@@ -111,9 +112,16 @@ function QuoteDetails({ f, cov, offer }) {
   // open, the success panel has a "Send on WhatsApp" button.
   const onSubmit = (e) => {
     e.preventDefault();
-    if (Object.keys(validateEnquiry(f.form, REQUIRED)).length === 0) {
-      track('whatsapp_click', { location: 'form_submit' });
-      window.open(whatsappUrl(brand.whatsapp, enquiryWhatsAppText(brand.name, f.form, coverageText(f.form))), '_blank', 'noopener');
+    const errors = validateEnquiry(f.form, REQUIRED);
+    if (Object.keys(errors).length === 0) {
+      if (!f.form.website) { // honeypot empty = a person
+        track('whatsapp_click', { location: 'form_submit' });
+        window.open(whatsappUrl(brand.whatsapp, enquiryWhatsAppText(brand.name, f.form, coverageText(f.form))), '_blank', 'noopener');
+      }
+    } else {
+      // Take the visitor (and screen readers) to the first field to fix.
+      const first = FIELD_ORDER.find((k) => errors[k]);
+      window.setTimeout(() => document.getElementById(`${FORM_ID}-${first}`)?.focus(), 0);
     }
     f.submit(e);
   };
@@ -121,8 +129,8 @@ function QuoteDetails({ f, cov, offer }) {
   if (f.status === 'sent') {
     return (
       <div className={s.sent} role="status">
-        <h3>{copy.sentTitle}</h3>
-        <p>{copy.sentBody}</p>
+        <h3>{f.delivered ? copy.sentTitleDelivered : copy.sentTitle}</h3>
+        <p>{f.delivered ? copy.sentBodyDelivered : copy.sentBody}</p>
         <WhatsAppLink className={s.btnWa} location="form_success" text={enquiryWhatsAppText(brand.name, f.form, coverageText(f.form))}>
           Send on WhatsApp
         </WhatsAppLink>
@@ -149,6 +157,11 @@ function QuoteDetails({ f, cov, offer }) {
         <Field s={s} formId={FORM_ID} field="phone" label="Mobile or WhatsApp" type="tel" inputMode="tel" autoComplete="tel" placeholder="+971" error={f.errors.phone} {...f.bind('phone')} />
       </div>
       <Field s={s} formId={FORM_ID} field="email" label="Email" optional type="email" autoComplete="email" error={f.errors.email} {...f.bind('email')} />
+      {/* Spam trap: hidden from people and screen readers, bots fill it in. */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+        <label htmlFor={`${FORM_ID}-website`}>Website</label>
+        <input id={`${FORM_ID}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" value={f.form.website || ''} onChange={(e) => f.set('website', e.target.value)} />
+      </div>
       <button type="submit" className={`${s.btnPrimary} ${s.submit}`} disabled={f.status === 'sending'}>
         {f.status === 'sending' ? copy.sending : copy.submit}
       </button>
@@ -218,7 +231,7 @@ function SiteHeader({ onQuote }) {
 }
 
 export default function QuotePage() {
-  const f = useEnquiryForm({ pageId: PAGE_ID, formId: FORM_ID, required: REQUIRED });
+  const f = useEnquiryForm({ pageId: PAGE_ID, formId: FORM_ID, required: REQUIRED, whatsappHandoff: true });
   const cov = useCoveragePlan(coverage); // shared by the selector and the form
   const formRef = useRef(null);
   const [formVisible, setFormVisible] = useState(false);

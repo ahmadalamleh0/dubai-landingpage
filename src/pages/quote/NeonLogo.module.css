@@ -24,6 +24,7 @@
     drop-shadow(0 0 3px rgb(var(--glow) / 0.55))
     drop-shadow(0 0 7px rgb(var(--deep) / 0.4));
   animation: powerOn 1.7s cubic-bezier(0.3, 0, 0.2, 1) 0.35s backwards;
+  will-change: opacity; /* own layer: flicker fades the glow without repainting the filter */
 }
 .body { stroke: rgb(186 72 255); stroke-width: 1.6px; }
 .core { stroke: #f0d4ff; stroke-width: 0.5px; }
