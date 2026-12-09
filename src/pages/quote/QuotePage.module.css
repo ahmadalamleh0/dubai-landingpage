@@ -223,23 +223,19 @@
 .final {
   max-width: var(--max); margin: clamp(4rem, 8vw, 6.5rem) auto 0; padding: 0 var(--gutter);
 }
-/* 2x2 trust box after the photos: hairline dividers between the four cells. */
+/* 2x2 trust box after the photos: white box, hairline dividers between the four cells. */
 .trust { max-width: var(--max); margin: 0 auto; padding: clamp(2rem, 4vw, 3rem) var(--gutter) 0; }
 .stats {
   max-width: 34rem; margin: 0 auto;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid rgb(255 255 255 / 0.12); border-radius: 22px; overflow: hidden;
-  background: #0d0d0d;
+  background: #fff;
 }
 .stat { padding: clamp(1.15rem, 2.2vw, 1.5rem) clamp(1rem, 2vw, 1.35rem); display: grid; align-content: center; gap: 0.35rem; }
-.stat:nth-child(odd) { border-right: 1px solid rgb(255 255 255 / 0.1); }
-.stat:nth-child(-n + 2) { border-bottom: 1px solid rgb(255 255 255 / 0.1); }
-.statTitle { color: #fff; font-weight: 700; font-size: clamp(1.02rem, 1.4vw, 1.18rem); line-height: 1.25; letter-spacing: -0.01em; }
-.statText { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
-/* White cells (content.js trustStats light: true). */
-.statLight { background: #fff; }
-.statLight .statTitle { color: #0b0b0b; }
-.statLight .statText { color: #555; }
+.stat:nth-child(odd) { border-right: 1px solid rgb(0 0 0 / 0.1); }
+.stat:nth-child(-n + 2) { border-bottom: 1px solid rgb(0 0 0 / 0.1); }
+.statTitle { color: #0b0b0b; font-weight: 700; font-size: clamp(1.02rem, 1.4vw, 1.18rem); line-height: 1.25; letter-spacing: -0.01em; }
+.statText { color: #555; font-size: 0.86rem; line-height: 1.45; }
 
 .finalTitle { font-weight: 600; font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1.04; letter-spacing: -0.04em; }
 .finalText .muted { margin-top: 1rem; font-size: 1.05rem; }
