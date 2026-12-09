@@ -182,8 +182,6 @@ export const exposure = {
     { id: 'uv', label: 'UV & harsh sun' },
     { id: 'rain', label: 'Rain & water spots' },
     { id: 'gravel', label: 'Gravel & stone chips' },
-    { id: 'bird', label: 'Bird droppings' },
-    { id: 'sap', label: 'Tree sap' },
     { id: 'scratch', label: 'Light surface scratches' },
   ],
   legendFilm: 'Protective film',

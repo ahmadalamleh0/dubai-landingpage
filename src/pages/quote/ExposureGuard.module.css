@@ -18,8 +18,8 @@
 .lead { margin: 0.8rem auto 0; max-width: 50ch; color: var(--muted); font-size: 0.95rem; line-height: 1.6; text-wrap: pretty; }
 
 .grid {
-  max-width: 64rem; margin: clamp(1.5rem, 3vw, 2.25rem) auto 0; padding: 0; list-style: none;
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem;
+  max-width: 50rem; margin: clamp(1.5rem, 3vw, 2.25rem) auto 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem;
 }
 .item {
   display: grid; justify-items: center; align-content: start; gap: 0.7rem;
@@ -54,9 +54,6 @@
 .keyFilm { background: var(--film); box-shadow: 0 0 6px rgb(94 200 242 / 0.6); }
 .keyPaint { background: #4a4a4a; }
 
-@media (max-width: 1000px) {
-  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 40rem; }
-}
 @media (max-width: 600px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
   .item { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 0.7rem; padding: 0.75rem 0.8rem; text-align: left; border-radius: 16px; }

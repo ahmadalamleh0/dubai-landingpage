@@ -63,26 +63,6 @@ const ICONS = {
       <path className={s.hit} d="M31.5 47.5l-2-2.5M36 46.5v-2.5M40.5 47.5l2-2.5" />
     </>
   ),
-  // Bird in flight, a dropping falling and landing on the film.
-  bird: (
-    <>
-      <path className={s.t} d="M16 16q4.5-4.5 9 0q4.5-4.5 9 0" />
-      <path className={s.t} d="M35 25c-1.3 1.9-2 3.1-2 4a2 2 0 0 0 4 0c0-.9-.7-2.1-2-4z" />
-      <path className={`${s.t} ${s.f}`} d="M26 50c.4-2.6 2.6-3.6 4-3.2.8-1.8 3.8-2 4.8-.2 1.6-.6 3.8.6 3.4 3.4" />
-      <circle className={s.dot} cx="23" cy="47.5" r="0.9" />
-      <circle className={s.dot} cx="41.5" cy="47" r="0.9" />
-    </>
-  ),
-  // Branch with a leaf; sap gathers and drips onto the film.
-  sap: (
-    <>
-      <path className={s.t} d="M8 12c10 1 18 4 26 10 5 3.7 10 5.5 16 6" />
-      <path className={`${s.t} ${s.f}`} d="M22 15.5c-1-5 2-8.5 7-9-.3 5-2.8 8.4-7 9z" />
-      <path className={`${s.t} ${s.f}`} d="M36 24.5v4.5a2.6 2.6 0 0 1-5.2 0c0-1.5 1.3-2.6 2.6-4.5" />
-      <path className={`${s.t} ${s.f}`} d="M34 37.5c-1.6 2.3-2.5 3.8-2.5 4.9a2.5 2.5 0 0 0 5 0c0-1.1-.9-2.6-2.5-4.9z" />
-      <path className={`${s.t} ${s.f}`} d="M28 50a6 2.2 0 0 1 12 0" />
-    </>
-  ),
   // Swirl / scratch marks dragged across the surface, caught at the film.
   scratch: (
     <>
