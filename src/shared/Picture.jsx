@@ -37,6 +37,5 @@ export const IMG = {
   rangeRover: { name: 'range-rover-studio', widths: [480, 800, 1200, 1600, 2000], w: 2000, h: 2667 },
   porscheStudio: { name: 'porsche-studio', widths: [480, 640], w: 640, h: 853 },
   gclassStudio: { name: 'gclass-studio', widths: [480, 800, 1164], w: 1164, h: 2048 },
-  gclassUrusStudio: { name: 'gclass-urus-studio', widths: [480, 800, 1284], w: 1284, h: 1925 },
   porscheInstall: { name: 'strip-photo-5', widths: [600], w: 600, h: 800 },
 };
