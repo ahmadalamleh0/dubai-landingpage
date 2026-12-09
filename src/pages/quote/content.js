@@ -44,10 +44,10 @@ export const header = {
 // deadlines, savings or extras.
 export const hero = {
   eyebrow: 'PPF offers · Dubai',
-  // \u00a0 (no-break spaces) keep the price together when the headline wraps.
-  title: 'Full body PPF from AED\u00a07,999\u00a0+\u00a0VAT',
+  // Headline wording requested by the user (2026-12-09).
+  title: 'Limited time offer available on our Clear Bra & Paint Protection Film',
   // Confirmed, not an offer claim: what PPF does.
-  benefit: 'Limited time offer available on our Clear Bra & Paint Protection Film.',
+  benefit: 'Clear film takes the stone chips and road impact so your paint doesn\u2019t have to.',
   // Confirmed by the client on 2026-12-05: Wraptors Dubai offers a 12-year warranty.
   warranty: '12-year warranty',
   // Google badge under the offer line (Google "G" + five stars, no text)
@@ -178,6 +178,7 @@ export const photoStrip = {
   label: 'Recent work',
   placeholderCount: 6, // total cards; empty ones fill the row after the photos
   items: [
+    { src: '/img/strip-bmw-m4-wash-600.webp', alt: 'Black BMW M4 being washed in the Wraptors Dubai studio' },
     { src: '/img/strip-porsche-studio-600.webp', alt: 'Blue Porsche 911 being worked on in the Wraptors Dubai studio' },
     { src: '/img/strip-range-rover-studio-600.webp', alt: 'Matte black Range Rover under the studio lights' },
     { src: '/img/strip-photo-5-600.webp', alt: 'Installer applying film to the front of a blue Porsche' },
