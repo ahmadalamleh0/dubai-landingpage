@@ -41,9 +41,6 @@
 .more:hover { border-color: #fff; background: rgb(255 255 255 / 0.06); }
 .count { color: #9a9a9a; font-weight: 500; }
 
-.ask { margin: 1.1rem 0 0; text-align: center; color: #8a8a8a; font-size: 0.86rem; }
-.ask a { color: #e6e6e6; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(255 255 255 / 0.35); }
-.ask a:hover { color: #fff; text-decoration-color: #fff; }
 
 @media (max-width: 600px) {
   .list { gap: 0.4rem; }

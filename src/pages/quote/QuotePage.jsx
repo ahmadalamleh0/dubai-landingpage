@@ -381,14 +381,7 @@ export default function QuotePage() {
 
         {showFilms && <FilmFinishes config={films} />}
 
-        <AreasServed
-          config={areasServed}
-          askLink={
-            <WhatsAppLink location="areas" text={`Hi ${brand.name}, do you cover my area for PPF? I'm in: `}>
-              {areasServed.askCta}
-            </WhatsAppLink>
-          }
-        />
+        <AreasServed config={areasServed} />
 
         <VisitUs config={visitUs} />
 

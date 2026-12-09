@@ -5,10 +5,8 @@ import s from './AreasServed.module.css';
 // "PPF Installation Across Dubai" — the main site's listed service areas as a
 // compact, scannable list, right before Visit Us. Copy and the area list live
 // in content.js `areasServed` (already in priority order). The first
-// `initialCount` show; "See more areas" reveals the rest. `askLink` renders
-// the WhatsApp link for areas that aren't listed (passed in so it uses the
-// page's tracked WhatsApp link).
-export default function AreasServed({ config, askLink }) {
+// `initialCount` show; "See more areas" reveals the rest.
+export default function AreasServed({ config }) {
   const [expanded, setExpanded] = useState(false);
   const hidden = config.areas.length - config.initialCount;
   const visible = expanded ? config.areas : config.areas.slice(0, config.initialCount);
@@ -41,10 +39,6 @@ export default function AreasServed({ config, askLink }) {
           </li>
         )}
       </ul>
-
-      <p className={s.ask}>
-        {config.askText} {askLink}
-      </p>
     </section>
   );
 }

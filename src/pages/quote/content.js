@@ -413,8 +413,6 @@ export const areasServed = {
   ],
   initialCount: 8, // shown first (the main site's top areas); the rest behind "See more areas"
   moreCta: 'See more areas',
-  askText: 'Don’t see your area?',
-  askCta: 'Ask us on WhatsApp',
 };
 
 // "Visit Us" location section, before Explore other services. Same address,
