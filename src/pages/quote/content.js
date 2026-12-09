@@ -314,7 +314,7 @@ export const coverage = {
   // Package contents are not yet confirmed by Wraptors: the highlighted areas
   // are a guide, and this note says so without promising inclusions.
   placeholderNote: 'Areas shown are a guide. We confirm exactly what your package covers with your quote.',
-  cta: 'Get a quote for this coverage',
+  cta: 'Get your PPF quote today',
   defaultPackage: 'full-front', // the selector always starts here; offers don't change it
   areas: [
     { id: 'front-bumper', label: 'Front Bumper' },
