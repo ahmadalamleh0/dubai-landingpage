@@ -418,7 +418,8 @@ export const trustStats = [
 // site's own (schema description); "16 locations worldwide" is on the live
 // site; services are the wraptorsdubai.com service pages (same order as that
 // site's footer). Socials = the accounts the Dubai site links to.
-// hours: null until Wraptors confirms opening hours (row hidden while null).
+// hours: Wraptors Dubai opening hours as listed on Google (client, 2026-12-08).
+//   Shown as its own column beside Contact; empty list hides it.
 // legal: empty until real Privacy / Terms pages exist (hidden while empty).
 export const footer = {
   description: 'Dubai’s destination for premium vehicle wraps, tint, ceramic coating, PPF and automotive styling, from our studio in Al Quoz.',
@@ -442,7 +443,16 @@ export const footer = {
   ],
   contactTitle: 'Contact',
   mapsQuery: 'Unit B05, 32 9B St, Al Quoz Industrial Area 4, Dubai',
-  hours: null,
+  hoursTitle: 'Hours',
+  hours: [
+    { day: 'Mon', time: '9 a.m.–7 p.m.' },
+    { day: 'Tue', time: '9 a.m.–7 p.m.' },
+    { day: 'Wed', time: '9 a.m.–7 p.m.' },
+    { day: 'Thu', time: '9 a.m.–7 p.m.' },
+    { day: 'Fri', time: '9:30 a.m.–7 p.m.' },
+    { day: 'Sat', time: '9 a.m.–7 p.m.' },
+    { day: 'Sun', time: 'Closed' },
+  ],
   socials: [
     { network: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/wraptors.dubai/' },
     { network: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@TorontoWraptors' },

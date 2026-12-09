@@ -10,8 +10,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.5fr);
-  gap: clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr) minmax(0, 0.85fr) minmax(0, 1.45fr);
+  gap: clamp(2rem, 2.8vw, 2.5rem);
 }
 
 /* ---------- brand column ---------- */
@@ -23,7 +23,7 @@
 .ctaPrimary,
 .ctaWa {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
-  min-height: 2.75rem; padding: 0 1.1rem; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap;
+  min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap;
   font: inherit; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
   transition: transform 0.2s ease, filter 0.2s ease;
 }
@@ -58,6 +58,13 @@
 .contactLabel { color: #6f6f6f; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
 .contact a { line-height: 1.5; overflow-wrap: anywhere; }
 
+/* Opening hours: day + time rows, Sunday (closed) dimmed. */
+.hours { margin: 1.15rem 0 0; display: grid; gap: 0.55rem; }
+.hours > div { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-items: baseline; }
+.hours dt { color: #7d7d7d; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.hours dd { margin: 0; color: #d6d6d6; font-size: 0.92rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hours .closed dd { color: #7a7a7a; }
+
 /* ---------- bottom bar ---------- */
 .bar {
   margin-top: clamp(2.75rem, 5vw, 4rem); padding: 1.5rem 0 1.75rem;
@@ -70,9 +77,11 @@
 .legal a { color: inherit; }
 .legal a:hover { color: #fff; }
 
-/* Tablet: brand across the top, then two columns. */
+/* Tablet: brand across the top, then contact + hours, then services full width. */
 @media (max-width: 1200px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .services { grid-column: 1 / -1; }
+  .serviceList { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .brand { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 3rem; align-items: start; }
   .brand > .logo { grid-row: span 3; }
   .description { margin-top: 0; }

@@ -1,7 +1,7 @@
 import { track } from '../../shared/tracking.js';
 import s from './SiteFooter.module.css';
 
-// Page footer: brand + CTAs, contact, services, then the legal
+// Page footer: brand + CTAs, contact, hours, services, then the legal
 // bar. Copy and links live in content.js `footer` and `brand` (verified
 // Wraptors Dubai details only). `logo` is the header's neon sign;
 // `onQuote` opens the enquiry form; `whatsappHref` is the prefilled chat.
@@ -73,14 +73,23 @@ export default function SiteFooter({ brand, config, logo, onQuote, whatsappHref 
                 <span className={s.contactLabel}>Email</span>
                 <a href={`mailto:${brand.email}`} onClick={() => track('email_click', { location: 'footer' })}>{brand.email}</a>
               </li>
-              {config.hours && (
-                <li>
-                  <span className={s.contactLabel}>Hours</span>
-                  <span>{config.hours}</span>
-                </li>
-              )}
             </ul>
           </div>
+
+          {/* Opening hours */}
+          {config.hours.length > 0 && (
+            <div className={`${s.col} ${s.hoursCol}`}>
+              <h3 className={s.heading}>{config.hoursTitle}</h3>
+              <dl className={s.hours}>
+                {config.hours.map((h) => (
+                  <div key={h.day} className={h.time === 'Closed' ? s.closed : undefined}>
+                    <dt>{h.day}</dt>
+                    <dd>{h.time}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
 
           {/* Services (pages on wraptorsdubai.com) */}
           <nav className={`${s.col} ${s.services}`} aria-labelledby="footer-services">
