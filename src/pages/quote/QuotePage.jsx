@@ -144,7 +144,7 @@ function QuoteDetails({ f, cov, offer }) {
     <form className={s.form} onSubmit={onSubmit} noValidate data-form-id={FORM_ID} aria-labelledby={`${FORM_ID}-title`}>
       <div className={s.formHead}>
         <h3 id={`${FORM_ID}-title`} className={s.formTitle}>{copy.title}</h3>
-        <p className={s.formLead}>{copy.lead}</p>
+        <p className={s.formLead}>{offer ? copy.leadOffer : copy.lead}</p>
         {offer && (
           <p className={s.formOffer}>
             <span className={s.formOfferLabel}>{offers.selectedLabel}</span>

@@ -281,6 +281,7 @@ export const explorer = {
 export const form = {
   title: 'Your details',
   lead: 'We reply with a fixed price for the coverage above.',
+  leadOffer: 'We reply on WhatsApp to confirm this offer for your car.', // shown when an offer was chosen
   unsureCta: 'Not sure which coverage? Let us advise',
   submit: 'Get my price on WhatsApp', // opens WhatsApp with the details filled in
   sending: 'Sending…',
