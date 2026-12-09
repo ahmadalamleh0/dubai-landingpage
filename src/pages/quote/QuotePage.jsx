@@ -329,7 +329,7 @@ export default function QuotePage() {
         <section className={s.trust} aria-label="About Wraptors">
           <ul className={s.stats}>
             {trustStats.map((st) => (
-              <li key={st.title} className={s.stat}>
+              <li key={st.title} className={st.light ? `${s.stat} ${s.statLight}` : s.stat}>
                 <p className={s.statTitle}>{st.title}</p>
                 <p className={s.statText}>{st.text}</p>
               </li>
