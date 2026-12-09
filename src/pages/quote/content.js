@@ -411,6 +411,8 @@ export const areasServed = {
     'JBR', 'Business Bay', 'DIFC', 'Dubai Hills Estate', 'Arabian Ranches', 'JLT',
     'Motor City', 'Al Barsha', 'JVC', 'Meydan', 'Nad Al Sheba',
   ],
+  initialCount: 8, // shown first (the main site's top areas); the rest behind "See more areas"
+  moreCta: 'See more areas',
   askText: 'Don’t see your area?',
   askCta: 'Ask us on WhatsApp',
 };

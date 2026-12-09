@@ -30,12 +30,23 @@
   font-size: 0.56rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
 }
 
+/* "See more areas": same pill shape, dashed outline so it reads as an action. */
+.more {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  min-height: 2.4rem; padding: 0 1rem; border-radius: 999px; cursor: pointer;
+  background: transparent; border: 1px dashed rgb(255 255 255 / 0.4);
+  color: #fff; font: inherit; font-size: 0.88rem; font-weight: 600; white-space: nowrap;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.more:hover { border-color: #fff; background: rgb(255 255 255 / 0.06); }
+.count { color: #9a9a9a; font-weight: 500; }
+
 .ask { margin: 1.1rem 0 0; text-align: center; color: #8a8a8a; font-size: 0.86rem; }
 .ask a { color: #e6e6e6; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(255 255 255 / 0.35); }
 .ask a:hover { color: #fff; text-decoration-color: #fff; }
 
 @media (max-width: 600px) {
   .list { gap: 0.4rem; }
-  .area { min-height: 2.15rem; padding: 0 0.8rem; font-size: 0.8rem; }
+  .area, .more { min-height: 2.15rem; padding: 0 0.8rem; font-size: 0.8rem; }
   .lead { font-size: 0.9rem; }
 }
