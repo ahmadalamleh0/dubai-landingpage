@@ -4,10 +4,11 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, validateEnquiry, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, features, films, finalCta, footer, form as copy, header, hero, explorer, method, offers, otherServices, showExplorer, showFilms, visitUs, photoStrip, reviews, trustStats } from './content.js';
+import { brand, coverage, exposure, faq, features, films, finalCta, footer, form as copy, header, hero, explorer, method, offers, otherServices, showExplorer, showFilms, visitUs, photoStrip, reviews, trustStats } from './content.js';
 import PhotoStrip from './PhotoStrip.jsx';
 import NeonLogo from './NeonLogo.jsx';
 import FeatureStrip from './FeatureStrip.jsx';
+import ExposureGuard from './ExposureGuard.jsx';
 import CoverageExplorer from './CoverageExplorer.jsx';
 import ClientReviews from './ClientReviews.jsx';
 import FilmFinishes from './FilmFinishes.jsx';
@@ -366,6 +367,8 @@ export default function QuotePage() {
             </div>
           )}
         </CoverageSelector>
+
+        <ExposureGuard config={exposure} />
 
         <PhotoStrip config={photoStrip} />
 

@@ -171,6 +171,25 @@ export const features = {
   ],
 };
 
+// "What are you protecting your paint from?" — right after the coverage
+// selector. Wording is deliberately "helps protect": PPF reduces damage from
+// these, it doesn't make paint immune. Icons live in ExposureGuard.jsx (by id).
+export const exposure = {
+  eyebrow: 'Helps protect against',
+  title: 'What Are You Protecting Your Paint From?',
+  lead: 'Everyday exposure can take a toll on your vehicle’s finish. PPF adds a protective layer between your paint and the elements.',
+  items: [
+    { id: 'uv', label: 'UV & harsh sun' },
+    { id: 'rain', label: 'Rain & water spots' },
+    { id: 'gravel', label: 'Gravel & stone chips' },
+    { id: 'bird', label: 'Bird droppings' },
+    { id: 'sap', label: 'Tree sap' },
+    { id: 'scratch', label: 'Light surface scratches' },
+  ],
+  legendFilm: 'Protective film',
+  legendPaint: 'Your paint',
+};
+
 // Photo strip — large photo cards between the coverage selector and the film finishes.
 // items: add { src: '/img/<name>.webp', alt: '...' } per photo when supplied.
 // Cards without a photo yet show as empty placeholders.

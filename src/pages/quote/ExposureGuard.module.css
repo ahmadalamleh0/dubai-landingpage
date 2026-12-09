@@ -1,0 +1,65 @@
+/* "What are you protecting your paint from?" — compact threat grid.
+   Line-art icons; the only colour is a restrained cyan for the film line,
+   echoing the configurator's blue car. Uses page tokens (--max, --gutter,
+   --muted, --glass-*). */
+
+.section {
+  --film: #5ec8f2;
+  max-width: var(--max); margin: 0 auto;
+  padding: clamp(2.75rem, 5.5vw, 4rem) var(--gutter) 0;
+}
+.head { max-width: 40rem; margin: 0 auto; text-align: center; }
+.eyebrow { color: var(--film); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; }
+.title {
+  margin-top: 0.7rem;
+  font-weight: 600; font-size: clamp(1.5rem, 2.7vw, 2.2rem); line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance;
+}
+.lead { margin: 0.8rem auto 0; max-width: 50ch; color: var(--muted); font-size: 0.95rem; line-height: 1.6; text-wrap: pretty; }
+
+.grid {
+  max-width: 64rem; margin: clamp(1.5rem, 3vw, 2.25rem) auto 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem;
+}
+.item {
+  display: grid; justify-items: center; align-content: start; gap: 0.7rem;
+  padding: 1.2rem 0.6rem 1.15rem; text-align: center;
+  border-radius: 18px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+}
+
+.icon { width: 4.6rem; height: 4.6rem; display: block; overflow: visible; }
+.t { fill: none; stroke: #ededed; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.f { fill: rgb(255 255 255 / 0.07); }
+.dash { stroke-dasharray: 1.5 3; stroke: #9d9d9d; }
+.speed { stroke: #8a8a8a; stroke-width: 1.3; }
+.dot { fill: #cfcfcf; }
+/* The barrier: cyan film over the grey paint, with impacts stopping on it. */
+.film { stroke: var(--film); stroke-width: 2.2; stroke-linecap: round; filter: drop-shadow(0 0 3px rgb(94 200 242 / 0.55)); }
+.paint { stroke: #4a4a4a; stroke-width: 2.2; stroke-linecap: round; }
+.hit { fill: none; stroke: var(--film); stroke-width: 1.3; stroke-linecap: round; opacity: 0.75; }
+
+.label {
+  color: #e8e8e8; font-weight: 700; text-transform: uppercase;
+  font-size: 0.66rem; line-height: 1.45; letter-spacing: 0.13em; max-width: 17ch; text-wrap: balance;
+}
+
+/* Key for the two lines under every icon. */
+.legend {
+  margin: 1.1rem auto 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1.5rem;
+  color: #7a7a7a; font-size: 0.72rem; letter-spacing: 0.06em;
+}
+.legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.keyFilm, .keyPaint { display: inline-block; width: 1.4rem; height: 2px; border-radius: 2px; }
+.keyFilm { background: var(--film); box-shadow: 0 0 6px rgb(94 200 242 / 0.6); }
+.keyPaint { background: #4a4a4a; }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 40rem; }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .item { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; gap: 0.7rem; padding: 0.75rem 0.8rem; text-align: left; border-radius: 16px; }
+  .icon { width: 3.3rem; height: 3.3rem; }
+  .label { font-size: 0.62rem; letter-spacing: 0.1em; }
+  .lead { font-size: 0.9rem; }
+}
