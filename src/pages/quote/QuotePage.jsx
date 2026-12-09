@@ -296,8 +296,14 @@ export default function QuotePage() {
           </div>
           <div className={s.heroBottom}>
             <div className={s.badges}>
-            <p className={s.badge}>
-              <span className="sr-only">{hero.badgeLabel}</span>
+            <a
+              className={`${s.badge} ${s.badgeLink}`}
+              href={reviews.googleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('reviews_click', { location: 'hero_badge' })}
+            >
+              <span className="sr-only">{hero.badgeLabel} (opens Google)</span>
               <GoogleG />
               <span className={s.stars} aria-hidden="true">
                 {Array.from({ length: 5 }, (_, i) => (
@@ -307,7 +313,7 @@ export default function QuotePage() {
                 ))}
               </span>
               <span className={s.badgeText} aria-hidden="true">Google reviews</span>
-            </p>
+            </a>
             <p className={s.badge}>
               <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false" className={s.shield}>
                 <path d="M10 1.8l6.2 2.4v5.1c0 4-2.7 7.3-6.2 8.9-3.5-1.6-6.2-4.9-6.2-8.9V4.2z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />

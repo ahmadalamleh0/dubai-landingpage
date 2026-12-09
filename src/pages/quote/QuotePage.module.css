@@ -133,6 +133,10 @@
 .badge svg { display: block; }
 .stars { display: inline-flex; gap: 1px; color: #fbbc05; }
 .badgeText { color: #e6e6e6; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; }
+/* Hero "Google reviews" badge opens the Dubai Google reviews. */
+.badgeLink { text-decoration: none; transition: border-color 0.2s ease, background-color 0.2s ease; }
+.badgeLink:hover { border-color: rgb(255 255 255 / 0.4); background: rgb(20 20 20 / 0.7); }
+.badgeLink:hover .badgeText { text-decoration: underline; text-underline-offset: 2px; }
 .heroActions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .shield { color: #e6e6e6; }

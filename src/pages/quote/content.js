@@ -16,15 +16,11 @@ export const brand = {
   instagram: 'https://www.instagram.com/wraptors.dubai/',
 };
 
-// Google reviews link for the reviews section.
-// ┌──────────────────────────────────────────────────────────────────────┐
-// │ PLACEHOLDER — paste the verified Wraptors DUBAI Google reviews URL    │
-// │ here (Google Maps → Wraptors Dubai → Reviews → Share → Copy link).    │
-// │ Not Toronto or any other location. While null, the reviews bar is not │
-// │ a link and shows "Google link to be confirmed".                       │
-// └──────────────────────────────────────────────────────────────────────┘
+// Google reviews link: the Wraptors DUBAI Google reviews panel (supplied by
+// the client, 2026-12-08; the #lrd part opens the reviews list). Used by the
+// hero "Google reviews" badge and the reviews section's summary bar.
 export const reviews = {
-  googleUrl: null,
+  googleUrl: 'https://www.google.com/search?q=wraptors+dubai#lrd=0x3e5f69cec1b540e1:0xe50423b34857cf1a,1,,,,',
   linkLabel: 'See all reviews on Google',
 };
 
