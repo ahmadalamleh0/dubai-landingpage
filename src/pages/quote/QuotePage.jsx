@@ -397,7 +397,6 @@ export default function QuotePage() {
       <SiteFooter
         brand={brand}
         config={footer}
-        logo={<NeonLogo />}
         onQuote={() => openForm('footer')}
         whatsappHref={whatsappUrl(brand.whatsapp, `Hi ${brand.name}, I'd like a PPF price.`)}
       />

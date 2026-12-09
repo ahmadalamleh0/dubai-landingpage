@@ -3,9 +3,8 @@ import s from './SiteFooter.module.css';
 
 // Page footer: brand + CTAs, contact, hours, services, then the legal
 // bar. Copy and links live in content.js `footer` and `brand` (verified
-// Wraptors Dubai details only). `logo` is the header's neon sign;
-// `onQuote` opens the enquiry form; `whatsappHref` is the prefilled chat.
-export default function SiteFooter({ brand, config, logo, onQuote, whatsappHref }) {
+// Wraptors Dubai details only). `onQuote` opens the enquiry form; `whatsappHref` is the prefilled chat.
+export default function SiteFooter({ brand, config, onQuote, whatsappHref }) {
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(config.mapsQuery)}`;
   const year = new Date().getFullYear();
 
@@ -14,9 +13,8 @@ export default function SiteFooter({ brand, config, logo, onQuote, whatsappHref 
       <h2 id="footer-title" className="sr-only">{brand.name}</h2>
       <div className={s.inner}>
         <div className={s.grid}>
-          {/* Brand, description, socials, CTAs */}
+          {/* Description, CTAs, socials (no logo: the header already carries it) */}
           <div className={s.brand}>
-            <a href="#top" className={s.logo} aria-label={`${brand.name} — back to top`}>{logo}</a>
             <p className={s.description}>{config.description}</p>
             <div className={s.ctas}>
               <button type="button" className={s.ctaPrimary} onClick={onQuote}>{config.quoteCta}</button>
