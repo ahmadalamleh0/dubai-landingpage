@@ -370,11 +370,11 @@ export default function QuotePage() {
           )}
         </CoverageSelector>
 
+        <FeatureStrip config={features} />
+
         <PhotoStrip config={photoStrip} />
 
         <ExposureGuard config={exposure} />
-
-        <FeatureStrip config={features} />
 
         <WraptorsMethod config={method} />
 
