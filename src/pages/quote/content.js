@@ -424,8 +424,6 @@ export const footer = {
   description: 'Dubai’s destination for premium vehicle wraps, tint, ceramic coating, PPF and automotive styling, from our studio in Al Quoz.',
   quoteCta: 'Get a quote',
   whatsappCta: 'WhatsApp us',
-  navTitle: 'On this page',
-  nav: [...header.links, { label: 'Visit us', href: '#visit-us' }],
   servicesTitle: 'Services',
   linkBase: 'https://wraptorsdubai.com',
   services: [

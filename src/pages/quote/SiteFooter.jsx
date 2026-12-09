@@ -1,7 +1,7 @@
 import { track } from '../../shared/tracking.js';
 import s from './SiteFooter.module.css';
 
-// Page footer: brand + CTAs, page links, services, contact, then the legal
+// Page footer: brand + CTAs, contact, services, then the legal
 // bar. Copy and links live in content.js `footer` and `brand` (verified
 // Wraptors Dubai details only). `logo` is the header's neon sign;
 // `onQuote` opens the enquiry form; `whatsappHref` is the prefilled chat.
@@ -49,33 +49,6 @@ export default function SiteFooter({ brand, config, logo, onQuote, whatsappHref 
             </ul>
           </div>
 
-          {/* On this page */}
-          <nav className={s.col} aria-labelledby="footer-nav">
-            <h3 id="footer-nav" className={s.heading}>{config.navTitle}</h3>
-            <ul className={s.links}>
-              {config.nav.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
-            </ul>
-          </nav>
-
-          {/* Services (pages on wraptorsdubai.com) */}
-          <nav className={`${s.col} ${s.services}`} aria-labelledby="footer-services">
-            <h3 id="footer-services" className={s.heading}>{config.servicesTitle}</h3>
-            <ul className={`${s.links} ${s.serviceList}`}>
-              {config.services.map((sv) => (
-                <li key={sv.href}>
-                  <a
-                    href={`${config.linkBase}${sv.href}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => track('service_click', { service: sv.href, location: 'footer' })}
-                  >
-                    {sv.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
           {/* Contact */}
           <div className={s.col}>
             <h3 className={s.heading}>{config.contactTitle}</h3>
@@ -108,6 +81,25 @@ export default function SiteFooter({ brand, config, logo, onQuote, whatsappHref 
               )}
             </ul>
           </div>
+
+          {/* Services (pages on wraptorsdubai.com) */}
+          <nav className={`${s.col} ${s.services}`} aria-labelledby="footer-services">
+            <h3 id="footer-services" className={s.heading}>{config.servicesTitle}</h3>
+            <ul className={`${s.links} ${s.serviceList}`}>
+              {config.services.map((sv) => (
+                <li key={sv.href}>
+                  <a
+                    href={`${config.linkBase}${sv.href}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track('service_click', { service: sv.href, location: 'footer' })}
+                  >
+                    {sv.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         <div className={s.bar}>

@@ -1,4 +1,4 @@
-/* Page footer: near-black band, four columns on desktop, hairline dividers.
+/* Page footer: near-black band, three columns on desktop, hairline dividers.
    Uses page tokens (--max, --gutter, --muted, --pill-*) from QuotePage. */
 
 .footer {
@@ -10,7 +10,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.5fr);
   gap: clamp(2rem, 4vw, 3.5rem);
 }
 
@@ -70,15 +70,14 @@
 .legal a { color: inherit; }
 .legal a:hover { color: #fff; }
 
-/* Tablet: brand across the top, then three columns. */
+/* Tablet: brand across the top, then two columns. */
 @media (max-width: 1200px) {
-  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .brand { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 3rem; align-items: start; }
   .brand > .logo { grid-row: span 3; }
   .description { margin-top: 0; }
   .ctas { margin-top: 1.25rem; }
   .socials { margin-top: 1.25rem; }
-  .serviceList { grid-template-columns: 1fr; }
 }
 
 /* Phones: stacked, with services in two columns and hairlines between groups. */
