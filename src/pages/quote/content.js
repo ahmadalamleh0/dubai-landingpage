@@ -199,7 +199,7 @@ export const photoStrip = {
   placeholderCount: 6, // total cards; empty ones fill the row after the photos
   items: [
     { src: '/img/strip-bmw-m4-wash-600.webp', alt: 'Black BMW M4 being washed in the Wraptors Dubai studio' },
-    { src: '/img/strip-gclass-urus-studio-600.webp', alt: 'Grey Mercedes G-Class and blue Lamborghini Urus in the Wraptors Dubai PPF studio' },
+    { src: '/img/strip-gclass-black-600.webp', alt: 'Black Mercedes G-Class in the Wraptors Dubai studio' },
     { src: '/img/strip-porsche-studio-600.webp', alt: 'Blue Porsche 911 being worked on in the Wraptors Dubai studio' },
     { src: '/img/strip-range-rover-studio-600.webp', alt: 'Matte black Range Rover under the studio lights' },
     { src: '/img/strip-photo-5-600.webp', alt: 'Installer applying film to the front of a blue Porsche' },

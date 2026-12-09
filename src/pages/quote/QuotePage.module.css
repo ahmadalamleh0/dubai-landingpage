@@ -110,7 +110,7 @@
 @media (max-width: 999px) {
   /* Phones/tablets: copy over the ceiling lights, the car below it. */
   .hero { align-items: flex-start; }
-  .heroImg { object-position: 50% 50%; }
+  .heroImg { object-position: 78% 50%; } /* keeps more of the G-Class in frame */
   .hero::after {
     background: linear-gradient(180deg, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.4) 22%, rgb(0 0 0 / 0.12) 36%, rgb(0 0 0 / 0) 46%, rgb(0 0 0 / 0) 80%, #000 100%);
   }
