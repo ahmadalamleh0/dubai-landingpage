@@ -396,6 +396,25 @@ export const method = {
   ],
 };
 
+// "Areas we serve" — right before Visit Us. Area names and order are exactly
+// the main site's service areas (Wraptors Demo: src/data/generated/
+// locations.generated.js, featuredOnHomepage, homepageDisplayOrder; each has a
+// live /areas/<slug>/ page, checked 2026-12-09). Don't add areas that aren't
+// listed there. The work is done at the Al Quoz studio (marked "Studio").
+export const areasServed = {
+  title: 'PPF Installation Across Dubai',
+  lead: 'Wraptors provides paint protection film installation for drivers across these Dubai areas, from our studio in Al Quoz.',
+  studioArea: 'Al Quoz',
+  studioTag: 'Studio',
+  areas: [
+    'Al Quoz', 'Palm Jumeirah', 'Jumeirah', 'Dubai Marina', 'Downtown Dubai', 'Emirates Hills',
+    'JBR', 'Business Bay', 'DIFC', 'Dubai Hills Estate', 'Arabian Ranches', 'JLT',
+    'Motor City', 'Al Barsha', 'JVC', 'Meydan', 'Nad Al Sheba',
+  ],
+  askText: 'Don’t see your area?',
+  askCta: 'Ask us on WhatsApp',
+};
+
 // "Visit Us" location section, before Explore other services. Same address,
 // map query and pin as the Wraptors Dubai site (Wraptors Demo: VisitUs.jsx).
 export const visitUs = {

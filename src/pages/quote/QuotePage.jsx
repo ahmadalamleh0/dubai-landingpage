@@ -4,7 +4,7 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, validateEnquiry, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, exposure, faq, features, films, finalCta, footer, form as copy, header, hero, explorer, method, offers, otherServices, showExplorer, showFilms, visitUs, photoStrip, reviews, trustStats } from './content.js';
+import { areasServed, brand, coverage, exposure, faq, features, films, finalCta, footer, form as copy, header, hero, explorer, method, offers, otherServices, showExplorer, showFilms, visitUs, photoStrip, reviews, trustStats } from './content.js';
 import PhotoStrip from './PhotoStrip.jsx';
 import NeonLogo from './NeonLogo.jsx';
 import FeatureStrip from './FeatureStrip.jsx';
@@ -16,6 +16,7 @@ import WraptorsMethod from './WraptorsMethod.jsx';
 import OtherServices from './OtherServices.jsx';
 import OfferSection from './OfferSection.jsx';
 import VisitUs from './VisitUs.jsx';
+import AreasServed from './AreasServed.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import CoverageSelector from './CoverageSelector.jsx';
 import { useCoveragePlan } from './useCoveragePlan.js';
@@ -379,6 +380,15 @@ export default function QuotePage() {
         <WraptorsMethod config={method} />
 
         {showFilms && <FilmFinishes config={films} />}
+
+        <AreasServed
+          config={areasServed}
+          askLink={
+            <WhatsAppLink location="areas" text={`Hi ${brand.name}, do you cover my area for PPF? I'm in: `}>
+              {areasServed.askCta}
+            </WhatsAppLink>
+          }
+        />
 
         <VisitUs config={visitUs} />
 
