@@ -418,6 +418,45 @@ export const trustStats = [
   { title: 'Dubai studio', text: '32 9B St, Unit B05, Al Quoz Industrial Area 4' },
 ];
 
+// Footer. Verified details only: the description is the Wraptors Dubai
+// site's own (schema description); "16 locations worldwide" is on the live
+// site; services are the wraptorsdubai.com service pages (same order as that
+// site's footer). Socials = the accounts the Dubai site links to.
+// hours: null until Wraptors confirms opening hours (row hidden while null).
+// legal: empty until real Privacy / Terms pages exist (hidden while empty).
+export const footer = {
+  description: 'Dubai’s destination for premium vehicle wraps, tint, ceramic coating, PPF and automotive styling, from our studio in Al Quoz.',
+  quoteCta: 'Get a quote',
+  whatsappCta: 'WhatsApp us',
+  navTitle: 'On this page',
+  nav: [...header.links, { label: 'Visit us', href: '#visit-us' }],
+  servicesTitle: 'Services',
+  linkBase: 'https://wraptorsdubai.com',
+  services: [
+    { label: 'Paint Protection Film (Clear & Colour)', href: '/services/ppf/' },
+    { label: 'Vehicle Wraps', href: '/services/wraps/' },
+    { label: 'Window Tint', href: '/services/tint/' },
+    { label: 'Ceramic Coating', href: '/services/ceramic/' },
+    { label: 'Starlight Headliner', href: '/services/starlight/' },
+    { label: 'Auto Detailing', href: '/services/detailing/' },
+    { label: 'Custom Interiors', href: '/services/custom-interiors/' },
+    { label: 'Stripes & Decals', href: '/services/stripes-decals/' },
+    { label: 'Caliper Painting', href: '/services/caliper-painting/' },
+    { label: 'Wheel Painting', href: '/services/wheel-painting/' },
+    { label: 'Chrome Delete', href: '/services/chrome-delete/' },
+    { label: 'Custom Builds', href: '/services/custom-builds/' },
+  ],
+  contactTitle: 'Contact',
+  mapsQuery: 'Unit B05, 32 9B St, Al Quoz Industrial Area 4, Dubai',
+  hours: null,
+  socials: [
+    { network: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/wraptors.dubai/' },
+    { network: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@TorontoWraptors' },
+  ],
+  network: 'Part of Wraptors · 16 locations worldwide',
+  legal: [],
+};
+
 export const finalCta = {
   title: 'Get your price today.',
   lead: 'One short form. No obligation to book.',

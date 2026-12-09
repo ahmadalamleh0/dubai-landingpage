@@ -1,0 +1,95 @@
+/* Page footer: near-black band, four columns on desktop, hairline dividers.
+   Uses page tokens (--max, --gutter, --muted, --pill-*) from QuotePage. */
+
+.footer {
+  margin-top: clamp(4rem, 8vw, 6rem);
+  border-top: 1px solid rgb(255 255 255 / 0.09);
+  background: linear-gradient(180deg, #0b0b0b 0%, #050505 100%);
+}
+.inner { max-width: var(--max); margin: 0 auto; padding: clamp(3.25rem, 6vw, 4.75rem) var(--gutter) 0; }
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* ---------- brand column ---------- */
+.logo { display: inline-flex; border-radius: 12px; text-decoration: none; }
+.logo > span { --w: 132px !important; } /* the neon sign, a touch larger than in the header */
+.description { margin-top: 1.35rem; max-width: 36ch; color: #b5b5b5; font-size: 0.95rem; line-height: 1.65; text-wrap: pretty; }
+
+.ctas { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.ctaPrimary,
+.ctaWa {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  min-height: 2.75rem; padding: 0 1.1rem; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap;
+  font: inherit; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.ctaPrimary { background: var(--pill-light); box-shadow: var(--pill-light-shadow); color: #0b0b0b; }
+.ctaWa { background: var(--pill-dark); box-shadow: var(--pill-dark-shadow); color: #fff; }
+.ctaWa svg { color: #25d366; }
+.ctaPrimary:hover,
+.ctaWa:hover { filter: brightness(1.08); }
+.ctaPrimary:active,
+.ctaWa:active { transform: scale(0.97); }
+
+.socials { margin-top: 1.5rem; padding: 0; list-style: none; display: flex; gap: 0.5rem; }
+.socials a {
+  display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.14); color: #d8d8d8;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.socials a:hover { color: #fff; border-color: rgb(255 255 255 / 0.35); background: rgb(255 255 255 / 0.05); }
+
+/* ---------- link columns ---------- */
+.heading { color: #7d7d7d; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
+.links { margin-top: 1.15rem; padding: 0; list-style: none; display: grid; gap: 0.7rem; }
+.links a,
+.contact a { color: #d6d6d6; font-size: 0.94rem; text-decoration: none; transition: color 0.2s ease; }
+.links a:hover,
+.contact a:hover { color: #fff; }
+.serviceList { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+.serviceList li:first-child { grid-column: 1 / -1; } /* PPF leads, full width */
+
+.contact { margin-top: 1.15rem; padding: 0; list-style: none; display: grid; gap: 1rem; }
+.contact li { display: grid; gap: 0.25rem; }
+.contactLabel { color: #6f6f6f; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.contact a { line-height: 1.5; overflow-wrap: anywhere; }
+
+/* ---------- bottom bar ---------- */
+.bar {
+  margin-top: clamp(2.75rem, 5vw, 4rem); padding: 1.5rem 0 1.75rem;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem;
+  color: #7a7a7a; font-size: 0.82rem;
+}
+.network { margin-left: auto; }
+.legal { padding: 0; list-style: none; display: flex; gap: 1.25rem; }
+.legal a { color: inherit; }
+.legal a:hover { color: #fff; }
+
+/* Tablet: brand across the top, then three columns. */
+@media (max-width: 1200px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .brand { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+  .brand > .logo { grid-row: span 3; }
+  .description { margin-top: 0; }
+  .ctas { margin-top: 1.25rem; }
+  .socials { margin-top: 1.25rem; }
+  .serviceList { grid-template-columns: 1fr; }
+}
+
+/* Phones: stacked, with services in two columns and hairlines between groups. */
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; gap: 0; }
+  .brand { display: block; padding-bottom: 2rem; }
+  .description { margin-top: 1.25rem; }
+  .ctas { display: grid; grid-template-columns: 1fr 1fr; }
+  .col { padding: 1.75rem 0; border-top: 1px solid rgb(255 255 255 / 0.08); }
+  .serviceList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .links { gap: 0.8rem; }
+  .bar { margin-top: 0; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+  .network { margin-left: 0; }
+}

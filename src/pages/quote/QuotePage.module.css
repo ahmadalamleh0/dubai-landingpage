@@ -241,14 +241,6 @@
 .finalText .muted { margin-top: 1rem; font-size: 1.05rem; }
 .finalActions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-.footer {
-  max-width: var(--max); margin: clamp(4rem, 8vw, 6rem) auto 0; padding: 2rem var(--gutter) 2.5rem;
-  border-top: 1px solid var(--line);
-  display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: baseline; color: var(--muted); font-size: 0.9rem;
-}
-.wordmark { font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: -0.02em; }
-.footer .wordmark { color: var(--text); font-size: 1rem; margin-right: auto; }
-
 /* Powered-by credit (matches the Wraptors Dubai site). Ethnocentric's
    @font-face is in CoverageExplorer.module.css. */
 .powered { width: 100%; background: #000; padding: 64px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }

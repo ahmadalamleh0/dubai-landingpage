@@ -4,7 +4,7 @@ import Field from '../../shared/Field.jsx';
 import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
 import { enquiryWhatsAppText, validateEnquiry, whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { brand, coverage, faq, features, films, finalCta, form as copy, header, hero, explorer, method, offers, otherServices, showExplorer, showFilms, visitUs, photoStrip, reviews, trustStats } from './content.js';
+import { brand, coverage, faq, features, films, finalCta, footer, form as copy, header, hero, explorer, method, offers, otherServices, showExplorer, showFilms, visitUs, photoStrip, reviews, trustStats } from './content.js';
 import PhotoStrip from './PhotoStrip.jsx';
 import NeonLogo from './NeonLogo.jsx';
 import FeatureStrip from './FeatureStrip.jsx';
@@ -15,6 +15,7 @@ import WraptorsMethod from './WraptorsMethod.jsx';
 import OtherServices from './OtherServices.jsx';
 import OfferSection from './OfferSection.jsx';
 import VisitUs from './VisitUs.jsx';
+import SiteFooter from './SiteFooter.jsx';
 import CoverageSelector from './CoverageSelector.jsx';
 import { useCoveragePlan } from './useCoveragePlan.js';
 import s from './QuotePage.module.css';
@@ -387,14 +388,13 @@ export default function QuotePage() {
         </section>
       </main>
 
-      <footer className={s.footer}>
-        <span className={s.wordmark}>{brand.name}</span>
-        <span>{brand.address}</span>
-        <a href={brand.phoneHref} onClick={() => track('call_click', { location: 'footer' })}>{brand.phoneDisplay}</a>
-        <a href={`mailto:${brand.email}`} onClick={() => track('email_click', { location: 'footer' })}>{brand.email}</a>
-        <a href={brand.instagram} target="_blank" rel="noopener noreferrer" onClick={() => track('social_click', { location: 'footer', network: 'instagram' })}>Instagram</a>
-        <span>© {new Date().getFullYear()} {brand.name}</span>
-      </footer>
+      <SiteFooter
+        brand={brand}
+        config={footer}
+        logo={<NeonLogo />}
+        onQuote={() => openForm('footer')}
+        whatsappHref={whatsappUrl(brand.whatsapp, `Hi ${brand.name}, I'd like a PPF price.`)}
+      />
 
       {/* Powered-by credit, same as the Wraptors Dubai site footer. */}
       <div className={s.powered}>
