@@ -94,24 +94,25 @@
 }
 .heroText { position: relative; max-width: 40rem; text-shadow: 0 1px 14px rgb(0 0 0 / 0.6); } /* legibility without darkening the photo */
 .heroTitle {
-  /* Heavier and tighter for more presence; still sized to leave the photo room. */
-  font-weight: 700; font-size: clamp(1.85rem, 3.3vw, 2.9rem); line-height: 1.06; letter-spacing: -0.035em;
-  max-width: 22ch; text-wrap: balance;
+  /* Short offer line, sized to finish above the car (two lines on phones). */
+  font-weight: 700; font-size: clamp(1.6rem, 2.9vw, 2.55rem); line-height: 1.1; letter-spacing: -0.03em;
+  max-width: 17ch; text-wrap: balance;
 }
+/* The photo is the whole hero; the copy sits in the darker area above /
+   beside the car. Gradients are soft so there is no visible edge. */
 .heroImg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 62% 60%; }
-/* Legibility: dark on the left behind the copy, fading out over the car, plus a fade into the page below. */
 .hero::after {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    linear-gradient(90deg, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.3) 36%, rgb(0 0 0 / 0) 60%),
-    linear-gradient(180deg, rgb(0 0 0 / 0.3) 0%, rgb(0 0 0 / 0) 20%, rgb(0 0 0 / 0) 80%, #000 100%);
+    linear-gradient(90deg, rgb(0 0 0 / 0.7) 0%, rgb(0 0 0 / 0.45) 28%, rgb(0 0 0 / 0) 52%),
+    linear-gradient(180deg, rgb(0 0 0 / 0.45) 0%, rgb(0 0 0 / 0) 34%, rgb(0 0 0 / 0) 80%, #000 100%);
 }
 @media (max-width: 999px) {
-  /* Phones/tablets: same full-screen photo from the top, copy over it. */
+  /* Phones/tablets: copy over the ceiling lights, the car below it. */
   .hero { align-items: flex-start; }
   .heroImg { object-position: 50% 50%; }
   .hero::after {
-    background: linear-gradient(180deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.25) 32%, rgb(0 0 0 / 0) 55%, rgb(0 0 0 / 0) 82%, #000 100%);
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.4) 22%, rgb(0 0 0 / 0.12) 36%, rgb(0 0 0 / 0) 46%, rgb(0 0 0 / 0) 80%, #000 100%);
   }
 }
 .heroEyebrow {
@@ -139,6 +140,11 @@
 .badgeLink:hover .badgeText { text-decoration: underline; text-underline-offset: 2px; }
 .heroActions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+/* Small phones: keep both trust badges on one line. */
+@media (max-width: 380px) {
+  .badges { gap: 0.35rem; }
+  .badge { gap: 0.4rem; padding: 0.36rem 0.6rem 0.36rem 0.45rem; }
+}
 .shield { color: #e6e6e6; }
 
 /* ---------- enquiry details panel (inside the coverage section) ---------- */
@@ -248,9 +254,9 @@
 /* Powered-by credit (matches the Wraptors Dubai site). Ethnocentric's
    @font-face is in CoverageExplorer.module.css. */
 .powered { width: 100%; background: #000; padding: 64px 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.poweredLabel { font-size: 11px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #fff; }
+.poweredLabel { font-family: 'Rajdhani', 'Arial Narrow', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #fff; }
 .poweredBrand {
-  font-family: 'Ethnocentric', 'Rajdhani', sans-serif; font-size: clamp(1.7rem, 4.6vw, 2.8rem); font-weight: 400;
+  font-family: 'Ethnocentric', 'Bebas Neue', Impact, sans-serif; font-size: clamp(1.7rem, 4.6vw, 2.8rem); font-weight: 400;
   letter-spacing: 0.04em; text-transform: uppercase; color: #fff; line-height: 1; text-decoration: none; transition: color 0.25s ease;
 }
 .poweredBrand:hover { color: #ff1a1a; }

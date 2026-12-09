@@ -47,7 +47,7 @@ export const hero = {
   // above the headline (2026-12-09 SEO brief).
   h1: 'Premium Paint Protection Film (PPF) in Dubai',
   // Large offer headline, wording requested by the user (2026-12-09).
-  title: 'Limited time offer available on our Clear Bra & Paint Protection Film',
+  title: 'Limited-Time Offer on Premium PPF in Dubai',
   // Confirmed, not an offer claim: what PPF does.
   benefit: 'Clear film takes the stone chips and road impact so your paint doesn\u2019t have to.',
   // Confirmed by the client on 2026-12-05: Wraptors Dubai offers a 12-year warranty.
