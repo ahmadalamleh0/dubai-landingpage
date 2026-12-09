@@ -175,7 +175,7 @@ export const features = {
 // selector. Wording is deliberately "helps protect": PPF reduces damage from
 // these, it doesn't make paint immune. Icons live in ExposureGuard.jsx (by id).
 export const exposure = {
-  eyebrow: 'Helps protect against',
+  eyebrow: null, // 'Helps protect against' removed on request (2026-12-09)
   title: 'What Are You Protecting Your Paint From?',
   lead: 'Everyday exposure can take a toll on your vehicle’s finish. PPF adds a protective layer between your paint and the elements.',
   items: [

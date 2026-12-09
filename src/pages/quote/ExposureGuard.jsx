@@ -8,7 +8,7 @@ export default function ExposureGuard({ config }) {
   return (
     <section className={s.section} aria-labelledby="exposure-title">
       <div className={s.head}>
-        <p className={s.eyebrow}>{config.eyebrow}</p>
+        {config.eyebrow && <p className={s.eyebrow}>{config.eyebrow}</p>}
         <h2 id="exposure-title" className={s.title}>{config.title}</h2>
         <p className={s.lead}>{config.lead}</p>
       </div>
