@@ -99,12 +99,14 @@ function QuoteDetails({ f, cov, offer }) {
     // An offer sets the enquiry's coverage; otherwise the selector does.
     f.set('coverage', offer ? offer.package : cov.formValue);
     f.set('coverage_label', offer ? offer.name : cov.label);
-    f.set('coverage_areas', offer ? [] : cov.selected.map((a) => a.label));
+    // Areas only for a customised selection (the visitor's own choice);
+    // standard package contents aren't confirmed, so just the name is sent.
+    f.set('coverage_areas', offer || !cov.customised ? [] : cov.selected.map((a) => a.label));
     f.set('offer', offer ? offerText(offer) : '');
     f.set('offer_id', offer ? offer.id : '');
     // f.set is recreated each render; the values below are what matter
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [started, cov.formValue, cov.label, areaKey, offer]);
+  }, [started, cov.formValue, cov.label, cov.customised, areaKey, offer]);
 
   // Submitting sends the enquiry to WhatsApp, pre-filled with the details.
   // WhatsApp opens in the same tap (before any await) so it isn't blocked

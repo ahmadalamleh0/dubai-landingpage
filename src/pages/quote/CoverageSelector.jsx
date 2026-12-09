@@ -67,7 +67,7 @@ export default function CoverageSelector({ config, cov, onQuote, children }) {
                 className={`${s.pkg} ${on ? s.pkgOn : ''} ${based ? s.pkgBase : ''}`}
                 onClick={() => cov.selectPackage(p.id)}
               >
-                <span data-tbc>{p.name}</span>
+                <span>{p.name}</span>
               </button>
             );
           })}

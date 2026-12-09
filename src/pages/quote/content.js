@@ -310,7 +310,9 @@ export const coverage = {
   title: 'Choose Your Coverage',
   lead: 'Choose your package and see what areas it covers.',
   gridLabel: null, // heading above the area list; removed on request (2026-12-08)
-  placeholderNote: null, // hidden on request; package contents are still unconfirmed
+  // Package contents are not yet confirmed by Wraptors: the highlighted areas
+  // are a guide, and this note says so without promising inclusions.
+  placeholderNote: 'Areas shown are a guide. We confirm exactly what your package covers with your quote.',
   cta: 'Get a quote for this coverage',
   defaultPackage: 'full-front', // the selector always starts here; offers don't change it
   areas: [
@@ -400,7 +402,9 @@ export const faq = {
     { q: 'How long does installation take?', a: 'It depends on the car and the coverage you choose. We confirm the timing with your quote.' },
     { q: 'Will I be able to see the film?', a: 'Clear gloss film is designed to sit almost invisibly on the paint. Ask us if you would like a different finish.' },
     { q: 'Can the film be removed later?', a: 'Yes. When it is removed professionally, the film comes off and leaves the factory paint underneath intact.' },
-    { q: 'Is there a warranty?', a: 'Yes. Our paint protection film comes with a 12-year warranty. Ask us for the full terms with your quote.' },
+    // 12-year warranty is confirmed for the two offers; scope for the other
+    // packages isn't, so this answer doesn't claim it for everything.
+    { q: 'Is there a warranty?', a: 'Yes. Both full body PPF offers come with a 12-year warranty. For other packages, we confirm the warranty with your quote.' },
     { q: 'How do I look after the car afterwards?', a: 'We give you aftercare instructions at handover, including when it is safe to wash the car.' },
   ],
 };
@@ -459,7 +463,6 @@ export const footer = {
   ],
   socials: [
     { network: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/wraptors.dubai/' },
-    { network: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@TorontoWraptors' },
   ],
   network: 'Part of Wraptors · 16 locations worldwide',
   legal: [],
