@@ -3,24 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Paid-ad landing page: kept out of search results on purpose. Ads
-         can still point at a noindex page. Only remove this if the page
-         should also rank organically; it would then compete with
-         wraptorsdubai.com/services/ppf/ for the same searches. -->
+    <!-- Indexing is decided at build time (scripts/prerender.mjs):
+         - SITE_URL unset  → stays noindex (safe default; no canonical yet).
+         - SITE_URL set    → becomes "index, follow" and the build adds the
+           canonical, og:url / og:image, structured data, robots.txt and
+           sitemap.xml for that domain. Keep this tag exactly as written. -->
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
-    <title>Full Body PPF from AED 7,999 + VAT | Wraptors Dubai</title>
-    <meta name="description" content="Full body PPF in Dubai from AED 7,999 + VAT, with a 12-year warranty and free window tint. Get your price on WhatsApp from the Wraptors Dubai studio in Al Quoz." />
-    <!-- Social sharing (WhatsApp / Instagram link previews). Add og:url,
-         og:image (absolute https URL) and <link rel="canonical"> once the
-         production domain is final. -->
+    <title>PPF Dubai | Premium Paint Protection Film Installation | Wraptors</title>
+    <meta name="description" content="Protect your vehicle's paint with premium PPF installation in Dubai. Explore full-body clear and colour PPF packages, backed by a 12-year warranty. Request your quote." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Wraptors Dubai" />
     <meta property="og:locale" content="en_AE" />
-    <meta property="og:title" content="Full Body PPF from AED 7,999 + VAT | Wraptors Dubai" />
-    <meta property="og:description" content="12-year warranty and free window tint on both offers. Get your price on WhatsApp." />
+    <meta property="og:title" content="PPF Dubai | Premium Paint Protection Film Installation | Wraptors" />
+    <meta property="og:description" content="Full-body clear and colour PPF packages in Dubai from AED 7,999 + VAT, backed by a 12-year warranty. Request your quote." />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#000000" />
     <!-- Fonts are self-hosted (src/pages/quote/fonts.css). Manrope sets the
          headline, so fetch it straight away. -->

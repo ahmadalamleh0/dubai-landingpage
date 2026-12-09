@@ -55,9 +55,21 @@ Forms validate on the front end and show a success state, but **submissions are 
 
 `src/shared/tracking.js` pushes events to `window.dataLayer` (and to the Meta Pixel `fbq` if installed): `cta_click`, `whatsapp_click`, `form_start`, `generate_lead`. UTM parameters and ad click IDs (`gclid`, `fbclid`, …) are captured on landing and attached to each enquiry. To go live, paste the GTM / Pixel snippets where each `index.html` says `TRACKING`.
 
+## SEO and indexing (Page 2, `/quote/`)
+
+`/quote/` is the only page meant for Google. Indexing is switched on at build time:
+
+```sh
+SITE_URL=https://your-domain.com npm run build   # https origin, no path, no trailing slash
+```
+
+With `SITE_URL` set, `scripts/prerender.mjs` makes `/quote/` `index, follow` and adds the canonical, `og:url`, `og:image` (`public/og-ppf-dubai.jpg`) and JSON-LD (AutomotiveBusiness + WebPage + Service with both offers, built from `content.js`). It also writes `dist/robots.txt` and `dist/sitemap.xml` (listing `/quote/` only). Without `SITE_URL`, `/quote/` stays `noindex` and none of that is added.
+
+`/value/`, `/campaign/` (placeholder brands) and the internal index stay `noindex, nofollow` and are not in the sitemap. They can still receive ad traffic.
+
+If `/quote/` is served under another site's domain (e.g. as a path on wraptorsdubai.com), that site's own robots.txt and sitemap apply instead: add the `/quote/` URL to that sitemap rather than deploying this one.
+
 ## Before going live
 
-- Remove `<meta name="robots" content="noindex, nofollow">` from each page.
-- Replace the empty favicon (`<link rel="icon" href="data:,">`).
-- Fonts load from Google Fonts; self-host them if preferred.
-- Photography in `public/img/` is copied from the Wraptors project (Canadian studio work). Confirm usage rights per brand.
+- Set `SITE_URL` (above) on the host if `/quote/` should be indexed.
+- Photography in `public/img/` is copied from the Wraptors project. Confirm usage rights per brand.

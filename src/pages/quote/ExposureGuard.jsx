@@ -21,7 +21,8 @@ export default function ExposureGuard({ config }) {
               <line className={s.film} x1="8" y1="50" x2="56" y2="50" />
               <line className={s.paint} x1="8" y1="55.5" x2="56" y2="55.5" />
             </svg>
-            <span className={s.label}>{item.label}</span>
+            <h3 className={s.label}>{item.label}</h3>
+            {item.desc && <p className={s.desc}>{item.desc}</p>}
           </li>
         ))}
       </ul>

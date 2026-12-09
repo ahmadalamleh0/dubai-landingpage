@@ -43,8 +43,10 @@ export const header = {
 // confirmed offers below (client, 2026-12-08); never add invented discounts,
 // deadlines, savings or extras.
 export const hero = {
-  eyebrow: 'PPF offers · Dubai',
-  // Headline wording requested by the user (2026-12-09).
+  // The page's H1 (service + location for search), shown as the small line
+  // above the headline (2026-12-09 SEO brief).
+  h1: 'Premium Paint Protection Film (PPF) in Dubai',
+  // Large offer headline, wording requested by the user (2026-12-09).
   title: 'Limited time offer available on our Clear Bra & Paint Protection Film',
   // Confirmed, not an offer claim: what PPF does.
   benefit: 'Clear film takes the stone chips and road impact so your paint doesn\u2019t have to.',
@@ -53,7 +55,7 @@ export const hero = {
   // Google badge under the offer line (Google "G" + five stars, no text)
   badgeLabel: '5-star Google reviews', // read by screen readers only
   primaryCta: 'See the offers', // scrolls to the offers section right under the hero
-  whatsappCta: 'Ask on WhatsApp',
+  whatsappCta: 'Get a quote today', // opens WhatsApp (wording requested 2026-12-09)
 };
 
 // PPF offers: the section right after the hero. CONFIRMED by the client
@@ -177,12 +179,13 @@ export const features = {
 export const exposure = {
   eyebrow: null, // 'Helps protect against' removed on request (2026-12-09)
   title: 'What Are You Protecting Your Paint From?',
-  lead: 'Everyday exposure can take a toll on your vehicle’s finish. PPF adds a protective layer between your paint and the elements.',
+  lead: 'Everyday exposure can take a toll on your vehicle’s finish. Paint protection film adds a protective layer between your paint and the elements.',
+  // desc: one short line each. "Helps" / "easier", never "prevents" or "immune".
   items: [
-    { id: 'uv', label: 'UV & harsh sun' },
-    { id: 'rain', label: 'Rain & water spots' },
-    { id: 'gravel', label: 'Gravel & stone chips' },
-    { id: 'scratch', label: 'Light surface scratches' },
+    { id: 'uv', label: 'UV & harsh sun', desc: 'A clear layer between strong Dubai sun and your original paint.' },
+    { id: 'rain', label: 'Rain & water spots', desc: 'A smooth surface that makes water marks easier to clean off.' },
+    { id: 'gravel', label: 'Gravel & stone chips', desc: 'Helps absorb impacts from road debris before they reach the paint.' },
+    { id: 'scratch', label: 'Light surface scratches', desc: 'Helps reduce the risk of light scratches from washing and daily use.' },
   ],
   legendFilm: 'Protective film',
   legendPaint: 'Your paint',
@@ -196,6 +199,7 @@ export const photoStrip = {
   placeholderCount: 6, // total cards; empty ones fill the row after the photos
   items: [
     { src: '/img/strip-bmw-m4-wash-600.webp', alt: 'Black BMW M4 being washed in the Wraptors Dubai studio' },
+    { src: '/img/strip-gclass-urus-studio-600.webp', alt: 'Grey Mercedes G-Class and blue Lamborghini Urus in the Wraptors Dubai PPF studio' },
     { src: '/img/strip-porsche-studio-600.webp', alt: 'Blue Porsche 911 being worked on in the Wraptors Dubai studio' },
     { src: '/img/strip-range-rover-studio-600.webp', alt: 'Matte black Range Rover under the studio lights' },
     { src: '/img/strip-photo-5-600.webp', alt: 'Installer applying film to the front of a blue Porsche' },
@@ -381,7 +385,7 @@ export const showFilms = false;
 
 export const method = {
   eyebrow: null, // removed on request
-  title: 'From prep to handover, in six steps.',
+  title: 'Our PPF installation, from prep to handover.',
   steps: [
     { title: 'Inspection', text: 'We check the paint and agree the coverage with you.' },
     { title: 'Deep clean', text: 'Hand wash, decontamination and degreasing.' },
@@ -418,6 +422,8 @@ export const otherServices = {
 export const faq = {
   title: 'Questions before you book',
   items: [
+    { q: 'What is paint protection film (PPF)?', a: 'PPF is a clear or coloured film fitted over your car’s paint. It adds a protective layer that helps guard against stone chips, light scratches and everyday road exposure.' },
+    { q: 'Where do you install PPF in Dubai?', a: 'At the Wraptors Dubai studio: 32 9B St, Unit B05, Al Quoz Industrial Area 4. Request a quote and we arrange a time for your car.' },
     { q: 'How long does installation take?', a: 'It depends on the car and the coverage you choose. We confirm the timing with your quote.' },
     { q: 'Will I be able to see the film?', a: 'Clear gloss film is designed to sit almost invisibly on the paint. Ask us if you would like a different finish.' },
     { q: 'Can the film be removed later?', a: 'Yes. When it is removed professionally, the film comes off and leaves the factory paint underneath intact.' },
@@ -449,7 +455,8 @@ export const trustStats = [
 //   Shown as its own column beside Contact; empty list hides it.
 // legal: empty until real Privacy / Terms pages exist (hidden while empty).
 export const footer = {
-  description: 'Dubai’s destination for premium vehicle wraps, tint, ceramic coating, PPF and automotive styling, from our studio in Al Quoz.',
+  // PPF-specific description for this page (2026-12-09 SEO brief wording).
+  description: 'Wraptors provides premium paint protection film installation in Dubai, offering clear and colour PPF for drivers looking to protect and enhance their vehicles. Explore our full-body PPF packages and request a personalised quote.',
   quoteCta: 'Get a quote',
   whatsappCta: 'WhatsApp us',
   servicesTitle: 'Services',

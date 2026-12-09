@@ -306,8 +306,10 @@ export default function QuotePage() {
           {/* Top: the message. Bottom: reviews badge, then the two CTAs, so the
               middle of the photo stays clear. */}
           <div className={s.heroText}>
-            <p className={s.heroEyebrow}>{hero.eyebrow}</p>
-            <h1 id="hero-title" className={s.heroTitle}>{hero.title}</h1>
+            {/* The H1 (service + location, for search) is the small line above;
+                the large line is the offer headline. */}
+            <h1 id="hero-title" className={s.heroEyebrow}>{hero.h1}</h1>
+            <p className={s.heroTitle}>{hero.title}</p>
             <p className={s.heroLead}>{hero.benefit}</p>
           </div>
           <div className={s.heroBottom}>
