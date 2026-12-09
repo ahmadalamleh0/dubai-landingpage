@@ -368,9 +368,9 @@ export default function QuotePage() {
           )}
         </CoverageSelector>
 
-        <ExposureGuard config={exposure} />
-
         <PhotoStrip config={photoStrip} />
+
+        <ExposureGuard config={exposure} />
 
         <FeatureStrip config={features} />
 
