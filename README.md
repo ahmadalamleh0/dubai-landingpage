@@ -73,3 +73,28 @@ If `/quote/` is served under another site's domain (e.g. as a path on wraptorsdu
 
 - Set `SITE_URL` (above) on the host if `/quote/` should be indexed.
 - Photography in `public/img/` is copied from the Wraptors project. Confirm usage rights per brand.
+
+## Brand pages (Brand One, Brand Two)
+
+Two independent PPF brands fulfilled by Wraptors Dubai, each its own Vite
+entry so each can move to its own domain:
+
+| Route | Entry | Settings |
+| --- | --- | --- |
+| `/brand-one/` | `brand-one/index.html` | `src/brands/brand-one/config.js` |
+| `/brand-two/` | `brand-two/index.html` | `src/brands/brand-two/config.js` |
+
+- **Edit a brand** in its `config.js`: name, logo, colours (`theme`), prices,
+  photos and all copy. Layout and styling are per brand
+  (`BrandOnePage.*`, `BrandTwoPage.*`), so the two never share a look.
+- **Shared** (`src/brands/shared/`): service wording and the complimentary
+  ceramic coating line (`services.js`), the WhatsApp enquiry form
+  (`BrandEnquiryForm.jsx`), the placeholder wordmark and small helpers.
+- **Placeholders:** brand names, logos (`brand.logo: null`), favicons, and the
+  contact number (currently the Wraptors Dubai WhatsApp). Both pages are
+  `noindex` until they have their own domains.
+- **Build:** `scripts/prerender-brands.mjs` pre-renders both pages after
+  `vite build` (separate from `/quote/`'s prerender).
+- **Own domain later:** point the domain at this build and serve the brand's
+  folder at `/` (e.g. a `/ /brand-one/ 200` rewrite), or build only that
+  brand's entry at the root.

@@ -13,6 +13,10 @@ export default defineConfig({
         value: resolve(import.meta.dirname, 'value/index.html'),
         quote: resolve(import.meta.dirname, 'quote/index.html'),
         campaign: resolve(import.meta.dirname, 'campaign/index.html'),
+        // Two independent brands (src/brands/), each its own entry so each
+        // can move to its own domain later.
+        'brand-one': resolve(import.meta.dirname, 'brand-one/index.html'),
+        'brand-two': resolve(import.meta.dirname, 'brand-two/index.html'),
       },
     },
   },

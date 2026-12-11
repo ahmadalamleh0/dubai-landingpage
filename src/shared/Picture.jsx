@@ -1,10 +1,11 @@
 // Responsive image from the pre-sized WebP set in /public/img
 // (<name>-<width>.webp). `priority` is for the one above-the-fold image.
-export default function Picture({ name, widths, w, h, alt, sizes = '100vw', priority = false, className }) {
+export default function Picture({ name, widths, w, h, alt, sizes = '100vw', priority = false, className, style }) {
   const srcSet = widths.map((x) => `/img/${name}-${x}.webp ${x}w`).join(', ');
   return (
     <img
       className={className}
+      style={style}
       src={`/img/${name}-${widths[widths.length - 1]}.webp`}
       srcSet={srcSet}
       sizes={sizes}
@@ -38,4 +39,13 @@ export const IMG = {
   porscheStudio: { name: 'porsche-studio', widths: [480, 640], w: 640, h: 853 },
   gclassStudio: { name: 'gclass-studio', widths: [480, 800, 1164], w: 1164, h: 2048 },
   porscheInstall: { name: 'strip-photo-5', widths: [600], w: 600, h: 800 },
+  huracanStreet: { name: 'huracan-street', widths: [760, 1380], w: 1380, h: 680 },
+  // Added for the brand pages (src/brands/); sources are Wraptors photos
+  // from the main Dubai site repo.
+  urusGrey: { name: 'urus-grey-studio', widths: [480, 800, 1200, 1440], w: 1440, h: 1919 },
+  mclarenSatin: { name: 'mclaren-satin-detail', widths: [480, 800, 1080], w: 1080, h: 1439 },
+  mclarenWheel: { name: 'mclaren-satin-wheel', widths: [480, 800, 1080], w: 1080, h: 1439 },
+  mclarenWrap: { name: 'mclaren-orange-wrap', widths: [480, 800, 1284], w: 1284, h: 1609 },
+  porscheChalk: { name: 'porsche-chalk-front', widths: [480, 800, 1200], w: 1200, h: 1599 },
+  cybertruckWraps: { name: 'cybertruck-wraps', widths: [480, 800, 1200], w: 1200, h: 1599 },
 };

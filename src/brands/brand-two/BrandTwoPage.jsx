@@ -1,0 +1,176 @@
+import { useRef, useState } from 'react';
+import Picture, { IMG } from '../../shared/Picture.jsx';
+import { whatsappUrl } from '../../shared/enquiry.js';
+import { track } from '../../shared/tracking.js';
+import BrandEnquiryForm, { enquiryText } from '../shared/BrandEnquiryForm.jsx';
+import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock } from '../shared/brandKit.jsx';
+import { CURRENCY, PRICE_NOTE, formatPrice, priceText } from '../shared/services.js';
+import { brand, ceramic, enquiry, feature, footer, hero, nav, packages, packagesSection, portfolio, theme } from './config.js';
+import s from './BrandTwoPage.module.css';
+
+const PAGE_ID = 'brand-two';
+const FORM_ID = 'brand-two-enquiry';
+const lowest = packages.reduce((a, b) => (b.price < a.price ? b : a));
+
+function WaLink({ className, location, text, children }) {
+  return (
+    <a
+      className={className}
+      href={whatsappUrl(brand.whatsapp, text || enquiryText(brand, null))}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => track('whatsapp_click', { location })}
+    >
+      {children}
+    </a>
+  );
+}
+
+export default function BrandTwoPage() {
+  const [pkgId, setPkgId] = useState(null);
+  const heroRef = useRef(null);
+  const enquiryRef = useRef(null);
+  const dockHidden = useDock(heroRef, enquiryRef);
+
+  const toEnquiry = (e, location) => {
+    e?.preventDefault();
+    track('cta_click', { location });
+    scrollToId('enquire');
+  };
+  const choose = (id, location) => {
+    setPkgId(id);
+    track('package_select', { package: id, location });
+    scrollToId('enquire');
+  };
+
+  return (
+    <div className={s.page} style={themeStyle(theme)}>
+      <header className={s.header}>
+        <nav className={s.nav} aria-label="Page sections">
+          {nav.map((l) => <a key={l.href} href={l.href} onClick={() => track('nav_click', { target: l.href })}>{l.label}</a>)}
+        </nav>
+        <a href="#top" className={s.logoLink} aria-label={`${brand.name}, back to top`}>
+          <Wordmark brand={brand} className={s.wordmark} markClassName={s.mark} nameClassName={s.wordmarkName} />
+        </a>
+        <a href="#enquire" className={s.headerCta} onClick={(e) => toEnquiry(e, 'header')}>{hero.primaryCta}</a>
+      </header>
+
+      <main id="top">
+        <section className={s.hero} aria-labelledby="hero-title" ref={heroRef}>
+          <div className={s.heroText}>
+            <h1 id="hero-title" className={s.kicker}>{hero.h1}</h1>
+            <p className={s.heroTitle}>{hero.title}</p>
+            <p className={s.heroLead}>{hero.lead.replace('{from}', priceText(lowest))}</p>
+            <div className={s.actions}>
+              <a href="#enquire" className={s.btn} onClick={(e) => toEnquiry(e, 'hero')}>{hero.primaryCta}</a>
+              <WaLink className={s.btnLine} location="hero"><WhatsAppIcon size={17} /><span>{hero.whatsappCta}</span></WaLink>
+            </div>
+          </div>
+          <div className={s.heroMedia}>
+            <Picture {...IMG[hero.image]} priority className={s.cover} sizes="(min-width: 900px) 50vw, 100vw" alt={hero.imageAlt} />
+          </div>
+        </section>
+
+        <section id="packages" className={s.packages} aria-labelledby="packages-title">
+          <div className={s.head}>
+            <p className={s.kicker}>{packagesSection.kicker}</p>
+            <h2 id="packages-title" className={s.h2}>{packagesSection.title}</h2>
+          </div>
+          <ul className={s.pkgGrid}>
+            {packages.map((p) => (
+              <li key={p.id} className={s.pkg}>
+                <div className={s.pkgMedia}>
+                  <Picture {...IMG[p.image]} className={s.cover} style={{ objectPosition: p.imagePosition }} sizes="(min-width: 900px) 32vw, 100vw" alt={p.imageAlt} />
+                </div>
+                <h3 className={s.pkgName}>{p.name}</h3>
+                <p className={s.pkgPrice}>
+                  <span className={s.cur}>{CURRENCY}</span>
+                  <span className={s.num}>{formatPrice(p.price)}</span>
+                  <span className={s.vat}>{PRICE_NOTE}</span>
+                </p>
+                <p className={s.pkgSummary}>{p.summary}</p>
+                <div className={s.pkgIncludes}>
+                  <p className={s.smallLabel}>{packagesSection.includesLabel}</p>
+                  <ul>{p.includes.map((x) => <li key={x}>{x}</li>)}</ul>
+                </div>
+                <button type="button" className={s.pkgCta} onClick={() => choose(p.id, 'package')}>
+                  {packagesSection.cta} {p.name}
+                  <span aria-hidden="true" className={s.arrow}>→</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={s.ceramic} aria-labelledby="ceramic-title">
+          <div className={s.ceramicText}>
+            <p className={s.kicker}>{ceramic.kicker}</p>
+            <h2 id="ceramic-title" className={s.ceramicTitle}>{ceramic.title}</h2>
+            <p className={s.ceramicLead}>{ceramic.lead}</p>
+          </div>
+          <div className={s.ceramicMedia}>
+            <Picture {...IMG[ceramic.image]} className={s.cover} sizes="(min-width: 900px) 40vw, 100vw" alt={ceramic.imageAlt} />
+          </div>
+        </section>
+
+        <figure className={s.feature}>
+          <Picture {...IMG[feature.image]} className={s.cover} sizes="100vw" alt={feature.imageAlt} />
+          <figcaption className={s.featureCaption}>{feature.caption}</figcaption>
+        </figure>
+
+        <section id="portfolio" className={s.portfolio} aria-labelledby="portfolio-title">
+          <div className={s.head}>
+            <p className={s.kicker}>{portfolio.kicker}</p>
+            <h2 id="portfolio-title" className={s.h2}>{portfolio.title}</h2>
+          </div>
+          <ul className={s.portfolioGrid}>
+            {portfolio.items.map((w) => (
+              <li key={w.image} className={s.portfolioItem}>
+                <Picture {...IMG[w.image]} className={s.cover} style={{ objectPosition: w.pos }} sizes="(min-width: 760px) 45vw, 85vw" alt={w.alt} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="enquire" className={s.enquire} aria-labelledby="enquire-title" ref={enquiryRef}>
+          <div className={s.enquireInner}>
+            <div className={s.enquireIntro}>
+              <p className={s.kicker}>{enquiry.kicker}</p>
+              <h2 id="enquire-title" className={s.h2}>{enquiry.title}</h2>
+              <p className={s.enquireLead}>{enquiry.lead}</p>
+              <p className={s.call}>
+                {enquiry.callLabel}{' '}
+                <a href={brand.phoneHref} onClick={() => track('call_click', { location: 'enquire' })}>{brand.phoneDisplay}</a>
+              </p>
+            </div>
+            <BrandEnquiryForm
+              brand={brand}
+              packages={packages}
+              selectedId={pkgId}
+              onSelect={setPkgId}
+              copy={enquiry}
+              s={s}
+              pageId={PAGE_ID}
+              formId={FORM_ID}
+            />
+          </div>
+        </section>
+      </main>
+
+      <footer className={s.footer}>
+        <Wordmark brand={brand} className={s.wordmark} markClassName={s.mark} nameClassName={s.wordmarkName} />
+        <p className={s.footerLine}>{footer.line}</p>
+        <div className={s.footerLinks}>
+          <WaLink className={s.footerLink} location="footer">WhatsApp</WaLink>
+          <a className={s.footerLink} href={brand.phoneHref} onClick={() => track('call_click', { location: 'footer' })}>{brand.phoneDisplay}</a>
+        </div>
+        <p className={s.powered}>{footer.poweredBy}</p>
+      </footer>
+
+      <div className={`${s.dock} ${dockHidden ? s.dockHidden : ''}`} inert={dockHidden}>
+        <a href="#enquire" className={s.btn} onClick={(e) => toEnquiry(e, 'dock')}>{hero.primaryCta}</a>
+        <WaLink className={s.dockWa} location="dock"><WhatsAppIcon size={22} /><span className="sr-only">WhatsApp</span></WaLink>
+      </div>
+    </div>
+  );
+}
