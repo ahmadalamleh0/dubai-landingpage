@@ -19,33 +19,4 @@ export default function Picture({ name, widths, w, h, alt, sizes = '100vw', prio
   );
 }
 
-// Catalogue of the processed images: widths available + intrinsic size of the largest.
-export const IMG = {
-  yellowF8: { name: 'yellow-f8-studio', widths: [480, 800, 1080], w: 1080, h: 1439 },
-  yellowInstall: { name: 'yellow-install', widths: [480, 800, 1200], w: 1200, h: 1596 },
-  yellowHood: { name: 'yellow-hood', widths: [480, 800, 1080], w: 1080, h: 1445 },
-  yellowFront: { name: 'yellow-front', widths: [480, 800, 1080], w: 1080, h: 1439 },
-  waterBeading: { name: 'water-beading', widths: [480, 800, 1200], w: 1200, h: 1500 },
-  urusFront: { name: 'urus-front-film', widths: [480, 800, 1200], w: 1200, h: 1513 },
-  urusHands: { name: 'urus-install-hands', widths: [480, 800, 1200], w: 1200, h: 1508 },
-  bmwInstall: { name: 'bmw-hood-install', widths: [480, 800, 1080], w: 1080, h: 2025 },
-  gwagon: { name: 'gwagon-studio', widths: [480, 800, 1098], w: 1098, h: 2048 },
-  ferrariNose: { name: 'white-ferrari-nose', widths: [480, 800, 1080], w: 1080, h: 1439 },
-  ferrariWheel: { name: 'white-ferrari-wheel', widths: [480, 800, 1080], w: 1080, h: 1436 },
-  bentayga: { name: 'bentayga-front', widths: [480, 800, 1080], w: 1080, h: 1439 },
-  carbon: { name: 'carbon-detail', widths: [480, 800, 1080], w: 1080, h: 1920 },
-  gtrWide: { name: 'gtr-studio-wide', widths: [800, 1280], w: 1280, h: 528 },
-  rangeRover: { name: 'range-rover-studio', widths: [480, 800, 1200, 1600, 2000], w: 2000, h: 2667 },
-  porscheStudio: { name: 'porsche-studio', widths: [480, 640], w: 640, h: 853 },
-  gclassStudio: { name: 'gclass-studio', widths: [480, 800, 1164], w: 1164, h: 2048 },
-  porscheInstall: { name: 'strip-photo-5', widths: [600], w: 600, h: 800 },
-  huracanStreet: { name: 'huracan-street', widths: [760, 1380], w: 1380, h: 680 },
-  // Added for the brand pages (src/brands/); sources are Wraptors photos
-  // from the main Dubai site repo.
-  urusGrey: { name: 'urus-grey-studio', widths: [480, 800, 1200, 1440], w: 1440, h: 1919 },
-  mclarenSatin: { name: 'mclaren-satin-detail', widths: [480, 800, 1080], w: 1080, h: 1439 },
-  mclarenWheel: { name: 'mclaren-satin-wheel', widths: [480, 800, 1080], w: 1080, h: 1439 },
-  mclarenWrap: { name: 'mclaren-orange-wrap', widths: [480, 800, 1284], w: 1284, h: 1609 },
-  porscheChalk: { name: 'porsche-chalk-front', widths: [480, 800, 1200], w: 1200, h: 1599 },
-  cybertruckWraps: { name: 'cybertruck-wraps', widths: [480, 800, 1200], w: 1200, h: 1599 },
-};
+export { IMG } from './images.js';

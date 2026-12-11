@@ -10,15 +10,35 @@
 //                { src: '/brand-two/logo.svg', width: 150, height: 30 }
 //   contact      currently the Wraptors Dubai WhatsApp/phone (Wraptors
 //                fulfils every order); confirm or replace
-import { buildPackages } from '../shared/services.js';
+import { buildPackages, priceText } from '../shared/services.js';
+
+export const id = 'brand-two'; // folder, route and data-page id; don't change
 
 export const brand = {
   name: 'Brand Two', // PLACEHOLDER
   logo: null, // PLACEHOLDER
+  // PLACEHOLDER: null shows no icon (never the Wraptors one). When supplied:
+  // { svg: '/brands/brand-two/favicon.svg', png32: '/brands/brand-two/favicon-32.png',
+  //   apple: '/brands/brand-two/apple-touch-icon.png' } (files in public/brands/brand-two/)
+  favicon: null,
   city: 'Dubai',
-  whatsapp: '971567279727', // digits only — Wraptors Dubai number, CONFIRM
+  whatsapp: '971567279727', // digits only — Wraptors Dubai number for now, CONFIRM
   phoneDisplay: '+971 56 727 9727', // CONFIRM
   phoneHref: 'tel:+971567279727', // CONFIRM
+};
+
+// The brand's own domain. PLACEHOLDER until supplied: with url null the page
+// is always noindex, with no canonical, sitemap or structured data. Even with
+// a url, the page only becomes indexable in the brand's own production build
+// (BRAND=brand-two BRAND_PUBLIC=1, see README "Brand pages").
+export const site = {
+  url: null, // e.g. 'https://<domain>' — https origin, no trailing slash
+};
+
+// Analytics: this brand's own GA4 property. PLACEHOLDER. Loads only in the
+// brand's public production build (same rule as indexing), never in previews.
+export const analytics = {
+  ga4Id: null, // e.g. 'G-XXXXXXXXXX'
 };
 
 // Colours: each key becomes a CSS variable on the page (--accent etc.).
@@ -42,15 +62,28 @@ export const packages = buildPackages([
   },
   {
     id: 'colour-ppf', price: 16000,
-    image: 'porscheChalk', imagePosition: '50% 50%',
-    imageAlt: 'Chalk-coloured Porsche 911, bonnet and headlight',
+    image: 'mclarenSatin', imagePosition: '50% 50%',
+    imageAlt: 'Satin black McLaren, front wing and headlight',
   },
   {
     id: 'vinyl-wrap', price: 6500,
-    image: 'cybertruckWraps', imagePosition: '40% 60%',
-    imageAlt: 'Two Tesla Cybertrucks wrapped in pink and teal',
+    image: 'mclarenWrap', imagePosition: '50% 40%',
+    imageAlt: 'Orange McLaren being wrapped in the studio',
   },
 ]);
+
+// Search and sharing. Prices in the description come from `packages`, so
+// they can't drift from the page.
+const [clear, colour, wrap] = packages;
+export const seo = {
+  title: `${brand.name} | Clear PPF, Colour PPF & Vinyl Wrap in Dubai`,
+  description: `Clear PPF ${priceText(clear)}, Colour PPF ${priceText(colour)} and Vinyl Wrap ${priceText(wrap)} in Dubai, each with complimentary ceramic coating. Enquire on WhatsApp.`,
+  ogTitle: `${brand.name} | PPF and wraps in Dubai`,
+  ogDescription: 'Clear PPF, colour PPF and vinyl wraps, finished with complimentary ceramic coating.',
+  ogImage: '/brands/brand-two/og.jpg', // 1200×630
+  ogImageAlt: 'Chalk-coloured Porsche 911',
+  themeColor: '#f2ede4',
+};
 
 export const hero = {
   h1: 'Paint protection film and wraps in Dubai', // the page H1 (small line)
@@ -59,8 +92,8 @@ export const hero = {
   lead: 'Three packages from {from}. Ceramic coating is complimentary with each.',
   primaryCta: 'Enquire now',
   whatsappCta: 'WhatsApp',
-  image: 'bentayga',
-  imageAlt: 'Grey Bentley Bentayga parked outside',
+  image: 'porscheChalk',
+  imageAlt: 'Chalk-coloured Porsche 911, bonnet and headlight',
 };
 
 export const packagesSection = {
@@ -74,14 +107,14 @@ export const ceramic = {
   kicker: 'With every package',
   title: 'Complimentary ceramic coating.',
   lead: 'Whichever package you choose, Clear PPF, Colour PPF or Vinyl Wrap, the ceramic coating is included in the price.',
-  image: 'waterBeading',
-  imageAlt: 'Water beading on a satin black BMW',
+  image: 'mclarenWheel',
+  imageAlt: 'Satin black McLaren wheel and orange brake caliper',
 };
 
 // Full-bleed photo between the packages and the portfolio.
 export const feature = {
   image: 'huracanStreet',
-  imageAlt: 'Matte black Lamborghini Huracán parked on the street',
+  imageAlt: 'Matte black Lamborghini Huracán parked beside a concrete wall',
   caption: 'From the portfolio',
 };
 
@@ -89,7 +122,7 @@ export const portfolio = {
   kicker: 'Portfolio',
   title: 'Photographs of real installations.',
   items: [
-    { image: 'yellowFront', alt: 'Yellow Ferrari F8 in a studio lit with white strip lights', pos: '50% 55%' },
+    { image: 'urusFront', alt: 'Two-tone Lamborghini Urus with clear film being fitted over the front', pos: '50% 55%' },
     { image: 'gwagon', alt: 'Mercedes G-Class covered in foam during preparation', pos: '50% 50%' },
     { image: 'yellowHood', alt: 'Bonnet and headlight of a yellow Ferrari', pos: '50% 50%' },
     { image: 'ferrariWheel', alt: 'Gold wheel on a white Ferrari', pos: '50% 50%' },

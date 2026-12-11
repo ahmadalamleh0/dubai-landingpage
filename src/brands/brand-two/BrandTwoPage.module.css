@@ -71,7 +71,7 @@
 .btnLine:hover svg { color: inherit; }
 .heroMedia { position: relative; overflow: hidden; background: var(--paper-deep); }
 .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.heroMedia .cover { object-position: 50% 62%; }
+.heroMedia .cover { object-position: 50% 40%; }
 @media (max-width: 899px) {
   .hero { grid-template-columns: 1fr; min-height: 0; }
   .heroText { padding: 2.25rem var(--gutter) 2rem; }

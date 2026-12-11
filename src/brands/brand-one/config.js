@@ -10,15 +10,35 @@
 //                { src: '/brand-one/logo.svg', width: 140, height: 28 }
 //   contact      currently the Wraptors Dubai WhatsApp/phone (Wraptors
 //                fulfils every order); confirm or replace
-import { buildPackages } from '../shared/services.js';
+import { buildPackages, priceText } from '../shared/services.js';
+
+export const id = 'brand-one'; // folder, route and data-page id; don't change
 
 export const brand = {
   name: 'Brand One', // PLACEHOLDER
   logo: null, // PLACEHOLDER
+  // PLACEHOLDER: null shows no icon (never the Wraptors one). When supplied:
+  // { svg: '/brands/brand-one/favicon.svg', png32: '/brands/brand-one/favicon-32.png',
+  //   apple: '/brands/brand-one/apple-touch-icon.png' } (files in public/brands/brand-one/)
+  favicon: null,
   city: 'Dubai',
-  whatsapp: '971567279727', // digits only — Wraptors Dubai number, CONFIRM
+  whatsapp: '971567279727', // digits only — Wraptors Dubai number for now, CONFIRM
   phoneDisplay: '+971 56 727 9727', // CONFIRM
   phoneHref: 'tel:+971567279727', // CONFIRM
+};
+
+// The brand's own domain. PLACEHOLDER until supplied: with url null the page
+// is always noindex, with no canonical, sitemap or structured data. Even with
+// a url, the page only becomes indexable in the brand's own production build
+// (BRAND=brand-one BRAND_PUBLIC=1, see README "Brand pages").
+export const site = {
+  url: null, // e.g. 'https://<domain>' — https origin, no trailing slash
+};
+
+// Analytics: this brand's own GA4 property. PLACEHOLDER. Loads only in the
+// brand's public production build (same rule as indexing), never in previews.
+export const analytics = {
+  ga4Id: null, // e.g. 'G-XXXXXXXXXX'
 };
 
 // Colours: each key becomes a CSS variable on the page (--accent etc.).
@@ -51,6 +71,19 @@ export const packages = buildPackages([
   },
 ]);
 
+// Search and sharing. Prices in the description come from `packages`, so
+// they can't drift from the page.
+const [clear, colour, wrap] = packages;
+export const seo = {
+  title: `${brand.name} | Clear PPF, Colour PPF & Vinyl Wrap in Dubai`,
+  description: `Clear PPF ${priceText(clear)}, Colour PPF ${priceText(colour)} and Vinyl Wrap ${priceText(wrap)} in Dubai. Complimentary ceramic coating with every package. Get a quote on WhatsApp.`,
+  ogTitle: `${brand.name} | PPF and wraps in Dubai`,
+  ogDescription: 'Three packages, every price on the page. Complimentary ceramic coating with each one.',
+  ogImage: '/brands/brand-one/og.jpg', // 1200×630
+  ogImageAlt: 'Grey Lamborghini Urus under studio lights',
+  themeColor: '#0a0a0a',
+};
+
 export const hero = {
   h1: 'Paint protection film & wraps in Dubai', // the page H1 (small line)
   title: 'Three packages. Every price on the page.',
@@ -72,8 +105,8 @@ export const ceramic = {
   kicker: 'Included',
   title: 'Ceramic coating comes with every package.',
   lead: 'Clear PPF, Colour PPF or Vinyl Wrap: the ceramic coating is complimentary, not an add-on.',
-  image: 'waterBeading',
-  imageAlt: 'Water beading on a satin black BMW',
+  image: 'huracanStreet',
+  imageAlt: 'Matte black Lamborghini Huracán parked beside a concrete wall',
 };
 
 export const work = {

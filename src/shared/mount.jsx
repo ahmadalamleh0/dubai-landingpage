@@ -5,9 +5,11 @@ import './base.css';
 
 // A page whose HTML was pre-rendered at build time (Page 2, see
 // scripts/prerender.mjs) is hydrated; the others render from scratch.
-export function mount(Page) {
+// `tags: false` skips the shared GTM / Meta Pixel (VITE_GTM_ID,
+// VITE_META_PIXEL_ID): the brand pages use their own GA4 from config.js.
+export function mount(Page, { tags = true } = {}) {
   captureAttribution();
-  loadTags();
+  if (tags) loadTags();
   const root = document.getElementById('root');
   const tree = (
     <StrictMode>

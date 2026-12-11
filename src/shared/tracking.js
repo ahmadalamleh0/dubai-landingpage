@@ -62,6 +62,14 @@ export function track(event, params = {}) {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(payload);
 
+  // Brand pages with their own GA4 (src/brands/shared/head.js sets
+  // window.__brandGa4) also send each event straight to GA4. Not set on the
+  // other landing pages, so they behave exactly as before.
+  if (window.__brandGa4 && typeof window.gtag === 'function') {
+    const { event: _name, ...eventParams } = payload; // eslint-disable-line no-unused-vars
+    window.gtag('event', event, eventParams);
+  }
+
   if (typeof window.fbq === 'function') {
     const opts = params.event_id ? { eventID: params.event_id } : undefined;
     if (META_EVENT[event]) window.fbq('track', META_EVENT[event], params, opts);

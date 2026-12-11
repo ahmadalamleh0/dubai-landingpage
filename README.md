@@ -76,25 +76,91 @@ If `/quote/` is served under another site's domain (e.g. as a path on wraptorsdu
 
 ## Brand pages (Brand One, Brand Two)
 
-Two independent PPF brands fulfilled by Wraptors Dubai, each its own Vite
-entry so each can move to its own domain:
+Two independent PPF brands fulfilled by Wraptors Dubai. Each has its own
+entry, layout, stylesheet and settings file, and each deploys as its own
+site on its own domain.
 
-| Route | Entry | Settings |
+| Brand | Entry | Settings | Standalone build output |
+| --- | --- | --- | --- |
+| Brand One | `brand-one/index.html` | `src/brands/brand-one/config.js` | `dist-brands/brand-one/` |
+| Brand Two | `brand-two/index.html` | `src/brands/brand-two/config.js` | `dist-brands/brand-two/` |
+
+### Everything per brand lives in its `config.js`
+
+| Export | What it sets |
+| --- | --- |
+| `brand` | `name`, `logo` (null = typographic placeholder), `favicon` (null = no icon, never the Wraptors one), `whatsapp` (digits only), `phoneDisplay`, `phoneHref` |
+| `site.url` | The brand's own domain (`https://…`, no path). null = always noindex |
+| `analytics.ga4Id` | The brand's own GA4 measurement ID (`G-…`). null = no analytics |
+| `theme` | Colours (each key becomes a CSS variable) |
+| `packages` | Price per package (`clear-ppf`, `colour-ppf`, `vinyl-wrap`), photo, crop and alt text |
+| `seo` | Title, description, Open Graph text, share image (`public/brands/<id>/og.jpg`, 1200×630), theme colour. Prices in the description come from `packages` |
+| the rest | Every block of copy and every photo on the page |
+
+Shared by both (`src/brands/shared/`): service names and the complimentary
+ceramic coating line (`services.js`), the enquiry form
+(`BrandEnquiryForm.jsx`), the `<head>` builder (`head.js`) and small helpers.
+Editing one brand's `config.js` can't change the other: the standalone build
+fails if a brand's output contains the other brand's name, domain or GA4 ID,
+or any "Wraptors Dubai" text.
+
+Photos: see `docs/brand-image-inventory.md` (sources, location notes,
+branding checks, what was removed and why).
+
+### Indexing and analytics: off unless it's the brand's own live site
+
+A brand page is `index, follow`, with canonical, `og:url`/`og:image`,
+JSON-LD (Organization, WebPage, Service with the three AED offers) and
+`sitemap.xml`, and loads its GA4, **only** when all three hold:
+
+1. built on its own: `BRAND=<id> npm run build:brand`;
+2. `BRAND_PUBLIC=1` is set (set it only on the production environment);
+3. `site.url` is filled in `config.js`.
+
+Anything else (local builds, preview deploys, `/brand-one/` and `/brand-two/`
+inside the combined landing build) is `noindex, nofollow` with
+`robots.txt: Disallow: /` and no analytics. The standalone output also ships
+`_headers` that send `X-Robots-Tag: noindex` on any `*.pages.dev` address,
+and a branded `404.html`.
+
+### Deploying on Cloudflare Pages (not done yet)
+
+One Pages project per brand, both connected to this repo:
+
+| Setting | Brand One | Brand Two |
 | --- | --- | --- |
-| `/brand-one/` | `brand-one/index.html` | `src/brands/brand-one/config.js` |
-| `/brand-two/` | `brand-two/index.html` | `src/brands/brand-two/config.js` |
+| Build command | `npm run build:brand` | `npm run build:brand` |
+| Output directory | `dist-brands/brand-one` | `dist-brands/brand-two` |
+| Env (all environments) | `BRAND=brand-one`, `NODE_VERSION=22` | `BRAND=brand-two`, `NODE_VERSION=22` |
+| Env (production only) | `BRAND_PUBLIC=1` | `BRAND_PUBLIC=1` |
+| Custom domain | the brand's domain = `site.url` | the brand's domain = `site.url` |
 
-- **Edit a brand** in its `config.js`: name, logo, colours (`theme`), prices,
-  photos and all copy. Layout and styling are per brand
-  (`BrandOnePage.*`, `BrandTwoPage.*`), so the two never share a look.
-- **Shared** (`src/brands/shared/`): service wording and the complimentary
-  ceramic coating line (`services.js`), the WhatsApp enquiry form
-  (`BrandEnquiryForm.jsx`), the placeholder wordmark and small helpers.
-- **Placeholders:** brand names, logos (`brand.logo: null`), favicons, and the
-  contact number (currently the Wraptors Dubai WhatsApp). Both pages are
-  `noindex` until they have their own domains.
-- **Build:** `scripts/prerender-brands.mjs` pre-renders both pages after
-  `vite build` (separate from `/quote/`'s prerender).
-- **Own domain later:** point the domain at this build and serve the brand's
-  folder at `/` (e.g. a `/ /brand-one/ 200` rewrite), or build only that
-  brand's entry at the root.
+Order: fill `site.url` and `analytics.ga4Id` in that brand's `config.js`,
+commit, create the project with the settings above, add the custom domain,
+then check `view-source:` shows `index, follow` and the canonical on the
+domain while the `*.pages.dev` address still sends `X-Robots-Tag: noindex`.
+The existing landing deploy (`npm run build`, `dist/`) is unaffected.
+
+### Analytics: what counts as what
+
+Events go to `dataLayer` and, in a brand's public build, to its own GA4;
+`page_id` (`brand-one` / `brand-two`) identifies the brand.
+
+| Event | Meaning |
+| --- | --- |
+| `whatsapp_click` | A WhatsApp button was clicked. **Not a lead** |
+| `cta_click`, `nav_click`, `call_click`, `package_select` | Engagement |
+| `form_start`, `form_submit`, `form_error` | Form progress |
+| `enquiry_whatsapp_handoff` | Valid form; WhatsApp opened with the message prefilled. The visitor still has to press send, so **not a lead** |
+| `generate_lead` | Only when a lead endpoint (`VITE_LEAD_ENDPOINT`) accepts the enquiry. Mark only this as a GA4 key event |
+
+With no endpoint (current state), the form never claims the enquiry was
+sent: it says "Almost done / Press send in WhatsApp".
+
+### Known limits
+
+- `VITE_LEAD_ENDPOINT` is one variable for the whole repo. Each Cloudflare
+  project sets its own env vars, so each brand can point at its own endpoint;
+  the payload carries `page_id` either way.
+- The combined landing build also contains `/brand-one/` and `/brand-two/`
+  (noindex). Harmless, but they are reachable on that host.

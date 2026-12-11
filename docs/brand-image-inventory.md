@@ -1,0 +1,65 @@
+# Brand One / Brand Two: image inventory
+
+Audited 2026-12-11. Every photo shipped by the two brand pages, checked at full
+resolution for logos, signage and location clues. Files live in `public/img/`
+(WebP, several widths each, served through `<Picture>` with `srcset`); the
+catalogue with intrinsic sizes is `src/shared/images.js`. A standalone brand
+build (`npm run build:brand`) copies only the photos its `config.js` uses.
+
+**Location** is only stated where the photo itself shows it. Nothing here is
+confirmed as taken in Dubai. Please confirm before launch.
+
+## In use
+
+| File (`public/img/`) | Brand | Where on the page | Subject | Source (Wraptors Demo repo) | Location | Visible branding | Largest size | Files |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `urus-grey-studio` | One | Hero (eager, high priority) and OG image | Matte grey Lamborghini Urus under bar lights | `Wraptors Media/SEO/615282331_…_n.jpg` | Unknown. Black-block studio with bar lights; the same room appears in photos also used by the Hamilton site | None. Small decorative wall plate "AB 886 51" | 1440×1919 | 480w 36 KB, 800w 76 KB, 1200w 135 KB, 1440w 179 KB |
+| `bmw-hood-install` | One | Clear PPF package | Installer fitting film to a grey BMW bonnet | `PPF.jpeg` | Unknown | BMW badge only | 1080×2025 | 28 / 50 / 72 KB |
+| `mclaren-satin-detail` | One, Two | Colour PPF package | Satin black McLaren front wing and headlight, outdoors | `Signture Section/Mclaren(2).jpeg` | Unknown. Amber front side marker means a North-American-spec car | McLaren only | 1080×1439 | 43 / 107 / 188 KB |
+| `mclaren-orange-wrap` | One, Two | Vinyl Wrap package | Orange chrome wrap on a McLaren on stands | `Wrappin(1new).jpeg`, **cropped** (see below) | Unknown. Same black-block studio as the Urus | None after crop | 1284×835 | 24 / 47 / 80 KB |
+| `huracan-street` | One, Two | One: ceramic band. Two: full-width photo | Matte black Huracán Performante beside a concrete wall | Supplied by the client earlier (already in this repo) | Unknown. Amber side marker means a North-American-spec car | Lamborghini only | 1380×680 | 760w 26 KB, 1380w 75 KB |
+| `yellow-f8-studio` | One | Work grid | Yellow Ferrari F8 in the bar-light studio | `PPF/full_car.jpeg` | Unknown. Black-block studio | None. Same decorative "AB 886 51" plate, very small | 1080×1439 | 34 / 71 / 113 KB |
+| `strip-photo-5` | One | Work grid | Installer working on the front of a blue Porsche | User-supplied photo strip | Unknown. Marble-effect floor matches the studio in a photo with a "Wraptors Dubai" sign; not confirmed | None | 600×800 | 70 KB |
+| `mclaren-satin-wheel` | One, Two | One: work grid. Two: ceramic section | McLaren wheel and orange caliper | `Signture Section/Mclaren(3).jpeg` | Unknown | McLaren / Pirelli only | 1080×1439 | 31 / 64 / 102 KB |
+| `yellow-install` | One | Work grid | Hands fitting film around a yellow headlight | `PPF(last_1).jpeg` | Unknown | None | 1200×1596 | 23 / 42 / 65 KB |
+| `white-ferrari-wheel` | One, Two | Work grid / portfolio | Gold wheel on a white Ferrari, outdoors | `Ferrari(white_3).jpeg` | Unknown. Red-brick building behind | Ferrari / Michelin only | 1080×1436 | 34 / 73 / 113 KB |
+| `porsche-chalk-front` | Two | Hero (eager, high priority) and OG image | Chalk Porsche 911 bonnet and headlight, outdoors | `Wraptors Media/SEO/600185338_…_n.jpg` | Unknown | Porsche crest only | 1200×1599 | 24 / 52 / 90 KB |
+| `white-ferrari-nose` | Two | Clear PPF package | Front of a white Ferrari, outdoors | `Ferrari(white_1).jpeg` | Unknown | Ferrari badge only | 1080×1439 | 14 / 30 / 45 KB |
+| `urus-front-film` | Two | Portfolio | Two-tone Urus with clear film over the front | `PPF(3New).jpeg` | Unknown. Studio with zig-zag ceiling lights | None | 1200×1513 | 40 / 73 / 108 KB |
+| `gwagon-studio` | Two | Portfolio | Black G-Class in foam during prep | `Detailing.jpeg` | Possibly Dubai. Same square ceiling-light rig as the studio with the "Wraptors Dubai" sign; not confirmed | Brabus "B" on the car only | 1098×2048 | 35 / 70 / 101 KB |
+| `yellow-hood` | Two | Portfolio | Yellow Ferrari bonnet and headlight | `PPF/Hood.jpeg` | Unknown | Ferrari badge only | 1080×1445 | 20 / 41 / 66 KB |
+
+Share images (1200×630 JPEG, only referenced in a brand's public build):
+`public/brands/brand-one/og.jpg` (Urus crop, 109 KB) and
+`public/brands/brand-two/og.jpg` (Porsche crop, 40 KB).
+
+## Removed from the brand pages, and why
+
+| Image | Was used for | Reason |
+| --- | --- | --- |
+| `yellow-front` | Brand Two portfolio | "WRAPTORS MAFIA" logo and a cartoon mural on the back wall. Replaced by `urus-front-film` |
+| `mclaren-orange-wrap` (original crop) | Both, Vinyl Wrap | Wraptors Mafia "WM" logo and the same mural top-left. Re-cropped from the source to below the wall (car unchanged) |
+| `cybertruck-wraps` | Brand Two, Vinyl Wrap | "Wraptors" licence-plate frames. Deleted from the repo |
+| `lambo-wrap-install` | Brand One | "Wraptors" windscreen banner. Deleted from the repo |
+| `water-beading` | Both, ceramic section | Ontario-style plate fragment and a Wraptors-branded bottle. Still used by `/quote/` (a Wraptors page), so kept in `public/img/` |
+| `bentayga-front` | Brand Two hero | Snow in the background (conflicts with a Dubai page). Still used by `/quote/` |
+| `porsche-studio`, `range-rover-studio` | Not used by the brands | Lit "Wraptors Dubai" sign / "WM" neon. Do not use on either brand |
+
+## Performance notes
+
+- Each hero image is the only eager image on its page (`loading="eager"`,
+  `fetchpriority="high"`, preloaded via `srcset`); every other image is lazy.
+- All images carry width/height, so no layout shift (CLS measured 0–0.006).
+- Every image has descriptive alt text from `config.js`.
+- The largest single file served is 188 KB (`mclaren-satin-detail` 1080w),
+  only on wide screens; phones get the 480w/800w files (14–107 KB).
+
+## To confirm with Wraptors
+
+1. Usage rights for these photos on brands other than Wraptors.
+2. Where each photo was taken. Several outdoor cars are North-American spec,
+   and the black-block bar-light studio may not be the Dubai studio. If a page
+   must only show Dubai work, these need replacing.
+3. Supply brand-specific photography if the two brands should not share images
+   (five are currently on both pages: both McLarens, the McLaren wrap, the
+   Huracán and the white Ferrari wheel).
