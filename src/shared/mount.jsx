@@ -7,9 +7,10 @@ import './base.css';
 // scripts/prerender.mjs) is hydrated; the others render from scratch.
 // `tags: false` skips the shared GTM / Meta Pixel (VITE_GTM_ID,
 // VITE_META_PIXEL_ID): the brand pages use their own GA4 from config.js.
+// `tags: { gtm, pixel }` gives a page its own IDs (Page 2, see quote/main.jsx).
 export function mount(Page, { tags = true } = {}) {
   captureAttribution();
-  if (tags) loadTags();
+  if (tags) loadTags(tags === true ? {} : tags);
   const root = document.getElementById('root');
   const tree = (
     <StrictMode>

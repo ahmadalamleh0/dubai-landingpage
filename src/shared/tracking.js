@@ -86,10 +86,13 @@ export function newEventId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-// Inject GTM and the Meta Pixel when their IDs are configured.
-export function loadTags() {
-  const gtm = import.meta.env.VITE_GTM_ID;
-  const pixel = import.meta.env.VITE_META_PIXEL_ID;
+// Inject GTM and the Meta Pixel when their IDs are configured: a page's own
+// IDs (passed through mount()) win over the VITE_ env vars. Never on the dev
+// server, so local testing doesn't send page views or events to the ad accounts.
+export function loadTags(ids = {}) {
+  if (import.meta.env.DEV) return;
+  const gtm = ids.gtm || import.meta.env.VITE_GTM_ID;
+  const pixel = ids.pixel || import.meta.env.VITE_META_PIXEL_ID;
 
   if (gtm && /^GTM-[A-Z0-9]+$/.test(gtm)) {
     window.dataLayer = window.dataLayer || [];

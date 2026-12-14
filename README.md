@@ -53,7 +53,7 @@ Forms validate on the front end and show a success state, but **submissions are 
 
 ## Conversion tracking
 
-`src/shared/tracking.js` pushes events to `window.dataLayer` (and to the Meta Pixel `fbq` if installed): `cta_click`, `whatsapp_click`, `form_start`, `generate_lead`. UTM parameters and ad click IDs (`gclid`, `fbclid`, …) are captured on landing and attached to each enquiry. To go live, paste the GTM / Pixel snippets where each `index.html` says `TRACKING`.
+`src/shared/tracking.js` pushes events to `window.dataLayer` (and to the Meta Pixel `fbq` if installed): `cta_click`, `whatsapp_click`, `form_start`, `generate_lead`. UTM parameters and ad click IDs (`gclid`, `fbclid`, …) are captured on landing and attached to each enquiry. `/quote/` loads Wraptors Dubai's GTM container (`GTM-KSZ69NTX`) and Meta Pixel (`1163867172894172`), set in `src/pages/quote/main.jsx`; other pages only load tags if `VITE_GTM_ID` / `VITE_META_PIXEL_ID` are set. Tags never load on the dev server. If the GTM container also fires the Meta Pixel, remove one of the two or PageView is counted twice.
 
 ## SEO and indexing (Page 2, `/quote/`)
 
