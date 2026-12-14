@@ -10,7 +10,6 @@ import Faq from '../shared/Faq.jsx';
 import CallbackForm from '../shared/CallbackForm.jsx';
 import Location from '../shared/Location.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
-import Explorer from '../shared/Explorer.jsx';
 import { footerContact } from '../shared/content.js';
 import {
   brand, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, packages, packagesSection, theme, work,
@@ -109,8 +108,6 @@ export default function BrandOnePage() {
             </div>
           </div>
         </section>
-
-        <Explorer />
 
         <section id="packages" className={s.packages} aria-labelledby="packages-title">
           <div className={s.head}>

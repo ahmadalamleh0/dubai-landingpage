@@ -12,7 +12,6 @@ import Faq from '../shared/Faq.jsx';
 import CallbackForm from '../shared/CallbackForm.jsx';
 import Location from '../shared/Location.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
-import Explorer from '../shared/Explorer.jsx';
 import { footerContact } from '../shared/content.js';
 import {
   brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav,
@@ -92,7 +91,20 @@ export default function BrandTwoPage() {
           </div>
         </section>
 
-        <Explorer />
+        <section id="enquire" className={s.enquire} aria-label={builder.title} ref={enquiryRef}>
+          <PackageBuilder
+            brand={brand}
+            packages={packages}
+            selectedId={pkgId}
+            onSelect={setPkgId}
+            copy={builder}
+            onBookCall={bookCall}
+          />
+          <p className={s.call}>
+            {enquiry.callLabel}{' '}
+            <a href={brand.phoneHref} onClick={() => track('call_click', { location: 'enquire' })}>{brand.phoneDisplay}</a>
+          </p>
+        </section>
 
         <section id="packages" className={s.packages} aria-labelledby="packages-title">
           <div className={s.head}>
@@ -155,21 +167,6 @@ export default function BrandTwoPage() {
               </li>
             ))}
           </ul>
-        </section>
-
-        <section id="enquire" className={s.enquire} aria-label={builder.title} ref={enquiryRef}>
-          <PackageBuilder
-            brand={brand}
-            packages={packages}
-            selectedId={pkgId}
-            onSelect={setPkgId}
-            copy={builder}
-            onBookCall={bookCall}
-          />
-          <p className={s.call}>
-            {enquiry.callLabel}{' '}
-            <a href={brand.phoneHref} onClick={() => track('call_click', { location: 'enquire' })}>{brand.phoneDisplay}</a>
-          </p>
         </section>
 
         <Faq copy={faq} />

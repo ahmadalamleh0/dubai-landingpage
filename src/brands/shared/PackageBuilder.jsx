@@ -20,6 +20,18 @@ import k from './blocks.module.css';
 // How each package's car is drawn on its card.
 const ART_TONE = { 'clear-ppf': 'clear', 'colour-ppf': 'colour', 'vinyl-wrap': 'wrap' };
 
+// The car for a body style: the cut-out photo when there is one (tinted in
+// the package colour with a mask of the photo itself), else the drawing.
+function Car({ body, tone = 'clear', tint = 'none', className }) {
+  if (!body.image) return <BodyArt style={body.id} tone={tone} tint={tint} className={className} />;
+  return (
+    <span className={`${k.carPic} ${className || ''}`} data-tone={tone}>
+      <img src={body.image} alt="" loading="lazy" decoding="async" />
+      {tone !== 'clear' && <span className={k.carTint} style={{ WebkitMaskImage: `url(${body.image})`, maskImage: `url(${body.image})` }} />}
+    </span>
+  );
+}
+
 const carLabel = (b) => (/^[A-Z]+$/.test(b.label) ? b.label : b.label.toLowerCase());
 
 export default function PackageBuilder({ brand, packages, selectedId, onSelect, copy, onBookCall }) {
@@ -98,9 +110,7 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
 
       {step < last && (
         <figure className={k.preview}>
-          {body.image
-            ? <img className={k.previewImg} src={body.image} alt="" />
-            : <BodyArt style={body.id} tone={tone} className={k.previewArt} />}
+          <Car body={body} tone={tone} className={k.previewArt} />
           <figcaption className={k.previewCaption}>
             {step === 0 || !vehicle ? `${copy.previewCaption} ${carLabel(body)}` : `${vehicle}, ${carLabel(body)}`}
           </figcaption>
@@ -147,7 +157,7 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
             {BODY_STYLES.map((b) => (
               <label key={b.id} className={k.body} data-selected={b.id === car.body || undefined}>
                 <input type="radio" className={k.hiddenInput} name="builder-body" value={b.id} checked={b.id === car.body} onChange={() => setCarField('body', b.id)} />
-                {b.image ? <img src={b.image} alt="" /> : <BodyArt style={b.id} className={k.bodyArt} />}
+                <Car body={b} className={k.bodyArt} />
                 <span className={k.bodyLabel}>{b.label}</span>
               </label>
             ))}
@@ -170,7 +180,7 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
                   checked={p.id === selectedId}
                   onChange={() => { setStepError(''); onSelect(p.id); track('package_select', { package: p.id, location: 'builder' }); }}
                 />
-                <BodyArt style={body.id} tone={ART_TONE[p.id]} className={k.tileArt} />
+                <Car body={body} tone={ART_TONE[p.id]} className={k.tileArt} />
                 <span className={k.tileName}>{p.name}</span>
                 <span className={k.tilePrice}>{CURRENCY} {formatPrice(p.price)} <small>{PRICE_NOTE}</small></span>
               </label>
@@ -196,7 +206,7 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
             {copy.tint.options.map((o) => (
               <label key={o.id} className={k.tile} data-selected={o.id === tint || undefined}>
                 <input type="radio" className={k.hiddenInput} name="builder-tint" value={o.id} checked={o.id === tint} onChange={() => { setTint(o.id); track('builder_tint', { tint: o.id }); }} />
-                <BodyArt style={body.id} tone="clear" tint={o.id} className={k.tileArt} />
+                <Car body={body} tint={o.id} className={k.tileArt} />
                 <span className={k.tileName}>{o.label}</span>
                 {o.id !== 'none' && <span className={k.tileNote}>{copy.tint.priceNote}</span>}
               </label>

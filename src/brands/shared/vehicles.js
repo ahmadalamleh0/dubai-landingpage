@@ -2,17 +2,18 @@
 // pick from (choosing a model picks its body style). Edit freely; a make that
 // isn't listed is covered by "Other", which asks for the make and model as text.
 //
-// BODY STYLE IMAGES: PLACEHOLDER. `image` is null until the client supplies
-// a picture per body style (same angle and size for all five, transparent or
-// white background, e.g. 1200×700). Put the files in public/brands/shared/
-// and set image: '/brands/shared/body-suv.webp' etc. Until then a drawn
-// outline is shown.
+// BODY STYLE IMAGES: front three-quarter studio cut-outs (transparent
+// background) in public/brands/shared/. Trial set from the client
+// (2026-12-14): coupe = Mercedes-AMG GT, sedan = Mercedes E-Class, SUV =
+// Range Rover Sport. Hatchback and pickup still use the drawn outline
+// (image: null) until pictures are supplied. These look like manufacturer /
+// dealer stock renders: CONFIRM the right to use them before launch.
 
 export const BODY_STYLES = [
-  { id: 'coupe', label: 'Coupe', image: null },
-  { id: 'sedan', label: 'Sedan', image: null },
+  { id: 'coupe', label: 'Coupe', image: '/brands/shared/body-coupe.webp' },
+  { id: 'sedan', label: 'Sedan', image: '/brands/shared/body-sedan.webp' },
   { id: 'hatchback', label: 'Hatchback', image: null },
-  { id: 'suv', label: 'SUV', image: null },
+  { id: 'suv', label: 'SUV', image: '/brands/shared/body-suv.webp' },
   { id: 'pickup', label: 'Pickup', image: null },
 ];
 

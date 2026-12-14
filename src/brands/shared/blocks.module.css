@@ -92,6 +92,17 @@
 }
 .previewArt { width: min(80%, 22rem); height: auto; color: var(--bk-accent); }
 .previewImg { width: min(80%, 26rem); height: auto; }
+/* Cut-out car photo. Colour PPF / wrap: a colour layer masked to the car
+   and multiplied, so white paint takes the colour and glass, tyres and
+   trim stay dark. */
+.carPic { position: relative; display: block; aspect-ratio: 960 / 470; }
+.carPic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.carTint {
+  position: absolute; inset: 0; mix-blend-mode: multiply;
+  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;
+}
+.carPic[data-tone='colour'] .carTint { background: var(--bk-paint, var(--bk-accent)); }
+.carPic[data-tone='wrap'] .carTint { background: var(--bk-wrap-art, #2f5bd3); }
 .previewCaption { font-weight: 700; font-size: 0.98rem; }
 
 /* Year, make and model always on one line (client, 2026-12-14). */
@@ -372,7 +383,7 @@
 /* =====================================================================
    LOCATION: dark band for the /quote/ Areas + Visit Us sections
    ===================================================================== */
-.location, .explorerBand {
+.location {
   --max: 1240px;
   --gutter: var(--bk-gutter, 1.25rem);
   --muted: #9a9a9a;
