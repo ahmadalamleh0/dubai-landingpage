@@ -11,10 +11,11 @@ import PackageBuilder from '../shared/PackageBuilder.jsx';
 import CallbackForm from '../shared/CallbackForm.jsx';
 import Location from '../shared/Location.jsx';
 import OtherServices from '../shared/OtherServices.jsx';
+import PpfIntro from '../shared/PpfIntro.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, otherServices, packages, trustPill, packagesSection, theme, work,
+  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, otherServices, ppfIntro, packages, trustPill, packagesSection, theme, work,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
@@ -105,6 +106,8 @@ export default function BrandOnePage() {
             </div>
           </div>
         </section>
+
+        <PpfIntro copy={ppfIntro} buildId="build" />
 
         {/* Package builder, straight after the hero (client, 2026-12-14). */}
         <section id="build" className={s.build} aria-label={builder.title} ref={buildRef}>

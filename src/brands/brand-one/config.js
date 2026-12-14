@@ -134,6 +134,7 @@ export const builder = shared.builder;
 export const location = shared.location(brand);
 export const otherServices = shared.otherServices;
 export const trustPill = shared.trustPill;
+export const ppfIntro = shared.ppfIntro(brand, packages);
 
 export const enquiry = {
   kicker: 'Enquire',
