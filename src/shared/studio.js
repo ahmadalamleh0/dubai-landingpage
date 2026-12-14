@@ -33,3 +33,15 @@ export const HOURS = [
   { day: 'Sat', time: '9 a.m.–7 p.m.' },
   { day: 'Sun', time: 'Closed' },
 ];
+
+// "Explore other services": the Wraptors Dubai site's own service pages.
+// /quote/ shows its photos from /img/, the brand pages from /brands/shared/
+// (copies with the Wraptors logos blurred out).
+export const SERVICES_SITE = 'https://wraptorsdubai.com';
+export const OTHER_SERVICES = [
+  { id: 'wraps', name: 'Vehicle Wraps', href: '/services/wraps/' },
+  { id: 'ceramic', name: 'Ceramic Coating', href: '/services/ceramic/' },
+  { id: 'tint', name: 'Window Tint', href: '/services/tint/' },
+  { id: 'starlight', name: 'Starlight Headliner', href: '/services/starlight/' },
+  { id: 'custom-builds', name: 'Custom Builds', href: '/services/custom-builds/' },
+];

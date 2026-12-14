@@ -1,4 +1,4 @@
-import { AREAS, HOURS, STUDIO } from '../../shared/studio.js';
+import { AREAS, HOURS, OTHER_SERVICES, SERVICES_SITE, STUDIO } from '../../shared/studio.js';
 import { EXPLORER } from '../../shared/explorerCopy.js';
 
 // LANDING PAGE 2 — PPF conversion funnel (ad traffic → enquiry).
@@ -391,14 +391,8 @@ export const visitUs = {
 // Names, photos and links are the Wraptors Dubai site's own service pages.
 export const otherServices = {
   title: 'Explore other services',
-  linkBase: 'https://wraptorsdubai.com',
-  items: [
-    { id: 'wraps', name: 'Vehicle Wraps', href: '/services/wraps/', image: '/img/svc-wraps-480.webp' },
-    { id: 'ceramic', name: 'Ceramic Coating', href: '/services/ceramic/', image: '/img/svc-ceramic-480.webp' },
-    { id: 'tint', name: 'Window Tint', href: '/services/tint/', image: '/img/svc-tint-480.webp' },
-    { id: 'starlight', name: 'Starlight Headliner', href: '/services/starlight/', image: '/img/svc-starlight-480.webp' },
-    { id: 'custom-builds', name: 'Custom Builds', href: '/services/custom-builds/', image: '/img/svc-custom-builds-480.webp' },
-  ],
+  linkBase: SERVICES_SITE,
+  items: OTHER_SERVICES.map((svc) => ({ ...svc, image: `/img/svc-${svc.id}-480.webp` })),
 };
 
 export const faq = {

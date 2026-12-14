@@ -10,10 +10,11 @@ import Faq from '../shared/Faq.jsx';
 import PackageBuilder from '../shared/PackageBuilder.jsx';
 import CallbackForm from '../shared/CallbackForm.jsx';
 import Location from '../shared/Location.jsx';
+import OtherServices from '../shared/OtherServices.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, packages, packagesSection, theme, work,
+  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, otherServices, packages, packagesSection, theme, work,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
@@ -193,6 +194,7 @@ export default function BrandOnePage() {
         </div>
 
         <Location copy={location} />
+        <OtherServices copy={otherServices} />
       </main>
 
       <BrandFooter

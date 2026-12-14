@@ -12,7 +12,7 @@
 //                                    Clear and Colour PPF. Vinyl Wrap: not.
 //   prices, complimentary coating    each brand's config.js
 // Not stated anywhere (no figures given): install times, deposits.
-import { AREAS, CONTACT, STUDIO } from '../../shared/studio.js';
+import { AREAS, CONTACT, OTHER_SERVICES, SERVICES_SITE, STUDIO } from '../../shared/studio.js';
 
 export const WARRANTY_YEARS = 12; // CONFIRM (see above)
 
@@ -202,4 +202,13 @@ export const builder = {
   back: 'Back',
   next: 'Next',
   seePrice: 'See my price',
+};
+
+// Explore other services (client, 2026-12-14): the same five as /quote/,
+// linking to the Wraptors Dubai service pages in a new tab. Photos are the
+// brand copies with the Wraptors logos blurred.
+export const otherServices = {
+  title: 'Explore other services',
+  linkBase: SERVICES_SITE,
+  items: OTHER_SERVICES.map((svc) => ({ ...svc, image: `/brands/shared/svc-${svc.id}-480.webp` })),
 };

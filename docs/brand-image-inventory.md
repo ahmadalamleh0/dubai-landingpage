@@ -93,3 +93,15 @@ builds; its alt text and map card use the brand's own name.
 3. Supply brand-specific photography if the two brands should not share images
    (five are currently on both pages: both McLarens, the McLaren wrap, the
    Huracán and the white Ferrari wheel).
+
+## Explore other services (client, 2026-12-14)
+
+Both brands show /quote/'s five service cards, linking to the Wraptors Dubai
+service pages. They use copies in `public/brands/shared/svc-*-480.webp`;
+/quote/ keeps the originals in `public/img/`.
+
+| File | Change for the brands |
+| --- | --- |
+| `svc-wraps-480` | Wraptors "M" neon logo on the back wall blurred |
+| `svc-ceramic-480` | Wraptors Mafia logo on the water bottle blurred |
+| `svc-tint-480`, `svc-starlight-480`, `svc-custom-builds-480` | Unchanged copies (starlight shows the car's own Lamborghini crest) |

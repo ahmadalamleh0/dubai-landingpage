@@ -470,3 +470,37 @@
   display: block; width: 100%; height: clamp(320px, 52vw, 520px); margin-top: clamp(1.5rem, 3vw, 2.25rem);
   border: 1px solid var(--bk-line); border-radius: var(--bk-radius, 0); background: var(--bk-surface);
 }
+
+/* =====================================================================
+   EXPLORE OTHER SERVICES: photo cards, five across on desktop, a swipe
+   row on phones
+   ===================================================================== */
+.services { max-width: var(--bk-max, 1240px); margin: 0 auto; padding: clamp(4rem, 8vw, 6rem) var(--bk-gutter, 1.25rem); color: var(--bk-ink); }
+.serviceList {
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem;
+}
+.service {
+  position: relative; isolation: isolate; display: block; aspect-ratio: 4 / 5; overflow: hidden;
+  border-radius: var(--bk-radius, 0); background: #111; color: #fff; text-decoration: none;
+}
+.service img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.service::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(0 0 0 / 0.75) 0%, rgb(0 0 0 / 0.3) 35%, rgb(0 0 0 / 0) 60%); }
+.service:hover img { transform: scale(1.04); }
+.service:focus-visible { outline: 2px solid var(--bk-accent); outline-offset: 3px; }
+.serviceName { position: absolute; top: 1rem; left: 1rem; right: 1rem; font-weight: 700; font-size: 1.05rem; line-height: 1.2; text-shadow: 0 1px 8px rgb(0 0 0 / 0.6); }
+.serviceArrow {
+  position: absolute; right: 0.85rem; bottom: 0.85rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  background: rgb(0 0 0 / 0.45); border: 1px solid rgb(255 255 255 / 0.25); font-size: 0.85rem; transition: background 0.2s ease, color 0.2s ease;
+}
+.service:hover .serviceArrow, .service:focus-visible .serviceArrow { background: #fff; color: #0b0b0b; }
+@media (prefers-reduced-motion: reduce) { .service img { transition: none; } }
+@media (max-width: 899px) {
+  .serviceList {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(11.5rem, 42%);
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--bk-gutter, 1.25rem) * -1); padding-inline: var(--bk-gutter, 1.25rem); scroll-padding-inline: var(--bk-gutter, 1.25rem);
+  }
+  .serviceList::-webkit-scrollbar { display: none; }
+  .serviceList > li { scroll-snap-align: start; }
+}
