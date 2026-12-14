@@ -12,6 +12,7 @@ import Faq from '../shared/Faq.jsx';
 import CallbackForm from '../shared/CallbackForm.jsx';
 import Location from '../shared/Location.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
+import Explorer from '../shared/Explorer.jsx';
 import { footerContact } from '../shared/content.js';
 import {
   brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav,
@@ -21,7 +22,6 @@ import k from '../shared/blocks.module.css';
 import s from './BrandTwoPage.module.css';
 
 const PAGE_ID = 'brand-two';
-const FORM_ID = 'brand-two-enquiry';
 const CALLBACK_ID = 'brand-two-callback';
 const lowest = packages.reduce((a, b) => (b.price < a.price ? b : a));
 
@@ -44,6 +44,9 @@ export default function BrandTwoPage() {
   const heroRef = useRef(null);
   const enquiryRef = useRef(null);
   const callbackRef = useRef(null);
+  const [callTopic, setCallTopic] = useState(null);
+  // Builder → "Book my call": pick the package in the call-back form, go there.
+  const bookCall = (pkg) => { setCallTopic({ name: pkg.name, key: Date.now() }); scrollToId('callback'); };
   const dockHidden = useDock(heroRef, enquiryRef, callbackRef);
 
   const toEnquiry = (e, location) => {
@@ -85,9 +88,11 @@ export default function BrandTwoPage() {
             </div>
           </div>
           <div className={s.heroMedia}>
-            <Picture {...IMG[hero.image]} priority className={s.cover} sizes="(min-width: 900px) 50vw, 100vw" alt={hero.imageAlt} />
+            <Picture {...IMG[hero.image]} priority className={s.cover} sizes="100vw" alt={hero.imageAlt} />
           </div>
         </section>
+
+        <Explorer />
 
         <section id="packages" className={s.packages} aria-labelledby="packages-title">
           <div className={s.head}>
@@ -159,8 +164,7 @@ export default function BrandTwoPage() {
             selectedId={pkgId}
             onSelect={setPkgId}
             copy={builder}
-            pageId={PAGE_ID}
-            formId={FORM_ID}
+            onBookCall={bookCall}
           />
           <p className={s.call}>
             {enquiry.callLabel}{' '}
@@ -171,7 +175,7 @@ export default function BrandTwoPage() {
         <Faq copy={faq} />
 
         <div ref={callbackRef} className={s.callbackWrap}>
-          <CallbackForm brand={brand} copy={callback} pageId={PAGE_ID} formId={CALLBACK_ID} />
+          <CallbackForm brand={brand} copy={callback} pageId={PAGE_ID} formId={CALLBACK_ID} topic={callTopic} />
         </div>
 
         <Location copy={location} />

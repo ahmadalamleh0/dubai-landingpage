@@ -91,8 +91,8 @@ export const hero = {
   ceramicNote: 'Complimentary ceramic coating with every package.',
   primaryCta: 'Get a quote',
   whatsappCta: 'WhatsApp us',
-  image: 'urusGrey',
-  imageAlt: 'Grey Lamborghini Urus under the studio lights',
+  image: 'amgGt',
+  imageAlt: 'Satin grey Mercedes-AMG GT 63 from the rear, under the studio strip lights',
 };
 
 export const packagesSection = {

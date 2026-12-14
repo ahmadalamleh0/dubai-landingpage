@@ -33,6 +33,19 @@ Share images (1200×630 JPEG, only referenced in a brand's public build):
 `public/brands/brand-one/og.jpg` (Urus crop, 109 KB) and
 `public/brands/brand-two/og.jpg` (Porsche crop, 40 KB).
 
+## Hero changes (client, 2026-12-14)
+
+| File | Brand | Slot | Notes |
+| --- | --- | --- | --- |
+| `amg-gt-studio` (new) | One | Hero, full-bleed | Satin grey Mercedes-AMG GT 63 from the rear. Source: `WRAPTORS PROJECT/Landing page PPF/610742983_18383130706146462_3850153414955736655_n.jpg`, only 640×853, so soft on large screens; ask for the full-size original. The licence-plate frame read "Wraptors" in script and is blurred. |
+| `urus-front-film` | Two | Hero, full-bleed (was portfolio) | Same file as before; replaced in the portfolio by `porsche-chalk-front`. 1200 wide, a still from video, so soft on large screens. |
+| `urus-grey-studio` | One / Two | No longer Brand One's hero | Still Brand One's OG crop and Brand Two's How it works step 4. |
+| `porsche-chalk-front` | Two | Portfolio (was hero) | Still Brand Two's OG image. |
+
+The PPF Coverage Explorer (after the hero on both) uses the /quote/ photos
+in `src/pages/quote/explorer/` (yellow Ferrari F8): no Wraptors logo or
+sign; one back-wall graffiti tag in the rear shot.
+
 ## How it works photos (added 2026-12-14)
 
 Each brand's four step photos (`howItWorks` in its config.js) come from the

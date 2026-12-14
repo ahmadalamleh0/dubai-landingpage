@@ -28,4 +28,7 @@ export const IMG = {
   mclarenWheel: { name: 'mclaren-satin-wheel', widths: [480, 800, 1080], w: 1080, h: 1439 },
   mclarenWrap: { name: 'mclaren-orange-wrap', widths: [480, 800, 1284], w: 1284, h: 835 },
   porscheChalk: { name: 'porsche-chalk-front', widths: [480, 800, 1200], w: 1200, h: 1599 },
+  // Brand One hero (client, 2026-12-14): Landing page PPF/610742983_…_n.jpg,
+  // only 640 wide at source. The "Wraptors" plate frame is blurred.
+  amgGt: { name: 'amg-gt-studio', widths: [480, 640], w: 640, h: 853 },
 };

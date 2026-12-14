@@ -93,8 +93,8 @@ export const hero = {
   lead: 'Three packages from {from}. Ceramic coating is complimentary with each.',
   primaryCta: 'Enquire now',
   whatsappCta: 'WhatsApp',
-  image: 'porscheChalk',
-  imageAlt: 'Chalk-coloured Porsche 911, bonnet and headlight',
+  image: 'urusFront',
+  imageAlt: 'Lamborghini Urus with clear film being fitted over the bonnet in the studio',
 };
 
 export const packagesSection = {
@@ -115,7 +115,7 @@ export const ceramic = {
 export const portfolio = {
   label: 'Portfolio', // not shown; the section is photos only
   items: [
-    { image: 'urusFront', alt: 'Two-tone Lamborghini Urus with clear film being fitted over the front', pos: '50% 55%' },
+    { image: 'porscheChalk', alt: 'Chalk-coloured Porsche 911, bonnet and headlight', pos: '50% 45%' },
     { image: 'gwagon', alt: 'Mercedes G-Class covered in foam during preparation', pos: '50% 50%' },
     { image: 'yellowHood', alt: 'Bonnet and headlight of a yellow Ferrari', pos: '50% 50%' },
     { image: 'ferrariWheel', alt: 'Gold wheel on a white Ferrari', pos: '50% 50%' },
@@ -141,11 +141,12 @@ export const enquiry = {
   callLabel: 'Or call',
 };
 
-// "Build your package" (replaces the old enquiry form; same WhatsApp
-// hand-off). Body-style pictures: see shared/vehicles.js.
+// "Build your package": Car → Film → Add-ons → Price (replaces the old
+// enquiry form). Body-style pictures: see shared/vehicles.js. Tint is priced
+// on the call (client, 2026-12-14); no fit options or deposit.
 export const builder = {
   title: 'Build your PPF package',
-  steps: ['Car', 'Package', 'Details'],
+  steps: ['Car', 'Film', 'Add-ons', 'Price'],
   progressLabel: 'Steps',
   previewCaption: 'Your car,',
   carTitle: 'What do you drive?',
@@ -156,24 +157,29 @@ export const builder = {
   bodyHint: 'Choose your year, make and model and we’ll match the body style. Or pick the closest one here.',
   bodyLegend: 'Body style',
   carError: 'Choose the make and model of your car.',
-  packageTitle: 'Choose your package',
+  packageTitle: 'Which film do you want?',
   packageError: 'Choose a package.',
-  detailsTitle: 'Where do we send your quote?',
-  nameLabel: 'Name',
-  phoneLabel: 'Mobile or WhatsApp',
+  promo: { title: 'Ceramic coating included', text: 'Every package comes with complimentary ceramic coating.' },
+  includedLabel: 'Included',
+  tint: {
+    title: 'Add window tint?',
+    label: 'Window tint',
+    lineLabel: 'Window tint',
+    priceNote: 'Priced on your call',
+    options: [
+      { id: 'none', label: 'No tint' },
+      { id: 'front', label: 'Front two' },
+      { id: 'all', label: 'All around' },
+    ],
+  },
+  priceTitle: 'Your starting price',
   priceFrom: 'Starting from',
-  priceSelected: 'Your package',
+  priceNote: 'Plus VAT. We confirm the final price for your car on a short call.',
+  bookCall: 'Book my call',
+  callNow: 'Call now',
   back: 'Back',
   next: 'Next',
-  submit: 'Send on WhatsApp',
-  sending: 'Sending…',
-  errorText: 'Your enquiry didn’t go through. Please try again, or',
-  privacy: 'WhatsApp opens with your package filled in. We only use your details to reply.',
-  sentTitleDelivered: 'Thank you, we have your details',
-  sentBodyDelivered: 'We’ll reply shortly. WhatsApp has opened too, if you’d rather message us there now.',
-  sentTitle: 'One last step',
-  sentBody: 'WhatsApp has opened with your package. Press send and we’ll reply. If it didn’t open, use the button below.',
-  sentCta: 'Open WhatsApp',
+  seePrice: 'See my price',
 };
 
 // Package price badge (starburst).

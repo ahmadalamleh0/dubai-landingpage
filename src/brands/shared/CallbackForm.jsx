@@ -60,7 +60,9 @@ function buildDays(cfg) {
   return days;
 }
 
-export default function CallbackForm({ brand, copy, pageId, formId }) {
+// topic: preselects "What's it about?" (e.g. the package from the builder's
+// Book my call); `topic.key` changes on every request so repeats still apply.
+export default function CallbackForm({ brand, copy, pageId, formId, topic = null }) {
   const f = useEnquiryForm({ pageId, formId, required: REQUIRED, whatsappHandoff: true, initial: { coverage: copy.topics[0] } });
   const [days, setDays] = useState(null);
   const [dayKey, setDayKey] = useState(null);
@@ -72,6 +74,12 @@ export default function CallbackForm({ brand, copy, pageId, formId }) {
     setDays(d);
     setDayKey(d[0]?.key ?? null);
   }, [copy]);
+
+  useEffect(() => {
+    if (topic?.name && copy.topics.includes(topic.name)) f.set('coverage', topic.name);
+    // f.set is recreated each render; only a new request matters
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [topic]);
 
   const day = days?.find((d) => d.key === dayKey) || null;
   const when = day && hour != null ? `${day.today ? copy.todayLabel : day.long}, ${rangeText(hour)} (${copy.zoneLabel})` : '';

@@ -1,26 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
-import { useEnquiryForm } from '../../shared/useEnquiryForm.js';
-import { validateEnquiry, whatsappUrl } from '../../shared/enquiry.js';
+import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import { enquiryText } from './BrandEnquiryForm.jsx';
+import { WhatsAppIcon } from './brandKit.jsx';
 import BodyArt from './BodyArt.jsx';
 import { BODY_STYLES, MAKES, OTHER_MAKE, bodyStyleOf, yearOptions } from './vehicles.js';
 import { COMPLIMENTARY, CURRENCY, PRICE_NOTE, formatPrice } from './services.js';
 import k from './blocks.module.css';
 
-const REQUIRED = ['vehicle', 'name', 'phone'];
-
-// "Build your package": Car → Package → Details, one step at a time, with
-// the price in a bar at the bottom. Sending opens WhatsApp with everything
-// filled in (same hand-off as the enquiry form, see BrandEnquiryForm), and
-// posts to VITE_LEAD_ENDPOINT if one is set.
+// "Build your package": Car → Film → Add-ons → Price, one step at a time,
+// with the price in a bar at the bottom. The last step sums it up and offers
+// three ways to go on: book a call (scrolls to the call-back form with the
+// package picked), call now, or WhatsApp with everything filled in.
 //
-// Prices: the three confirmed package prices only. There is no per-body-
-// style pricing (not confirmed), so the car only goes into the message.
-export default function PackageBuilder({ brand, packages, selectedId, onSelect, copy, pageId, formId }) {
-  const f = useEnquiryForm({ pageId, formId, required: REQUIRED, whatsappHandoff: true });
+// Prices: only the three confirmed package prices. Body style doesn't change
+// the price (not confirmed), tint is priced on the call, ceramic coating is
+// complimentary with every package. No fit options or deposit (not offered
+// until Wraptors confirms them).
+
+// How each package's car is drawn on its card.
+const ART_TONE = { 'clear-ppf': 'clear', 'colour-ppf': 'colour', 'vinyl-wrap': 'wrap' };
+
+const carLabel = (b) => (/^[A-Z]+$/.test(b.label) ? b.label : b.label.toLowerCase());
+
+export default function PackageBuilder({ brand, packages, selectedId, onSelect, copy, onBookCall }) {
   const [step, setStep] = useState(0);
   const [car, setCar] = useState({ year: '', make: '', model: '', other: '', body: 'sedan' });
+  const [tint, setTint] = useState(copy.tint.options[0].id);
   const [stepError, setStepError] = useState('');
   const rootRef = useRef(null);
   const headRef = useRef(null);
@@ -31,8 +36,10 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
   const body = BODY_STYLES.find((b) => b.id === car.body) || BODY_STYLES[1];
   const isOther = car.make === OTHER_MAKE;
   const models = MAKES[car.make] || [];
+  const tintOption = copy.tint.options.find((o) => o.id === tint);
+  const last = copy.steps.length - 1;
 
-  // After a step change, bring the step's heading into view and focus it.
+  // After a step change, bring the builder's top into view and focus the step.
   useEffect(() => {
     if (!moved.current) return;
     const top = rootRef.current?.getBoundingClientRect().top ?? 0;
@@ -50,89 +57,58 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
     });
   };
 
-  const vehicleText = () => {
-    const name = isOther ? car.other.trim() : `${car.make} ${car.model}`;
-    return [car.year, name].filter(Boolean).join(' ') + ` (${body.label})`;
-  };
+  const carName = isOther ? car.other.trim() : [car.make, car.model].filter(Boolean).join(' ');
+  const vehicle = [car.year, carName].filter(Boolean).join(' ');
 
   const go = (to) => {
     moved.current = true;
     setStepError('');
     setStep(to);
-    track('builder_step', { form_id: formId, step: copy.steps[to] });
+    track('builder_step', { step: copy.steps[to] });
   };
 
-  const onSubmit = (e) => {
-    e.preventDefault();
-    if (step === 0) {
-      const ok = isOther ? car.other.trim() : car.make && car.model;
-      if (!ok) { setStepError(copy.carError); return; }
-      f.set('vehicle', vehicleText());
-      go(1);
-      return;
-    }
-    if (step === 1) {
-      if (!pkg) { setStepError(copy.packageError); return; }
-      f.set('coverage', pkg.name);
-      go(2);
-      return;
-    }
-    const errors = validateEnquiry(f.form, REQUIRED);
-    if (Object.keys(errors).length === 0) {
-      if (!f.form.website) {
-        track('whatsapp_click', { location: 'form_submit', package: pkg?.id });
-        window.open(whatsappUrl(brand.whatsapp, enquiryText(brand, pkg, f.form)), '_blank', 'noopener');
-      }
-    } else {
-      const first = ['name', 'phone'].find((x) => errors[x]);
-      window.setTimeout(() => document.getElementById(`${formId}-${first}`)?.focus(), 0);
-    }
-    f.submit(e);
+  const next = () => {
+    if (step === 0 && !(isOther ? car.other.trim() : car.make && car.model)) { setStepError(copy.carError); return; }
+    if (step === 1 && !pkg) { setStepError(copy.packageError); return; }
+    go(step + 1);
   };
+
+  const message = [
+    `Hi ${brand.name}, I'd like a quote.`,
+    vehicle && `Car: ${vehicle} (${body.label})`,
+    pkg && `Package: ${pkg.name} (${CURRENCY} ${formatPrice(pkg.price)} ${PRICE_NOTE})`,
+    tintOption && tintOption.id !== 'none' && `Window tint: ${tintOption.label}`,
+    `${COMPLIMENTARY} included.`,
+  ].filter(Boolean).join('\n');
 
   const price = pkg || lowest;
-
-  if (f.status === 'sent') {
-    return (
-      <div className={k.builder} ref={rootRef}>
-        <div className={k.sent} role="status">
-          <h3 className={k.sentTitle}>{f.delivered ? copy.sentTitleDelivered : copy.sentTitle}</h3>
-          <p className={k.sentBody}>{f.delivered ? copy.sentBodyDelivered : copy.sentBody}</p>
-          <a
-            className={k.primary}
-            href={whatsappUrl(brand.whatsapp, enquiryText(brand, pkg, f.form))}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track('whatsapp_click', { location: 'form_success' })}
-          >
-            {copy.sentCta}
-          </a>
-        </div>
-      </div>
-    );
-  }
+  const tone = pkg ? ART_TONE[pkg.id] : 'clear';
 
   return (
-    <form className={k.builder} ref={rootRef} onSubmit={onSubmit} noValidate data-form-id={formId}>
+    <div className={k.builder} ref={rootRef}>
       <h2 className={k.builderTitle}>{copy.title}</h2>
 
       <ol className={k.progress} aria-label={copy.progressLabel}>
         {copy.steps.map((label, i) => (
           <li key={label} className={k.progressStep} data-state={i < step ? 'done' : i === step ? 'current' : 'todo'} aria-current={i === step ? 'step' : undefined}>
-            <span className={k.progressLabel}>{label}</span>
+            <span className={k.progressLabel}>{i === step ? label : <span className="sr-only">{label}</span>}</span>
           </li>
         ))}
       </ol>
 
+      {step < last && (
+        <figure className={k.preview}>
+          {body.image
+            ? <img className={k.previewImg} src={body.image} alt="" />
+            : <BodyArt style={body.id} tone={tone} className={k.previewArt} />}
+          <figcaption className={k.previewCaption}>
+            {step === 0 || !vehicle ? `${copy.previewCaption} ${carLabel(body)}` : `${vehicle}, ${carLabel(body)}`}
+          </figcaption>
+        </figure>
+      )}
+
       {step === 0 && (
         <div className={k.step}>
-          <figure className={k.preview}>
-            {body.image
-              ? <img className={k.previewImg} src={body.image} alt="" />
-              : <BodyArt style={body.id} className={k.previewArt} />}
-            <figcaption className={k.previewCaption}>{copy.previewCaption} {/^[A-Z]+$/.test(body.label) ? body.label : body.label.toLowerCase()}</figcaption>
-          </figure>
-
           <h3 className={k.stepTitle} ref={headRef} tabIndex={-1}>{copy.carTitle}</h3>
           <div className={k.carRow}>
             <label className={k.field}>
@@ -170,7 +146,7 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
             <legend className="sr-only">{copy.bodyLegend}</legend>
             {BODY_STYLES.map((b) => (
               <label key={b.id} className={k.body} data-selected={b.id === car.body || undefined}>
-                <input type="radio" className={k.hiddenInput} name={`${formId}-body`} value={b.id} checked={b.id === car.body} onChange={() => setCarField('body', b.id)} />
+                <input type="radio" className={k.hiddenInput} name="builder-body" value={b.id} checked={b.id === car.body} onChange={() => setCarField('body', b.id)} />
                 {b.image ? <img src={b.image} alt="" /> : <BodyArt style={b.id} className={k.bodyArt} />}
                 <span className={k.bodyLabel}>{b.label}</span>
               </label>
@@ -182,80 +158,90 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
       {step === 1 && (
         <div className={k.step}>
           <h3 className={k.stepTitle} ref={headRef} tabIndex={-1}>{copy.packageTitle}</h3>
-          <p className={k.hint}>{f.form.vehicle}</p>
-          <fieldset className={k.pkgs}>
+          <fieldset className={k.tiles}>
             <legend className="sr-only">{copy.packageTitle}</legend>
             {packages.map((p) => (
-              <label key={p.id} className={k.pkgOption} data-selected={p.id === selectedId || undefined}>
+              <label key={p.id} className={k.tile} data-selected={p.id === selectedId || undefined}>
                 <input
                   type="radio"
                   className={k.hiddenInput}
-                  name={`${formId}-package`}
+                  name="builder-package"
                   value={p.id}
                   checked={p.id === selectedId}
                   onChange={() => { setStepError(''); onSelect(p.id); track('package_select', { package: p.id, location: 'builder' }); }}
                 />
-                <span className={k.pkgOptionHead}>
-                  <span className={k.pkgOptionName}>{p.name}</span>
-                  <span className={k.pkgOptionPrice}>{CURRENCY} {formatPrice(p.price)} <small>{PRICE_NOTE}</small></span>
-                </span>
-                <span className={k.pkgOptionText}>{p.summary}</span>
-                <span className={k.pkgOptionPlus}>+ {COMPLIMENTARY}</span>
+                <BodyArt style={body.id} tone={ART_TONE[p.id]} className={k.tileArt} />
+                <span className={k.tileName}>{p.name}</span>
+                <span className={k.tilePrice}>{CURRENCY} {formatPrice(p.price)} <small>{PRICE_NOTE}</small></span>
               </label>
             ))}
+            <div className={k.promo}>
+              <p className={k.promoTitle}>{copy.promo.title}</p>
+              <p className={k.promoText}>{copy.promo.text}</p>
+            </div>
           </fieldset>
         </div>
       )}
 
       {step === 2 && (
         <div className={k.step}>
-          <h3 className={k.stepTitle} ref={headRef} tabIndex={-1}>{copy.detailsTitle}</h3>
-          <dl className={k.summary}>
-            <div><dt>{copy.steps[0]}</dt><dd>{f.form.vehicle}</dd></div>
-            <div><dt>{copy.steps[1]}</dt><dd>{pkg?.name} + {COMPLIMENTARY.toLowerCase()}</dd></div>
+          <h3 className={k.stepTitle} ref={headRef} tabIndex={-1}>{copy.tint.title}</h3>
+          <div className={k.included}>
+            <span className={k.includedName}>{COMPLIMENTARY}</span>
+            <span className={k.includedTag}>{copy.includedLabel}</span>
+          </div>
+          <p className={k.subTitle}>{copy.tint.label}</p>
+          <fieldset className={k.tiles}>
+            <legend className="sr-only">{copy.tint.label}</legend>
+            {copy.tint.options.map((o) => (
+              <label key={o.id} className={k.tile} data-selected={o.id === tint || undefined}>
+                <input type="radio" className={k.hiddenInput} name="builder-tint" value={o.id} checked={o.id === tint} onChange={() => { setTint(o.id); track('builder_tint', { tint: o.id }); }} />
+                <BodyArt style={body.id} tone="clear" tint={o.id} className={k.tileArt} />
+                <span className={k.tileName}>{o.label}</span>
+                {o.id !== 'none' && <span className={k.tileNote}>{copy.tint.priceNote}</span>}
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      )}
+
+      {step === 3 && (
+        <div className={k.step}>
+          <h3 className={k.stepTitle} ref={headRef} tabIndex={-1}>{copy.priceTitle}</h3>
+          <dl className={k.lines}>
+            <div><dt>{vehicle} <span className={k.muted}>({body.label})</span></dt><dd /></div>
+            <div><dt>{pkg.name}</dt><dd className={k.lineNum}>{CURRENCY} {formatPrice(pkg.price)}</dd></div>
+            <div><dt>{COMPLIMENTARY}</dt><dd>{copy.includedLabel}</dd></div>
+            {tintOption.id !== 'none' && <div><dt>{copy.tint.lineLabel}: {tintOption.label}</dt><dd>{copy.tint.priceNote}</dd></div>}
+            <div className={k.total}><dt>{copy.priceFrom}</dt><dd className={k.lineNum}>{CURRENCY} {formatPrice(pkg.price)}</dd></div>
           </dl>
-          <div className={k.twoCol}>
-            <div className={k.field}>
-              <label className={k.label} htmlFor={`${formId}-name`}>{copy.nameLabel}</label>
-              <input id={`${formId}-name`} className={k.input} autoComplete="name" {...f.bind('name')} />
-              {f.errors.name && <p className={k.error} id={`${formId}-name-error`}>{f.errors.name}</p>}
-            </div>
-            <div className={k.field}>
-              <label className={k.label} htmlFor={`${formId}-phone`}>{copy.phoneLabel}</label>
-              <input id={`${formId}-phone`} className={k.input} type="tel" inputMode="tel" autoComplete="tel" placeholder="+971" {...f.bind('phone')} />
-              {f.errors.phone && <p className={k.error} id={`${formId}-phone-error`}>{f.errors.phone}</p>}
+          <p className={k.hint}>{copy.priceNote}</p>
+          <div className={k.finalActions}>
+            <button type="button" className={k.primary} onClick={() => { track('cta_click', { location: 'builder_book_call', package: pkg.id }); onBookCall?.(pkg); }}>
+              {copy.bookCall}
+            </button>
+            <div className={k.finalRow}>
+              <a className={k.callBtn} href={brand.phoneHref} onClick={() => track('call_click', { location: 'builder' })}>{copy.callNow}</a>
+              <a className={k.waBtn} href={whatsappUrl(brand.whatsapp, message)} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click', { location: 'builder', package: pkg.id })}>
+                <WhatsAppIcon size={20} /> WhatsApp
+              </a>
             </div>
           </div>
-          {/* Spam trap: hidden from people and screen readers, bots fill it in. */}
-          <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
-            <label htmlFor={`${formId}-website`}>Website</label>
-            <input id={`${formId}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" value={f.form.website || ''} onChange={(e) => f.set('website', e.target.value)} />
-          </div>
-          {f.status === 'error' && (
-            <p className={k.error} role="alert">
-              {copy.errorText}{' '}
-              <a href={whatsappUrl(brand.whatsapp, enquiryText(brand, pkg, f.form))} target="_blank" rel="noopener noreferrer">{copy.sentCta}</a>
-            </p>
-          )}
-          <p className={k.hint}>{copy.privacy}</p>
         </div>
       )}
 
       {stepError && <p className={k.error} role="alert">{stepError}</p>}
 
       <div className={k.bar}>
+        {step > 0 && <button type="button" className={k.back} onClick={() => go(step - 1)}>{copy.back}</button>}
         <p className={k.barPrice}>
-          <span className={k.barLabel}>{pkg ? copy.priceSelected : copy.priceFrom}</span>
+          <span className={k.barLabel}>{copy.priceFrom}</span>
           <span className={k.barNum}><span className={k.barCur}>{CURRENCY}</span>{formatPrice(price.price)}</span>
-          <span className={k.barVat}>{PRICE_NOTE}</span>
         </p>
-        <div className={k.barActions}>
-          {step > 0 && <button type="button" className={k.back} onClick={() => go(step - 1)}>{copy.back}</button>}
-          <button type="submit" className={k.next} disabled={f.status === 'sending'}>
-            {step < 2 ? copy.next : f.status === 'sending' ? copy.sending : copy.submit}
-          </button>
-        </div>
+        {step < last && (
+          <button type="button" className={k.next} onClick={next}>{step === last - 1 ? copy.seePrice : copy.next}</button>
+        )}
       </div>
-    </form>
+    </div>
   );
 }
