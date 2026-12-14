@@ -13,10 +13,11 @@ import Location from '../shared/Location.jsx';
 import OtherServices from '../shared/OtherServices.jsx';
 import PpfIntro from '../shared/PpfIntro.jsx';
 import PpfEducation from '../shared/PpfEducation.jsx';
+import OfferBar from '../shared/OfferBar.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, otherServices, ppfIntro, ppfEducation, packages, trustPill, packagesSection, theme, work,
+  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, offerBar, otherServices, ppfIntro, ppfEducation, packages, trustPill, packagesSection, theme, work,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
@@ -73,6 +74,7 @@ export default function BrandOnePage() {
 
   return (
     <div className={s.page} style={themeStyle(theme)}>
+      <OfferBar copy={offerBar} />
       <header className={s.header}>
         <a href="#top" className={s.logoLink} aria-label={`${brand.name}, back to top`}>
           <Wordmark brand={brand} className={s.wordmark} markClassName={s.mark} nameClassName={s.wordmarkName} />

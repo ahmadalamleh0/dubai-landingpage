@@ -258,3 +258,14 @@ export function ppfEducation(brand, photo) {
     },
   };
 }
+
+// Moving offer strip at the top of both pages. States only the existing
+// offer (complimentary ceramic coating with every package); no new terms,
+// dates or discounts.
+export const offerBar = {
+  label: 'Free ceramic coating with every package. See the packages.',
+  items: [
+    'Get your free ceramic coating today',
+    'Free with every Clear PPF, Colour PPF and Vinyl Wrap package',
+  ],
+};

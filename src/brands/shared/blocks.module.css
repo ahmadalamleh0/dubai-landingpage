@@ -588,3 +588,24 @@
   .eduItemTitle { margin: 0; }
   .eduBtn { width: 100%; }
 }
+
+/* ---------- offer strip: moving banner fixed above the header ----------
+   Height is the page's --offer-h; the headers, hero and builder add it to
+   their top offsets. */
+.offerBar {
+  position: fixed; z-index: 31; inset: 0 0 auto; height: var(--offer-h, 2rem);
+  display: flex; align-items: center; overflow: hidden;
+  background: var(--bk-accent); color: var(--bk-accent-ink); text-decoration: none;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1;
+}
+.offerBar:focus-visible { outline: 2px solid var(--bk-ink); outline-offset: -3px; }
+.offerTrack { display: flex; width: max-content; animation: offerScroll 45s linear infinite; }
+.offerBar:hover .offerTrack, .offerBar:focus-visible .offerTrack { animation-play-state: paused; }
+.offerGroup { display: flex; flex-shrink: 0; }
+.offerItem { display: inline-flex; align-items: center; white-space: nowrap; }
+.offerDot { margin: 0 1.4rem; font-size: 0.6rem; opacity: 0.75; }
+@keyframes offerScroll { to { transform: translate3d(-50%, 0, 0); } }
+@media (max-width: 600px) { .offerBar { font-size: 0.7rem; letter-spacing: 0.06em; } .offerDot { margin: 0 1rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .offerTrack { animation: none; }
+}
