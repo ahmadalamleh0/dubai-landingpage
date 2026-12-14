@@ -46,12 +46,16 @@
 
 /* ---------- header ---------- */
 .header {
-  position: sticky; top: 0; z-index: 30;
+  position: fixed; inset: 0 0 auto; z-index: 30;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
   height: var(--head); padding: 0 var(--wrap);
-  background: rgb(242 237 228 / 0.9); border-bottom: 1px solid var(--rule);
+  background: rgb(242 237 228 / 0.92); border-bottom: 1px solid var(--rule);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.35s ease, opacity 0.35s ease;
 }
+/* Hidden while the hero fills the first screen. */
+.headerHidden { transform: translateY(-100%); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .header { transition: none; } }
 .nav { display: flex; gap: 1.75rem; }
 .nav a { color: var(--ink-soft); font-size: 0.88rem; font-weight: 500; text-decoration: none; }
 .nav a:hover { color: var(--ink); }
@@ -69,7 +73,7 @@
 /* ---------- hero: copy left, photo right ---------- */
 /* Full-bleed photo, copy over it (same idea as /quote/): headline at the
    top over the lights, buttons at the bottom, the car clear between. */
-.hero { position: relative; isolation: isolate; overflow: hidden; display: flex; min-height: calc(100svh - var(--head)); background: var(--night); }
+.hero { position: relative; isolation: isolate; overflow: hidden; display: flex; min-height: 100svh; background: var(--night); }
 .heroText {
   flex: 1; display: flex; flex-direction: column; align-items: flex-start;
   padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) clamp(2.25rem, 5vw, 3.5rem) var(--wrap);

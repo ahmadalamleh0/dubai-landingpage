@@ -3,7 +3,7 @@ import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { enquiryText } from '../shared/BrandEnquiryForm.jsx';
-import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock } from '../shared/brandKit.jsx';
+import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock, useHeroInView } from '../shared/brandKit.jsx';
 import { CURRENCY, PRICE_NOTE, formatPrice, priceText } from '../shared/services.js';
 import PackageBuilder from '../shared/PackageBuilder.jsx';
 import PaintLayers from '../shared/PaintLayers.jsx';
@@ -47,6 +47,9 @@ export default function BrandTwoPage() {
   // Builder → "Book my call": pick the package in the call-back form, go there.
   const bookCall = (pkg) => { setCallTopic({ name: pkg.name, key: Date.now() }); scrollToId('callback'); };
   const dockHidden = useDock(heroRef, enquiryRef, callbackRef);
+  // No top bar over the first screen: the hero gets the whole screen and the
+  // bar slides in once the visitor scrolls past it (client, 2026-12-14).
+  const headerHidden = useHeroInView(heroRef);
 
   const toEnquiry = (e, location) => {
     e?.preventDefault();
@@ -61,7 +64,7 @@ export default function BrandTwoPage() {
 
   return (
     <div className={s.page} style={themeStyle(theme)}>
-      <header className={s.header}>
+      <header className={`${s.header} ${headerHidden ? s.headerHidden : ''}`} inert={headerHidden}>
         <nav className={s.nav} aria-label="Page sections">
           {nav.map((l) => <a key={l.href} href={l.href} onClick={() => track('nav_click', { target: l.href })}>{l.label}</a>)}
         </nav>
