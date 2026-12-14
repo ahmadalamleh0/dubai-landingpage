@@ -86,13 +86,17 @@ export const seo = {
   themeColor: '#f2ede4',
 };
 
+// Hero copy: client brief 2026-12-14 (what we offer, what you get, what it
+// costs). The eyebrow is the page H1.
 export const hero = {
-  h1: 'Paint protection film and wraps in Dubai', // the page H1 (small line)
-  title: 'Clear PPF, colour PPF and vinyl wraps, finished with ceramic coating.',
+  h1: 'Premium PPF & vinyl wraps in Dubai',
+  title: 'Keep your paint flawless. Make your car yours.',
   // {from} is replaced with the lowest package price (e.g. AED 6,500 + VAT).
-  lead: 'Three packages from {from}. Ceramic coating is complimentary with each.',
+  lead: 'Clear PPF, colour PPF and premium vinyl wraps. Packages starting from {from}.',
+  offer: 'Complimentary ceramic coating with every package.',
+  heroCta: 'Get your price today', // hero button; header and dock keep primaryCta
   primaryCta: 'Enquire now',
-  whatsappCta: 'WhatsApp',
+  whatsappCta: 'WhatsApp us',
   image: 'bmwM4Matte',
   imageAlt: 'Front of a matte black BMW M4: bonnet, kidney grille and headlight',
 };

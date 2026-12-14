@@ -89,9 +89,10 @@ export default function BrandTwoPage() {
             <TrustPill text={trustPill} className={s.trust} />
             <h1 id="hero-title" className={s.kicker}>{hero.h1}</h1>
             <p className={s.heroTitle}>{hero.title}</p>
-            <p className={s.heroLead}>{hero.lead.replace('{from}', priceText(lowest))}</p>
+            <p className={s.heroLead}>{hero.lead.replace('{from}', priceText(lowest).replace(/ /g, '\u00a0'))}</p>
+            <p className={s.heroOffer}>{hero.offer}</p>
             <div className={s.actions}>
-              <a href="#enquire" className={s.btn} onClick={(e) => toEnquiry(e, 'hero')}>{hero.primaryCta}</a>
+              <a href="#enquire" className={s.btn} onClick={(e) => toEnquiry(e, 'hero')}>{hero.heroCta}</a>
               <WaLink className={s.btnLine} location="hero"><WhatsAppIcon size={17} /><span>{hero.whatsappCta}</span></WaLink>
             </div>
           </div>
