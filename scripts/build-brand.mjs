@@ -75,7 +75,7 @@ for (const key of imageKeys) {
 }
 for (const f of ['/fonts/manrope-latin.woff2', '/fonts/bebas-neue-latin.woff2', '/fonts/archivo-var-latin.woff2']) await copy(f);
 if (cfg.location && !cfg.location.plain) await copy('/img/dubai-satellite.webp'); // Visit Us map still (dark version only)
-if (cfg.builder) for (const b of BODY_STYLES) if (b.image) await copy(b.image); // builder body-style pictures
+if (cfg.builder) for (const b of BODY_STYLES) { const img = cfg.builder.bodyImages?.[b.id] ?? b.image; if (img) await copy(img); } // builder body-style pictures (brand's own when set)
 for (const svc of cfg.otherServices?.items || []) await copy(svc.image); // Explore other services
 await copy(cfg.seo.ogImage);
 for (const f of Object.values(cfg.brand.favicon ?? {})) await copy(f);

@@ -130,7 +130,13 @@ export const howItWorks = shared.howItWorks([
 ]);
 export const faq = shared.faq(packages);
 export const callback = shared.callback(packages);
-export const builder = shared.builder;
+// Builder cars: the silver studio lineup cut from its black background
+// (client, 2026-12-14; CONFIRM usage rights). Made for this dark page:
+// tyres and dark trim are see-through and show the page behind them.
+export const builder = {
+  ...shared.builder,
+  bodyImages: Object.fromEntries(['coupe', 'sedan', 'hatchback', 'suv', 'pickup'].map((id) => [id, `/brands/brand-one/body-${id}.webp`])),
+};
 export const location = shared.location(brand);
 export const otherServices = shared.otherServices;
 export const trustPill = shared.trustPill;

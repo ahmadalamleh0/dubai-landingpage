@@ -47,7 +47,9 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
 
   const pkg = packages.find((p) => p.id === selectedId) || null;
   const lowest = packages.reduce((a, b) => (b.price < a.price ? b : a));
-  const body = BODY_STYLES.find((b) => b.id === car.body) || BODY_STYLES[1];
+  // A brand can swap in its own car pictures (copy.bodyImages, by body id).
+  const bodies = BODY_STYLES.map((b) => ({ ...b, image: copy.bodyImages?.[b.id] ?? b.image }));
+  const body = bodies.find((b) => b.id === car.body) || bodies[1];
   const isOther = car.make === OTHER_MAKE;
   const models = MAKES[car.make] || [];
   const tintOption = copy.tint.options.find((o) => o.id === tint);
@@ -157,7 +159,7 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
           <p className={k.hint}>{copy.bodyHint}</p>
           <fieldset className={k.bodies}>
             <legend className="sr-only">{copy.bodyLegend}</legend>
-            {BODY_STYLES.map((b) => (
+            {bodies.map((b) => (
               <label key={b.id} className={k.body} data-selected={b.id === car.body || undefined}>
                 <input type="radio" className={k.hiddenInput} name="builder-body" value={b.id} checked={b.id === car.body} onChange={() => setCarField('body', b.id)} />
                 <Car body={b} className={k.bodyArt} />
