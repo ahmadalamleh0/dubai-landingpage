@@ -1,17 +1,18 @@
 import k from './blocks.module.css';
 
-// "PPF for Cars in Dubai": a short editorial introduction between the hero
-// and the package builder. What PPF is and why it's worth it are in
-// PpfEducation, below the builder. Copy: content.js `ppfIntro`.
+// "PPF for Cars in Dubai": a short, centred editorial introduction between
+// the hero and the package builder: eyebrow, heading, one main statement,
+// a short rule, then the supporting copy in a softer colour. What PPF is
+// and why it's worth it are in PpfEducation. Copy: content.js `ppfIntro`.
 export default function PpfIntro({ copy }) {
   return (
     <section id="ppf-dubai" className={k.intro} aria-labelledby="ppf-dubai-title">
-      <div className={k.introHead}>
-        <h2 id="ppf-dubai-title" className={k.blockTitle}>{copy.title}</h2>
-        <div className={k.introCopy}>
-          <p className={k.introLead}>{copy.lead}</p>
-          <p>{copy.body}</p>
-        </div>
+      <p className={k.introEyebrow}>{copy.eyebrow}</p>
+      <h2 id="ppf-dubai-title" className={k.introTitle}>{copy.title}</h2>
+      <p className={k.introLead}>{copy.lead}</p>
+      <span className={k.introRule} aria-hidden="true" />
+      <div className={k.introBody}>
+        {copy.body.map((p) => <p key={p}>{p}</p>)}
       </div>
     </section>
   );

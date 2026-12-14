@@ -224,9 +224,13 @@ export const trustPill = 'Trusted by thousands of customers around the world';
 // so the page doesn't say it twice.
 export function ppfIntro(brand) {
   return {
+    eyebrow: 'Paint Protection Film · Dubai',
     title: 'PPF for Cars in Dubai',
-    lead: `Protect your car’s original paint with professional paint protection film (PPF) from ${brand.name}, fitted at our studio in Al Quoz, Dubai.`,
-    body: 'Dubai’s intense sun, road debris, sand and everyday driving take a toll on a car’s exterior. PPF adds a transparent protective layer that helps defend against stone chips, minor scratches, surface abrasion and environmental contaminants.',
+    lead: `Protect your car’s original paint with professional Paint Protection Film (PPF) from ${brand.name.replace(/ /g, '\u00a0')}, fitted at our studio in Al Quoz, Dubai.`,
+    body: [
+      'Dubai’s intense sun, road debris, sand and everyday driving conditions can take a toll on your vehicle’s exterior.',
+      'PPF adds a transparent protective layer that helps defend against stone chips, minor scratches, surface abrasions and environmental contaminants.',
+    ],
   };
 }
 
