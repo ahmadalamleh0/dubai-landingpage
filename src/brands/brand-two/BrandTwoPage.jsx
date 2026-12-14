@@ -14,7 +14,7 @@ import Location from '../shared/Location.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav,
+  brand, builder, callback, ceramic, faq, footer, hero, howItWorks, location, nav,
   packages, packagesSection, paintLayers, portfolio, priceBadge, theme,
 } from './config.js';
 import k from '../shared/blocks.module.css';
@@ -102,10 +102,6 @@ export default function BrandTwoPage() {
             copy={builder}
             onBookCall={bookCall}
           />
-          <p className={s.call}>
-            {enquiry.callLabel}{' '}
-            <a href={brand.phoneHref} onClick={() => track('call_click', { location: 'enquire' })}>{brand.phoneDisplay}</a>
-          </p>
         </section>
 
         <section id="packages" className={s.packages} aria-labelledby="packages-title">

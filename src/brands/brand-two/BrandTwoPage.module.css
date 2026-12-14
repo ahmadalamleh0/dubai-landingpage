@@ -184,8 +184,6 @@
   padding: 0 var(--gutter) clamp(2rem, 4vw, 3rem);
   --bk-builder-top: calc(var(--head) + 1.5rem); --bk-builder-top-sm: calc(var(--head) + 0.5rem);
 }
-.call { max-width: var(--max); margin: 1.25rem auto 0; color: var(--ink-soft); font-size: 0.95rem; }
-.call a { color: var(--ink); font-weight: 700; text-underline-offset: 0.3em; }
 
 /* ---------- call-back: card on the deeper paper tone ---------- */
 .callbackWrap { background: var(--paper-deep); }

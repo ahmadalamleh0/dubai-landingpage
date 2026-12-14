@@ -138,7 +138,6 @@ export const enquiry = {
   sentTitle: 'One last step',
   sentBody: 'WhatsApp has opened with your enquiry. Press send and we’ll reply. If it didn’t open, use the button below.',
   sentCta: 'Open WhatsApp',
-  callLabel: 'Or call',
 };
 
 // "Build your package": Car → Film → Add-ons → Price (replaces the old
