@@ -247,14 +247,22 @@ export function ppfEducation(brand, photo) {
       'Modern films can also feature self-healing and hydrophobic properties. These help reduce the visibility of light surface marks and make regular vehicle maintenance easier.',
     ],
     photo,
-    why: {
-      title: 'Why Protect Your Paint?',
-      text: 'More than just maintaining appearances. Car paint protection helps preserve your vehicle’s finish against the demands of everyday driving in Dubai.',
+    // "What are you protecting your paint from?": the same section and
+    // wording as /quote/ (client, 2026-12-14; it replaced the brief's three
+    // numbered "Why protect your paint?" points). Icons by id, drawn in
+    // src/pages/quote/ExposureGuard.jsx. "Helps", never "prevents".
+    exposure: {
+      eyebrow: null,
+      title: 'What Are You Protecting Your Paint From?',
+      lead: 'Everyday exposure can take a toll on your vehicle’s finish. Paint protection film adds a protective layer between your paint and the elements.',
       items: [
-        { name: 'Paint Protection', text: 'Helps protect against stone chips, minor scratches, road debris and everyday surface abrasions.' },
-        { name: 'UV & Environmental Protection', text: 'Helps preserve the vehicle’s finish against sun exposure and environmental contaminants.' },
-        { name: 'Long-Term Paint Preservation', text: 'Helps maintain the original paint condition and overall appearance, supporting the vehicle’s long-term presentation.' },
+        { id: 'uv', label: 'UV & harsh sun', desc: 'A clear layer between strong Dubai sun and your original paint.' },
+        { id: 'rain', label: 'Rain & water spots', desc: 'A smooth surface that makes water marks easier to clean off.' },
+        { id: 'gravel', label: 'Gravel & stone chips', desc: 'Helps absorb impacts from road debris before they reach the paint.' },
+        { id: 'scratch', label: 'Light surface scratches', desc: 'Helps reduce the risk of light scratches from washing and daily use.' },
       ],
+      legendFilm: 'Protective film',
+      legendPaint: 'Your paint',
     },
     cta: {
       title: 'Ready to protect your vehicle?',

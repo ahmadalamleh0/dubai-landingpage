@@ -2,13 +2,15 @@ import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { enquiryText } from './BrandEnquiryForm.jsx';
+import ExposureGuard from '../../pages/quote/ExposureGuard.jsx';
 import { WhatsAppIcon } from './brandKit.jsx';
 import k from './blocks.module.css';
 
 // "Understanding PPF", straight after the package builder: what the film
-// is (copy beside a large photo), why it's worth it (three numbered
-// benefits), then a quiet WhatsApp prompt using the page's usual enquiry
-// message. Copy: content.js `ppfEducation`.
+// is (copy beside a large photo), what it protects against (the /quote/
+// threat grid, recoloured for the brand via .eduExposure), then a quiet
+// WhatsApp prompt using the page's usual enquiry message. Copy: content.js
+// `ppfEducation`.
 export default function PpfEducation({ brand, copy }) {
   const photo = IMG[copy.photo.image];
   return (
@@ -24,20 +26,8 @@ export default function PpfEducation({ brand, copy }) {
         </figure>
       </div>
 
-      <div className={k.eduWhy}>
-        <div className={k.eduWhyHead}>
-          <h3 className={k.eduH3}>{copy.why.title}</h3>
-          <p className={k.eduPara}>{copy.why.text}</p>
-        </div>
-        <ol className={k.eduList}>
-          {copy.why.items.map((it, i) => (
-            <li key={it.name} className={k.eduItem}>
-              <span className={k.eduNum} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h4 className={k.eduItemTitle}>{it.name}</h4>
-              <p>{it.text}</p>
-            </li>
-          ))}
-        </ol>
+      <div className={k.eduExposure}>
+        <ExposureGuard config={copy.exposure} />
       </div>
 
       <div className={k.eduCta}>
