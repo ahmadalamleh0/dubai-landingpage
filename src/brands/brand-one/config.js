@@ -85,11 +85,14 @@ export const seo = {
   themeColor: '#0a0a0a',
 };
 
+// Hero copy: client brief 2026-12-14. The eyebrow is the page H1.
 export const hero = {
-  h1: 'Paint protection film & wraps in Dubai', // the page H1 (small line)
-  title: 'Three packages. Every price on the page.',
+  h1: 'Paint protection film & wraps in Dubai',
+  title: 'Three packages. Everything you need to protect your paint.',
+  lead: 'Explore our clear PPF and vinyl wrap packages, with coverage options and pricing laid out upfront.',
   ceramicNote: 'Complimentary ceramic coating with every package.',
-  primaryCta: 'Get your price today',
+  heroCta: 'Explore packages', // hero button: scrolls to #packages
+  primaryCta: 'Get your price today', // dock
   whatsappCta: 'WhatsApp us',
   image: 'amgGt',
   imageAlt: 'Satin grey Mercedes-AMG GT 63 from the rear, under the studio strip lights',

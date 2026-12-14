@@ -92,15 +92,17 @@
    headline at the top over the lights, prices and buttons at the bottom. */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
-  min-height: 100svh; display: flex;
+  min-height: 100svh; display: flex; background: var(--bg);
 }
-.heroMedia { position: absolute; inset: 0; z-index: -2; }
-.heroImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; }
+/* Desktop: the photo starts a quarter in from the left, so the whole car
+   fits on the right and the copy has the dark studio on the left. */
+.heroMedia { position: absolute; inset: 0 0 0 25%; z-index: -2; }
+.heroImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
 .heroMedia::after {
   content: ''; position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgb(10 10 10 / 0.88) 0%, rgb(10 10 10 / 0.6) 30%, rgb(10 10 10 / 0) 58%),
-    linear-gradient(180deg, rgb(10 10 10 / 0.5) 0%, rgb(10 10 10 / 0) 22%, rgb(10 10 10 / 0) 78%, var(--bg) 100%);
+    linear-gradient(90deg, var(--bg) 0%, rgb(10 10 10 / 0.55) 12%, rgb(10 10 10 / 0) 30%),
+    linear-gradient(180deg, rgb(10 10 10 / 0.5) 0%, rgb(10 10 10 / 0) 22%, rgb(10 10 10 / 0) 80%, var(--bg) 100%);
 }
 .heroText {
   flex: 1; display: flex; flex-direction: column; align-items: flex-start;
@@ -110,18 +112,20 @@
 }
 .eyebrow { color: #c9c9c6; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; }
 .heroTitle {
-  margin-top: 1.1rem; max-width: 13ch; color: #fff;
-  font-weight: 800; font-size: clamp(2.4rem, 5vw, 4.3rem); line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance;
+  margin-top: 1.1rem; max-width: 12ch; color: #fff;
+  font-weight: 800; font-size: clamp(2.3rem, 3.7vw, 3.4rem); line-height: 1; letter-spacing: -0.04em; text-wrap: balance;
   text-shadow: 0 2px 24px rgb(0 0 0 / 0.75), 0 1px 3px rgb(0 0 0 / 0.5);
 }
-/* The note and buttons sit at the bottom of the photo. */
-.heroNote { margin-top: auto; padding-top: 2rem; display: flex; gap: 0.6rem; align-items: baseline; font-weight: 600; font-size: 0.95rem; color: #fff; }
+/* Description, note and buttons sit at the bottom of the photo. */
+.heroLead { margin-top: auto; padding-top: 2rem; max-width: 36ch; color: #e4e3df; font-size: 1.05rem; font-weight: 500; line-height: 1.55; }
+.heroNote { margin-top: 0.9rem; display: flex; gap: 0.6rem; align-items: baseline; font-weight: 600; font-size: 0.95rem; color: #fff; }
 .plus { color: var(--accent); font-weight: 800; }
 .actions { margin-top: clamp(1.5rem, 3vw, 2rem); display: flex; flex-wrap: wrap; gap: 0.6rem; text-shadow: none; }
 
 @media (max-width: 999px) {
   /* Phones/tablets: the headline over the lights, the car in the middle,
      the note and buttons on the dark fade at the bottom. */
+  .heroMedia { inset: 0; }
   .heroImg { object-position: 62% 50%; }
   .heroMedia::after {
     background: linear-gradient(180deg, rgb(10 10 10 / 0.6) 0%, rgb(10 10 10 / 0.25) 24%, rgb(10 10 10 / 0) 38%, rgb(10 10 10 / 0.35) 55%, rgb(10 10 10 / 0.88) 72%, var(--bg) 100%);
@@ -130,7 +134,8 @@
 }
 @media (max-width: 600px) {
   .eyebrow { font-size: 0.66rem; letter-spacing: 0.2em; }
-  .heroTitle { margin-top: 0.75rem; font-size: 2.35rem; }
+  .heroTitle { margin-top: 0.75rem; max-width: 15ch; font-size: 2rem; line-height: 1.02; }
+  .heroLead { font-size: 0.98rem; }
   .actions { flex-wrap: nowrap; width: 100%; }
   .actions > * { flex: 1; padding: 0 0.8rem; font-size: 0.68rem; letter-spacing: 0.16em; }
 }

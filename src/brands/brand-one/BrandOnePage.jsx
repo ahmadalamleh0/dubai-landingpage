@@ -93,8 +93,8 @@ export default function BrandOnePage() {
       </header>
 
       <main id="top">
-        {/* Hero: the photo fills the screen behind the copy. No prices here;
-            they start in the packages section. */}
+        {/* Hero: headline at the top over the studio wall, description,
+            offer and buttons at the bottom over the floor; the car between. */}
         <section className={s.hero} aria-labelledby="hero-title" ref={heroRef}>
           <div className={s.heroMedia}>
             <Picture {...IMG[hero.image]} priority className={s.heroImg} sizes="100vw" alt={hero.imageAlt} />
@@ -103,9 +103,10 @@ export default function BrandOnePage() {
             <TrustPill text={trustPill} className={s.trust} />
             <h1 id="hero-title" className={s.eyebrow}>{hero.h1}</h1>
             <p className={s.heroTitle}>{hero.title}</p>
+            <p className={s.heroLead}>{hero.lead}</p>
             <p className={s.heroNote}><span className={s.plus} aria-hidden="true">+</span>{hero.ceramicNote}</p>
             <div className={s.actions}>
-              <a href="#enquire" className={s.btn} onClick={(e) => toEnquiry(e, 'hero')}>{hero.primaryCta}</a>
+              <a href="#packages" className={s.btn} onClick={(e) => { e.preventDefault(); track('cta_click', { location: 'hero' }); scrollToId('packages'); }}>{hero.heroCta}</a>
               <WaLink className={s.btnGhost} location="hero"><WhatsAppIcon size={18} /><span>{hero.whatsappCta}</span></WaLink>
             </div>
           </div>
