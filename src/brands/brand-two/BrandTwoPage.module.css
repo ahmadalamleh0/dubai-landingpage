@@ -91,7 +91,6 @@
   text-shadow: 0 2px 24px rgb(0 0 0 / 0.7), 0 1px 3px rgb(0 0 0 / 0.45);
 }
 .heroLead { margin-top: 1.25rem; max-width: 36ch; color: rgb(255 255 255 / 0.84); font-size: 1.1rem; font-weight: 500; line-height: 1.55; text-wrap: pretty; }
-.heroOffer { margin-top: 0.6rem; color: var(--accent-soft); font-size: 0.98rem; font-weight: 600; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; text-shadow: none; }
 .hero .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .hero .btn:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
@@ -116,7 +115,6 @@
   }
   .heroTitle { margin-top: 0.8rem; max-width: 14ch; font-size: clamp(2rem, 8.4vw, 2.7rem); }
   .heroLead { margin-top: 0.9rem; font-size: 1rem; }
-  .heroOffer { font-size: 0.92rem; }
   /* Both buttons on one row at the bottom. */
   .actions { flex-wrap: nowrap; gap: 0.5rem; width: min(100%, 26rem); }
   .hero .actions .btn, .hero .actions .btnLine { flex: 1 1 auto; min-height: 3rem; padding: 0 0.9rem; font-size: 0.86rem; white-space: nowrap; }
@@ -208,4 +206,4 @@ footer .mark { border-color: var(--accent-soft); background: radial-gradient(cir
 /* Trust pill above the hero copy. */
 /* Hero trust pill: pushed to the bottom with the buttons, right above them. */
 .trust { margin-top: auto; margin-bottom: 0.9rem; }
-.heroOffer { margin-bottom: 2rem; }
+.heroLead { margin-bottom: 2rem; }

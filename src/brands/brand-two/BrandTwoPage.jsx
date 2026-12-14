@@ -89,7 +89,6 @@ export default function BrandTwoPage() {
             <h1 id="hero-title" className={s.kicker}>{hero.h1}</h1>
             <p className={s.heroTitle}>{hero.title}</p>
             <p className={s.heroLead}>{hero.lead.replace('{from}', priceText(lowest).replace(/ /g, '\u00a0'))}</p>
-            <p className={s.heroOffer}>{hero.offer}</p>
             {/* Trust pill sits just above the buttons (client, 2026-12-14). */}
             <TrustPill text={trustPill} className={s.trust} />
             <div className={s.actions}>

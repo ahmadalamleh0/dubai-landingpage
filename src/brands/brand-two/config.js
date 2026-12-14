@@ -93,7 +93,6 @@ export const hero = {
   title: 'Keep your paint flawless. Make your car yours.',
   // {from} is replaced with the lowest package price (e.g. AED 6,500 + VAT).
   lead: 'Clear PPF, colour PPF and premium vinyl wraps. Packages starting from {from}.',
-  offer: 'Complimentary ceramic coating with every package.',
   heroCta: 'Get your price today', // hero button; header and dock keep primaryCta
   primaryCta: 'Enquire now',
   whatsappCta: 'WhatsApp us',
