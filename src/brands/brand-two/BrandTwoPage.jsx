@@ -3,7 +3,7 @@ import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { enquiryText } from '../shared/BrandEnquiryForm.jsx';
-import { TrustPill, WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock } from '../shared/brandKit.jsx';
+import { PhoneIcon, TrustPill, WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock } from '../shared/brandKit.jsx';
 import { CURRENCY, PRICE_NOTE, formatPrice, priceText } from '../shared/services.js';
 import PackageBuilder from '../shared/PackageBuilder.jsx';
 import PaintLayers from '../shared/PaintLayers.jsx';
@@ -72,7 +72,7 @@ export default function BrandTwoPage() {
           <Wordmark brand={brand} className={s.wordmark} markClassName={s.mark} nameClassName={s.wordmarkName} />
         </a>
         <div className={s.headerEnd}>
-          <a className={s.headerPhone} href={brand.phoneHref} onClick={() => track('call_click', { location: 'header' })}>{brand.phoneDisplay}</a>
+          <a className={s.headerPhone} href={brand.phoneHref} aria-label={`Call ${brand.phoneDisplay}`} onClick={() => track('call_click', { location: 'header' })}><PhoneIcon size={18} /></a>
           <WaLink className={s.headerWa} location="header"><WhatsAppIcon size={20} /><span className="sr-only">WhatsApp</span></WaLink>
           <a href="#enquire" className={s.headerCta} onClick={(e) => toEnquiry(e, 'header')}>{hero.primaryCta}</a>
         </div>
