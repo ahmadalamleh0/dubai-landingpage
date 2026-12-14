@@ -19,7 +19,7 @@ import PhotoCarousel from '../shared/PhotoCarousel.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, ceramic, faq, footer, hero, howItWorks, location, nav, offerBar, otherServices, ppfIntro, ppfEducation, trustPill,
+  brand, builder, callback, faq, footer, hero, howItWorks, location, nav, offerBar, otherServices, ppfIntro, ppfEducation, trustPill,
   packages, packagesSection, paintLayers, portfolio, priceBadge, theme,
 } from './config.js';
 import k from '../shared/blocks.module.css';
@@ -150,17 +150,6 @@ export default function BrandTwoPage() {
               </li>
             ))}
           </ul>
-        </section>
-
-        <section id="ceramic" className={s.ceramic} aria-labelledby="ceramic-title">
-          <div className={s.ceramicText}>
-            <p className={s.kicker}>{ceramic.kicker}</p>
-            <h2 id="ceramic-title" className={s.ceramicTitle}>{ceramic.title}</h2>
-            <p className={s.ceramicLead}>{ceramic.lead}</p>
-          </div>
-          <div className={s.ceramicMedia}>
-            <Picture {...IMG[ceramic.image]} className={s.cover} sizes="(min-width: 900px) 40vw, 100vw" alt={ceramic.imageAlt} />
-          </div>
         </section>
 
         <PaintLayers copy={paintLayers} />

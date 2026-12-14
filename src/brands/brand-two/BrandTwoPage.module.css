@@ -148,22 +148,6 @@
   .pkgMedia { aspect-ratio: 4 / 3; }
 }
 
-/* ---------- ceramic: green band ---------- */
-.ceramic {
-  margin-top: clamp(4.5rem, 9vw, 7.5rem); background: var(--accent); color: var(--paper);
-  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: stretch;
-}
-.ceramicText { align-self: center; padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 5vw, 4rem) clamp(3.5rem, 7vw, 6rem) var(--wrap); }
-.ceramic .kicker { color: var(--accent-soft); }
-.ceramicTitle { margin-top: 0.9rem; font-weight: 500; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: -0.035em; max-width: 14ch; }
-.ceramicLead { margin-top: 1.1rem; max-width: 40ch; color: rgb(242 237 228 / 0.78); }
-.ceramicMedia { position: relative; min-height: 24rem; }
-@media (max-width: 899px) {
-  .ceramic { grid-template-columns: 1fr; }
-  .ceramicText { padding: 3.5rem var(--gutter); }
-  .ceramicMedia { min-height: 0; aspect-ratio: 4 / 3; }
-}
-
 /* ---------- portfolio: photo carousel (shared/PhotoCarousel.jsx) ---------- */
 .portfolio { max-width: var(--max); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7.5rem) var(--gutter) clamp(4.5rem, 9vw, 7.5rem); }
 

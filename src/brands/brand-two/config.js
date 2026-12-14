@@ -104,14 +104,6 @@ export const packagesSection = {
   cta: 'Enquire about', // + package name
 };
 
-export const ceramic = {
-  kicker: 'With every package',
-  title: 'Complimentary ceramic coating.',
-  lead: 'Whichever package you choose, Clear PPF, Colour PPF or Vinyl Wrap, the ceramic coating is included in the price.',
-  image: 'mclarenWheel',
-  imageAlt: 'Satin black McLaren wheel and orange brake caliper',
-};
-
 export const portfolio = {
   label: 'Portfolio', // not shown; the section is photos only
   items: [
@@ -174,4 +166,5 @@ export const nav = [
 export const footer = shared.footer({
   description: 'Paint protection film and vinyl wraps for cars in Dubai. Clear or colour PPF, or a full wrap, fitted at our Al Quoz studio and finished with complimentary ceramic coating.',
   workHref: '#portfolio',
+  ceramicHref: '#packages', // no ceramic section on this page (removed 2026-12-14)
 });

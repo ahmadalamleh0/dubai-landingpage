@@ -129,8 +129,9 @@ export function location(brand) {
 // Footer. Every link goes to a section on the page or a real contact
 // channel. Left out until they exist: About Us, Window Tinting (neither
 // brand sells it), the brand's own social accounts, Privacy and Terms pages.
-// workHref: the brand's photo section (#work / #portfolio).
-export function footer({ description, workHref }) {
+// workHref: the brand's photo section (#work / #portfolio). ceramicHref:
+// where the ceramic link goes (Brand Two has no ceramic section).
+export function footer({ description, workHref, ceramicHref = '#ceramic' }) {
   return {
     description,
     columns: [
@@ -143,7 +144,7 @@ export function footer({ description, workHref }) {
       { title: 'Services', links: [
         { label: 'Paint Protection Film', href: '#packages' },
         { label: 'Car Wrapping', href: '#packages' },
-        { label: 'Ceramic Coating', href: '#ceramic' },
+        { label: 'Ceramic Coating', href: ceramicHref },
       ] },
       { title: 'Explore', links: [
         { label: 'Our work', href: workHref },
