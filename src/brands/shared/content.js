@@ -13,7 +13,6 @@
 //   prices, complimentary coating    each brand's config.js
 // Not stated anywhere (no figures given): install times, deposits.
 import { AREAS, CONTACT, OTHER_SERVICES, SERVICES_SITE, STUDIO } from '../../shared/studio.js';
-import { COMPLIMENTARY, priceText } from './services.js';
 
 export const WARRANTY_YEARS = 12; // CONFIRM (see above)
 
@@ -218,12 +217,9 @@ export const otherServices = {
 export const trustPill = 'Trusted by thousands of customers around the world';
 
 // "PPF for Cars in Dubai": SEO introduction between the hero and the
-// builder (client brief, 2026-12-14). Facts only from this file and the
-// brand's packages: prices, complimentary coating, the 12-year warranty on
-// Clear and Colour PPF (CONFIRM, as in the FAQ). Coverage isn't confirmed
-// for the brands, so it isn't described.
-export function ppfIntro(brand, packages) {
-  const [clear, colour, wrap] = ['clear-ppf', 'colour-ppf', 'vinyl-wrap'].map((id) => packages.find((p) => p.id === id));
+// builder (client brief, 2026-12-14). General PPF copy only: the packages
+// box (prices, warranty) was taken out at the client's request the same day.
+export function ppfIntro(brand) {
   return {
     title: 'PPF for Cars in Dubai',
     lead: `Protect your car’s original paint with professional paint protection film (PPF) from ${brand.name}, fitted at our studio in Al Quoz, Dubai.`,
@@ -242,12 +238,6 @@ export function ppfIntro(brand, packages) {
         { icon: 'sun', name: 'UV and environmental protection', text: 'Helps preserve the finish against sun exposure and environmental contaminants.' },
         { icon: 'drop', name: 'Long-term paint preservation', text: 'Vehicle paint protection that helps keep the original paint and overall appearance in condition.' },
       ],
-    },
-    offer: {
-      title: `${brand.name} PPF packages`,
-      text: `Car PPF in Dubai at a fixed price, shown on this page. ${clear.name} and ${colour.name} come with a ${WARRANTY_YEARS}-year warranty, and every package, ${wrap.name} included, comes with ${COMPLIMENTARY.toLowerCase()}.`,
-      items: [clear, colour, wrap].map((p) => ({ id: p.id, name: p.name, price: priceText(p) })),
-      cta: 'Build your package',
     },
   };
 }

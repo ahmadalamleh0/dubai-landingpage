@@ -96,7 +96,7 @@ export default function BrandTwoPage() {
           </div>
         </section>
 
-        <PpfIntro copy={ppfIntro} buildId="enquire" />
+        <PpfIntro copy={ppfIntro} />
 
         <section id="enquire" className={s.enquire} aria-label={builder.title} ref={enquiryRef}>
           <PackageBuilder

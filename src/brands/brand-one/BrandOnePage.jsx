@@ -107,7 +107,7 @@ export default function BrandOnePage() {
           </div>
         </section>
 
-        <PpfIntro copy={ppfIntro} buildId="build" />
+        <PpfIntro copy={ppfIntro} />
 
         {/* Package builder, straight after the hero (client, 2026-12-14). */}
         <section id="build" className={s.build} aria-label={builder.title} ref={buildRef}>

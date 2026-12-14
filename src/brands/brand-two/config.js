@@ -161,7 +161,7 @@ export const callback = shared.callback(packages);
 export const location = { ...shared.location(brand), plain: true };
 export const otherServices = shared.otherServices;
 export const trustPill = shared.trustPill;
-export const ppfIntro = shared.ppfIntro(brand, packages);
+export const ppfIntro = shared.ppfIntro(brand);
 
 export const nav = [
   { label: 'Packages', href: '#packages' },

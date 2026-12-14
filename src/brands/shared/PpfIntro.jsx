@@ -1,10 +1,7 @@
-import { track } from '../../shared/tracking.js';
-import { scrollToId } from './brandKit.jsx';
 import k from './blocks.module.css';
 
 // "PPF for Cars in Dubai": an editorial introduction between the hero and
 // the package builder (H2, H3 subsections). Copy: content.js `ppfIntro`.
-// buildId: the builder section's id on this page.
 const ICONS = {
   shield: <path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z" />,
   sun: (
@@ -16,13 +13,7 @@ const ICONS = {
   drop: <path d="M12 3.5c3.3 4 6 7.2 6 10.3a6 6 0 0 1-12 0c0-3.1 2.7-6.3 6-10.3z" />,
 };
 
-export default function PpfIntro({ copy, buildId }) {
-  const toBuild = (e) => {
-    e.preventDefault();
-    track('cta_click', { location: 'ppf_intro' });
-    scrollToId(buildId);
-  };
-
+export default function PpfIntro({ copy }) {
   return (
     <section id="ppf-dubai" className={k.intro} aria-labelledby="ppf-dubai-title">
       <div className={k.introHead}>
@@ -49,19 +40,6 @@ export default function PpfIntro({ copy, buildId }) {
             ))}
           </ul>
         </div>
-      </div>
-
-      <div className={k.introOffer}>
-        <div className={k.introOfferText}>
-          <h3 className={k.introH3}>{copy.offer.title}</h3>
-          <p>{copy.offer.text}</p>
-        </div>
-        <ul className={k.introPrices}>
-          {copy.offer.items.map((p) => (
-            <li key={p.id}><span>{p.name}</span><span className={k.introPrice}>{p.price}</span></li>
-          ))}
-        </ul>
-        <a href={`#${buildId}`} className={k.introCta} onClick={toBuild}>{copy.offer.cta} <span aria-hidden="true">↓</span></a>
       </div>
     </section>
   );
