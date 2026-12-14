@@ -12,10 +12,11 @@ import CallbackForm from '../shared/CallbackForm.jsx';
 import Location from '../shared/Location.jsx';
 import OtherServices from '../shared/OtherServices.jsx';
 import PpfIntro from '../shared/PpfIntro.jsx';
+import PpfEducation from '../shared/PpfEducation.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, otherServices, ppfIntro, packages, trustPill, packagesSection, theme, work,
+  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, otherServices, ppfIntro, ppfEducation, packages, trustPill, packagesSection, theme, work,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
@@ -113,6 +114,8 @@ export default function BrandOnePage() {
         <section id="build" className={s.build} aria-label={builder.title} ref={buildRef}>
           <PackageBuilder brand={brand} packages={packages} selectedId={pkgId} onSelect={setPkgId} copy={builder} onBookCall={bookCall} />
         </section>
+
+        <PpfEducation brand={brand} copy={ppfEducation} />
 
         <section id="packages" className={s.packages} aria-labelledby="packages-title">
           <div className={s.head}>

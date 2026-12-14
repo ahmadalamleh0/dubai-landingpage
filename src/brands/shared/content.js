@@ -217,27 +217,44 @@ export const otherServices = {
 export const trustPill = 'Trusted by thousands of customers around the world';
 
 // "PPF for Cars in Dubai": SEO introduction between the hero and the
-// builder (client brief, 2026-12-14). General PPF copy only: the packages
-// box (prices, warranty) was taken out at the client's request the same day.
+// builder (client brief, 2026-12-14). Heading and opening copy only: the
+// packages box was taken out at the client's request, and "What is PPF" /
+// "Why PPF" moved to the education section below the builder (ppfEducation)
+// so the page doesn't say it twice.
 export function ppfIntro(brand) {
   return {
     title: 'PPF for Cars in Dubai',
     lead: `Protect your car’s original paint with professional paint protection film (PPF) from ${brand.name}, fitted at our studio in Al Quoz, Dubai.`,
     body: 'Dubai’s intense sun, road debris, sand and everyday driving take a toll on a car’s exterior. PPF adds a transparent protective layer that helps defend against stone chips, minor scratches, surface abrasion and environmental contaminants.',
-    what: {
-      title: 'What is paint protection film?',
-      paras: [
-        'Paint protection film is a transparent layer applied to your car’s painted surfaces. It helps absorb minor impacts and protects the original paint while keeping the car looking as it should.',
-        'Modern films can also be self-healing and hydrophobic, which helps light surface marks fade from view and makes regular washing easier.',
+  };
+}
+
+// "Understanding PPF": education section straight after the builder (client
+// brief, 2026-12-14; wording from the brief, the business name swapped for
+// the brand's). No performance figures or guarantees. photo: a key from
+// src/shared/images.js cleared in docs/brand-image-inventory.md.
+export function ppfEducation(brand, photo) {
+  return {
+    eyebrow: 'Understanding PPF',
+    title: 'What Is Paint Protection Film?',
+    paras: [
+      'Paint protection film (PPF) is a transparent protective layer applied to your vehicle’s painted surfaces. It helps absorb minor impacts, protecting the original paint from everyday road debris, stone chips and minor abrasions while preserving the vehicle’s finish.',
+      'Modern films can also feature self-healing and hydrophobic properties. These help reduce the visibility of light surface marks and make regular vehicle maintenance easier.',
+    ],
+    photo,
+    why: {
+      title: 'Why Protect Your Paint?',
+      text: 'More than just maintaining appearances. Car paint protection helps preserve your vehicle’s finish against the demands of everyday driving in Dubai.',
+      items: [
+        { name: 'Paint Protection', text: 'Helps protect against stone chips, minor scratches, road debris and everyday surface abrasions.' },
+        { name: 'UV & Environmental Protection', text: 'Helps preserve the vehicle’s finish against sun exposure and environmental contaminants.' },
+        { name: 'Long-Term Paint Preservation', text: 'Helps maintain the original paint condition and overall appearance, supporting the vehicle’s long-term presentation.' },
       ],
     },
-    why: {
-      title: 'Why choose PPF?',
-      items: [
-        { icon: 'shield', name: 'Paint protection', text: 'Helps protect against stone chips, minor scratches and road debris.' },
-        { icon: 'sun', name: 'UV and environmental protection', text: 'Helps preserve the finish against sun exposure and environmental contaminants.' },
-        { icon: 'drop', name: 'Long-term paint preservation', text: 'Vehicle paint protection that helps keep the original paint and overall appearance in condition.' },
-      ],
+    cta: {
+      title: 'Ready to protect your vehicle?',
+      text: `Explore your PPF options in Dubai with ${brand.name}. Message us and we’ll talk you through vehicle paint protection for your car.`,
+      button: 'Ask on WhatsApp',
     },
   };
 }

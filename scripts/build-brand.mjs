@@ -63,6 +63,7 @@ const imageKeys = new Set([
   ...cfg.packages.map((p) => p.image),
   cfg.ceramic?.image,
   cfg.feature?.image,
+  cfg.ppfEducation?.photo?.image,
   ...(cfg.work?.items ?? []).map((w) => w.image),
   ...(cfg.portfolio?.items ?? []).map((w) => w.image),
   ...(cfg.howItWorks?.items ?? []).map((w) => w.image),
