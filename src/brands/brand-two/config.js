@@ -103,8 +103,6 @@ export const hero = {
 export const packagesSection = {
   kicker: 'The packages',
   title: 'Choose the finish. Ceramic coating is on us.',
-  includesLabel: 'Includes',
-  cta: 'Enquire about', // + package name
 };
 
 export const portfolio = {

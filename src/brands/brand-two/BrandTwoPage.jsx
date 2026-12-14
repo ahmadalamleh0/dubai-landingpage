@@ -60,11 +60,6 @@ export default function BrandTwoPage() {
     track('cta_click', { location });
     scrollToId('enquire');
   };
-  const choose = (id, location) => {
-    setPkgId(id);
-    track('package_select', { package: id, location });
-    scrollToId('enquire');
-  };
 
   return (
     <div className={s.page} style={themeStyle(theme)}>
@@ -142,14 +137,6 @@ export default function BrandTwoPage() {
                   </span>
                 </div>
                 <p className={s.pkgSummary}>{p.summary}</p>
-                <div className={s.pkgIncludes}>
-                  <p className={s.smallLabel}>{packagesSection.includesLabel}</p>
-                  <ul>{p.includes.map((x) => <li key={x}>{x}</li>)}</ul>
-                </div>
-                <button type="button" className={s.pkgCta} onClick={() => choose(p.id, 'package')}>
-                  {packagesSection.cta} {p.name}
-                  <span aria-hidden="true" className={s.arrow}>→</span>
-                </button>
               </li>
             ))}
           </ul>

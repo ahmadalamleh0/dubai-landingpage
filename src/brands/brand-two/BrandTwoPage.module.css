@@ -140,22 +140,8 @@
 .num { font-family: 'Bebas Neue', 'Manrope', sans-serif; font-size: clamp(4.2rem, 6.6vw, 5.4rem); letter-spacing: 0; color: var(--ink); }
 .vat { grid-column: 2; margin-top: 0.35rem; color: var(--ink-soft); font-size: 0.85rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; }
 .burst { flex: none; }
-/* Grows so the Includes rows and links line up across the three columns. */
+/* Package summary (no Includes list or link under it since 2026-12-14). */
 .pkgSummary { flex: 1; margin-top: 0.8rem; color: var(--ink-soft); font-size: 0.98rem; }
-.pkgIncludes { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
-.smallLabel { color: var(--ink-soft); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
-.pkgIncludes li { margin-top: 0.4rem; display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
-.pkgIncludes li::before { content: ''; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); }
-.pkgCta {
-  margin-top: 0; padding: 1.5rem 0 0; align-self: flex-start;
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  background: none; border: 0; font-weight: 600; font-size: 0.95rem; color: var(--ink);
-  text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.45em; text-decoration-thickness: 1px;
-  transition: text-decoration-color 0.2s ease, color 0.2s ease;
-}
-.pkgCta:hover { color: var(--accent); text-decoration-color: var(--accent); }
-.arrow { transition: transform 0.2s ease; }
-.pkgCta:hover .arrow { transform: translateX(3px); }
 @media (max-width: 899px) {
   .pkgGrid { grid-template-columns: 1fr; gap: 3rem; max-width: 34rem; }
   .pkgMedia { aspect-ratio: 4 / 3; }
