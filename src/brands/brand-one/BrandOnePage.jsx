@@ -3,7 +3,7 @@ import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import BrandEnquiryForm, { enquiryText } from '../shared/BrandEnquiryForm.jsx';
-import { TrustPill, WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock } from '../shared/brandKit.jsx';
+import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock } from '../shared/brandKit.jsx';
 import { CURRENCY, PRICE_NOTE, formatPrice } from '../shared/services.js';
 import HowItWorks from '../shared/HowItWorks.jsx';
 import Faq from '../shared/Faq.jsx';
@@ -15,12 +15,11 @@ import BrandIntro from '../shared/BrandIntro.jsx';
 import FeatureRow from '../shared/FeatureRow.jsx';
 import PpfIntro from '../shared/PpfIntro.jsx';
 import PpfEducation from '../shared/PpfEducation.jsx';
-import OfferBar from '../shared/OfferBar.jsx';
 import PhotoCarousel from '../shared/PhotoCarousel.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, offerBar, brandIntro, features, otherServices, ppfIntro, ppfEducation, packages, trustPill, packagesSection, theme, work,
+  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfIntro, ppfEducation, packages, packagesSection, theme, work,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
@@ -77,7 +76,6 @@ export default function BrandOnePage() {
 
   return (
     <div className={s.page} style={themeStyle(theme)}>
-      <OfferBar copy={offerBar} />
       <header className={s.header}>
         <a href="#top" className={s.logoLink} aria-label={`${brand.name}, back to top`}>
           <Wordmark brand={brand} className={s.wordmark} markClassName={s.mark} nameClassName={s.wordmarkName} />
@@ -102,7 +100,6 @@ export default function BrandOnePage() {
             <Picture {...IMG[hero.image]} priority className={s.heroImg} sizes="100vw" alt={hero.imageAlt} />
           </div>
           <div className={s.heroText}>
-            <TrustPill text={trustPill} className={s.trust} />
             <h1 id="hero-title" className={s.eyebrow}>{hero.h1}</h1>
             <p className={s.heroTitle}>{hero.title}</p>
             <p className={s.heroLead}>{hero.lead}</p>

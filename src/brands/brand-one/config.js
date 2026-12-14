@@ -142,8 +142,6 @@ export const builder = {
 };
 export const location = shared.location(brand);
 export const otherServices = shared.otherServices;
-export const trustPill = shared.trustPill;
-export const offerBar = shared.offerBar;
 export const brandIntro = shared.brandIntro(brand);
 export const features = shared.features;
 export const ppfIntro = shared.ppfIntro(brand);

@@ -9,7 +9,7 @@
   --max: 1240px;
   --wrap: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
   --focus: var(--accent);
-  --offer-h: 2rem; /* moving offer strip above the header (shared/OfferBar.jsx) */
+  --offer-h: 0rem; /* no offer strip on this page (removed 2026-12-14); the offsets below keep the hook */
   min-height: 100vh; background: var(--bg); color: var(--text);
   font-family: 'Manrope', system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6;
   /* shared sections (shared/blocks.module.css) */
@@ -107,7 +107,7 @@
 .heroText {
   flex: 1; display: flex; flex-direction: column; align-items: flex-start;
   width: min(100%, calc(var(--wrap) + 34rem));
-  padding: calc(7rem + var(--offer-h)) var(--gutter) clamp(2.5rem, 5vw, 4rem) var(--wrap);
+  padding: calc(6.25rem + var(--offer-h)) var(--gutter) clamp(2.5rem, 5vw, 4rem) var(--wrap);
   text-shadow: 0 1px 14px rgb(0 0 0 / 0.55);
 }
 .eyebrow { color: #c9c9c6; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; }
@@ -117,25 +117,27 @@
   text-shadow: 0 2px 24px rgb(0 0 0 / 0.75), 0 1px 3px rgb(0 0 0 / 0.5);
 }
 /* Description, note and buttons sit at the bottom of the photo. */
-.heroLead { margin-top: auto; padding-top: 2rem; max-width: 36ch; color: #e4e3df; font-size: 1.05rem; font-weight: 500; line-height: 1.55; }
-.heroNote { margin-top: 0.9rem; display: flex; gap: 0.6rem; align-items: baseline; font-weight: 600; font-size: 0.95rem; color: #fff; }
+.heroLead { margin-top: clamp(1.1rem, 2vw, 1.5rem); max-width: 36ch; color: #e4e3df; font-size: 1.05rem; font-weight: 500; line-height: 1.55; }
+/* The offer and buttons sit at the bottom, below the car. */
+.heroNote { margin-top: auto; padding-top: 2rem; display: flex; gap: 0.6rem; align-items: baseline; font-weight: 600; font-size: 0.95rem; color: #fff; }
 .plus { color: var(--accent); font-weight: 800; }
 .actions { margin-top: clamp(1.5rem, 3vw, 2rem); display: flex; flex-wrap: wrap; gap: 0.6rem; text-shadow: none; }
 
 @media (max-width: 999px) {
-  /* Phones/tablets: the headline over the lights, the car in the middle,
-     the note and buttons on the dark fade at the bottom. */
+  /* Phones/tablets: the headline and description on a dark fade over the
+     studio wall, the car in the middle, the offer and buttons on the dark
+     fade at the bottom. */
   .heroMedia { inset: 0; }
   .heroImg { object-position: 62% 50%; }
   .heroMedia::after {
-    background: linear-gradient(180deg, rgb(10 10 10 / 0.6) 0%, rgb(10 10 10 / 0.25) 24%, rgb(10 10 10 / 0) 38%, rgb(10 10 10 / 0.35) 55%, rgb(10 10 10 / 0.88) 72%, var(--bg) 100%);
+    background: linear-gradient(180deg, rgb(10 10 10 / 0.86) 0%, rgb(10 10 10 / 0.72) 26%, rgb(10 10 10 / 0.3) 36%, rgb(10 10 10 / 0) 44%, rgb(10 10 10 / 0.35) 55%, rgb(10 10 10 / 0.88) 72%, var(--bg) 100%);
   }
-  .heroText { width: 100%; padding: calc(6rem + var(--offer-h)) var(--gutter) 2.25rem; }
+  .heroText { width: 100%; padding: calc(5.4rem + var(--offer-h)) var(--gutter) 2.25rem; }
 }
 @media (max-width: 600px) {
   .eyebrow { font-size: 0.66rem; letter-spacing: 0.2em; }
-  .heroTitle { margin-top: 0.75rem; max-width: 15ch; font-size: 2rem; line-height: 1.02; }
-  .heroLead { font-size: 0.98rem; }
+  .heroTitle { margin-top: 0.75rem; max-width: 15ch; font-size: 1.8rem; line-height: 1.05; }
+  .heroLead { margin-top: 0.8rem; max-width: 34ch; font-size: 0.95rem; }
   .actions { flex-wrap: nowrap; width: 100%; }
   .actions > * { flex: 1; padding: 0 0.8rem; font-size: 0.68rem; letter-spacing: 0.16em; }
 }
@@ -268,4 +270,3 @@
 }
 
 /* Trust pill above the hero copy. */
-.trust { margin-bottom: 1.25rem; }
