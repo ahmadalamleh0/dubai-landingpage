@@ -273,3 +273,6 @@
   .dockWa { display: grid; place-items: center; width: 3.25rem; border: 1px solid var(--line); border-radius: 50%; color: #25d366; }
   .dockHidden { transform: translateY(150%); opacity: 0; }
 }
+
+/* Trust pill above the hero copy. */
+.trust { margin-bottom: 1.25rem; }

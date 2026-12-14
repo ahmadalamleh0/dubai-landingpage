@@ -160,6 +160,7 @@ export const callback = shared.callback(packages);
 // plain: on the page background with a road map (client, 2026-12-14).
 export const location = { ...shared.location(brand), plain: true };
 export const otherServices = shared.otherServices;
+export const trustPill = shared.trustPill;
 
 export const nav = [
   { label: 'Packages', href: '#packages' },

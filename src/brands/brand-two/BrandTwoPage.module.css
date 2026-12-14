@@ -216,3 +216,6 @@ footer .mark { border-color: var(--accent-soft); background: radial-gradient(cir
   .dockWa { display: grid; place-items: center; width: 3.15rem; border-radius: 50%; border: 1px solid var(--rule); color: #1a9e52; }
   .dockHidden { transform: translateY(150%); opacity: 0; }
 }
+
+/* Trust pill above the hero copy. */
+.trust { margin-bottom: 1.25rem; }

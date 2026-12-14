@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import k from './blocks.module.css';
 
 // Small pieces both brand pages use. Each page styles them with its own
 // CSS module, so the two brands still look nothing alike.
@@ -70,4 +71,15 @@ export function useDock(heroRef, ...formRefs) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return heroOn || formsOn.size > 0;
+}
+
+// Hero trust pill: five stars and a line (client wording, 2026-12-14; it
+// rests on Wraptors' 1,000+ client reviews worldwide, see /quote/).
+export function TrustPill({ text, className = '' }) {
+  return (
+    <p className={`${k.trustPill} ${className}`}>
+      <span className={k.trustStars} aria-hidden="true">★★★★★</span>
+      <span>{text}</span>
+    </p>
+  );
 }

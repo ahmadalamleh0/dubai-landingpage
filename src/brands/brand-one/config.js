@@ -133,6 +133,7 @@ export const callback = shared.callback(packages);
 export const builder = shared.builder;
 export const location = shared.location(brand);
 export const otherServices = shared.otherServices;
+export const trustPill = shared.trustPill;
 
 export const enquiry = {
   kicker: 'Enquire',

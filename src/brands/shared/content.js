@@ -212,3 +212,6 @@ export const otherServices = {
   linkBase: SERVICES_SITE,
   items: OTHER_SERVICES.map((svc) => ({ ...svc, image: `/brands/shared/svc-${svc.id}-480.webp` })),
 };
+
+// Hero trust pill (client wording, 2026-12-14).
+export const trustPill = 'Trusted by thousands of customers around the world';

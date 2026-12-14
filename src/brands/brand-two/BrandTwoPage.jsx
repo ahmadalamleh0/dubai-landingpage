@@ -3,7 +3,7 @@ import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { enquiryText } from '../shared/BrandEnquiryForm.jsx';
-import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock } from '../shared/brandKit.jsx';
+import { TrustPill, WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock } from '../shared/brandKit.jsx';
 import { CURRENCY, PRICE_NOTE, formatPrice, priceText } from '../shared/services.js';
 import PackageBuilder from '../shared/PackageBuilder.jsx';
 import PaintLayers from '../shared/PaintLayers.jsx';
@@ -15,7 +15,7 @@ import OtherServices from '../shared/OtherServices.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, ceramic, faq, footer, hero, howItWorks, location, nav, otherServices,
+  brand, builder, callback, ceramic, faq, footer, hero, howItWorks, location, nav, otherServices, trustPill,
   packages, packagesSection, paintLayers, portfolio, priceBadge, theme,
 } from './config.js';
 import k from '../shared/blocks.module.css';
@@ -81,6 +81,7 @@ export default function BrandTwoPage() {
       <main id="top">
         <section className={s.hero} aria-labelledby="hero-title" ref={heroRef}>
           <div className={s.heroText}>
+            <TrustPill text={trustPill} className={s.trust} />
             <h1 id="hero-title" className={s.kicker}>{hero.h1}</h1>
             <p className={s.heroTitle}>{hero.title}</p>
             <p className={s.heroLead}>{hero.lead.replace('{from}', priceText(lowest))}</p>
