@@ -73,14 +73,13 @@
 .headerWa { display: none; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #25d366; color: #fff; }
 .headerCta { min-height: 2.2rem; padding: 0 1.1rem; font-size: 0.8rem; }
 
-/* ---------- hero: copy left, photo right ----------
-   The copy sits in the dark space beside the car, never over it (client,
-   2026-12-14). Desktop: the photo fills the right side and fades into the
-   night background on its left edge; the copy is centred in the left
-   column. Phones: the copy on the dark top, the car below it. */
+/* ---------- hero: full photo, copy on the left ----------
+   The photo fills the whole hero (client, 2026-12-14). Copy at the top in
+   a narrow column, the two buttons at the bottom; a dark fade on the left
+   (desktop) or top and bottom (phones) keeps the text readable. */
 .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; min-height: 100svh; background: var(--night); }
 .heroText {
-  flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  flex: 1; display: flex; flex-direction: column; align-items: flex-start;
   max-width: calc(var(--wrap) + 34rem);
   padding: calc(var(--head) + clamp(1.5rem, 4vw, 3rem)) var(--gutter) clamp(2.25rem, 5vw, 3.5rem) var(--wrap);
   color: var(--paper); text-shadow: 0 1px 14px rgb(0 0 0 / 0.55);
@@ -93,43 +92,40 @@
 }
 .heroLead { margin-top: 1.25rem; max-width: 36ch; color: rgb(255 255 255 / 0.84); font-size: 1.1rem; font-weight: 500; line-height: 1.55; text-wrap: pretty; }
 .heroOffer { margin-top: 0.6rem; color: var(--accent-soft); font-size: 0.98rem; font-weight: 600; text-wrap: balance; }
-.actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; text-shadow: none; }
+.actions { margin-top: auto; padding-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; text-shadow: none; }
 .hero .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .hero .btn:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
 .hero .btnLine { color: #fff; border-color: rgb(255 255 255 / 0.7); background: rgb(0 0 0 / 0.25); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .hero .btnLine:hover { background: #fff; color: var(--ink); }
 .btnLine svg { color: #25d366; }
-.heroMedia { position: absolute; inset: 0 0 0 44%; z-index: -2; }
+.heroMedia { position: absolute; inset: 0; z-index: -2; }
 .heroMedia::after {
   content: ''; position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, var(--night) 0%, rgb(18 17 13 / 0.55) 16%, rgb(18 17 13 / 0) 36%),
-    linear-gradient(180deg, rgb(0 0 0 / 0.3) 0%, rgb(0 0 0 / 0) 22%, rgb(0 0 0 / 0) 78%, rgb(0 0 0 / 0.5) 100%);
+    linear-gradient(90deg, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.42) 32%, rgb(0 0 0 / 0) 56%),
+    linear-gradient(180deg, rgb(0 0 0 / 0.35) 0%, rgb(0 0 0 / 0) 28%, rgb(0 0 0 / 0) 70%, rgb(0 0 0 / 0.6) 100%);
 }
 .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.heroMedia .cover { object-position: 50% 55%; }
+/* Desktop: the badge sits in the gap between the copy and the buttons. */
+.heroMedia .cover { object-position: 50% 42%; }
 @media (max-width: 899px) {
-  .heroText { max-width: none; justify-content: flex-start; padding: calc(var(--head) + 1.25rem) var(--gutter) 2rem; }
-  /* The car fills the lower part of the screen, fading up into the dark. */
-  .heroMedia { inset: auto 0 0; height: 56%; }
+  .heroMedia .cover { object-position: 50% 55%; }
+  .heroText { max-width: none; padding: calc(var(--head) + 1.25rem) var(--gutter) 2rem; }
   .heroMedia::after {
-    background: linear-gradient(180deg, var(--night) 0%, rgb(18 17 13 / 0.5) 18%, rgb(18 17 13 / 0) 38%, rgb(0 0 0 / 0) 85%, rgb(0 0 0 / 0.45) 100%);
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.66) 0%, rgb(0 0 0 / 0.4) 30%, rgb(0 0 0 / 0) 48%, rgb(0 0 0 / 0) 72%, rgb(0 0 0 / 0.7) 100%);
   }
   .heroTitle { margin-top: 0.8rem; max-width: 14ch; font-size: clamp(2rem, 8.4vw, 2.7rem); }
   .heroLead { margin-top: 0.9rem; font-size: 1rem; }
   .heroOffer { font-size: 0.92rem; }
-  /* Both buttons on one row so they stay above the car. */
-  .actions { margin-top: 1.4rem; flex-wrap: nowrap; gap: 0.5rem; width: min(100%, 26rem); }
+  /* Both buttons on one row at the bottom. */
+  .actions { flex-wrap: nowrap; gap: 0.5rem; width: min(100%, 26rem); }
   .hero .actions .btn, .hero .actions .btnLine { flex: 1 1 auto; min-height: 3rem; padding: 0 0.9rem; font-size: 0.86rem; white-space: nowrap; }
   .heroLead { font-size: 1rem; }
 }
-/* Short phones: tighter type and the car a little lower, so the buttons
-   stay clear of the badge. */
+/* Short phones: slightly tighter type. */
 @media (max-width: 899px) and (max-height: 720px) {
   .hero .trust { margin-bottom: 0.9rem; }
   .heroTitle { font-size: 1.9rem; }
-  .heroMedia { height: 50%; }
-  .heroMedia .cover { object-position: 50% 25%; }
 }
 @media (max-width: 380px) { .hero .kicker { letter-spacing: 0.2em; } }
 
