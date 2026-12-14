@@ -3,18 +3,19 @@
 // isn't listed is covered by "Other", which asks for the make and model as text.
 //
 // BODY STYLE IMAGES: front three-quarter studio cut-outs (transparent
-// background) in public/brands/shared/. Trial set from the client
-// (2026-12-14): coupe = Mercedes-AMG GT, sedan = Mercedes E-Class, SUV =
-// Range Rover Sport. Hatchback and pickup still use the drawn outline
-// (image: null) until pictures are supplied. These look like manufacturer /
-// dealer stock renders: CONFIRM the right to use them before launch.
+// background) in public/brands/shared/, all five cut from the client's
+// "Modern Vehicle Selection Grid" (2026-12-14), one matching silver set:
+// coupe = Mercedes-AMG GT 4-door, sedan = Mercedes E-Class, hatchback =
+// Mercedes A-Class, SUV = Range Rover, pickup = Ford F-150 Raptor. BodyArt
+// drawings stay as the fallback for a style without an image. These look
+// like stock or generated renders: CONFIRM the right to use them before launch.
 
 export const BODY_STYLES = [
   { id: 'coupe', label: 'Coupe', image: '/brands/shared/body-coupe.webp' },
   { id: 'sedan', label: 'Sedan', image: '/brands/shared/body-sedan.webp' },
-  { id: 'hatchback', label: 'Hatchback', image: null },
+  { id: 'hatchback', label: 'Hatchback', image: '/brands/shared/body-hatchback.webp' },
   { id: 'suv', label: 'SUV', image: '/brands/shared/body-suv.webp' },
-  { id: 'pickup', label: 'Pickup', image: null },
+  { id: 'pickup', label: 'Pickup', image: '/brands/shared/body-pickup.webp' },
 ];
 
 const C = 'coupe', S = 'sedan', H = 'hatchback', U = 'suv', P = 'pickup';
