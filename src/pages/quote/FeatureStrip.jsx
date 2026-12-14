@@ -1,7 +1,8 @@
 import s from './FeatureStrip.module.css';
 
-// Three benefits on a dark glass panel.
-const ICONS = {
+// Three benefits on a dark glass panel. ICONS is also used by the brand
+// pages' own layout (brands/shared/FeatureRow.jsx).
+export const ICONS = {
   invisible: (
     <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
       <path d="M3 16s4.8-8 13-8 13 8 13 8-4.8 8-13 8S3 16 3 16z" />

@@ -145,6 +145,7 @@ export const otherServices = shared.otherServices;
 export const trustPill = shared.trustPill;
 export const offerBar = shared.offerBar;
 export const brandIntro = shared.brandIntro(brand);
+export const features = shared.features;
 export const ppfIntro = shared.ppfIntro(brand);
 export const ppfEducation = shared.ppfEducation(brand, { image: 'urusFront', pos: '50% 45%', alt: 'Clear paint protection film being fitted over the front of a Lamborghini Urus' });
 

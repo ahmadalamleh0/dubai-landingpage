@@ -293,3 +293,14 @@ export function brandIntro(brand) {
     text: `At ${brand.name}, we offer professional paint protection and vehicle customisation, combining the latest film technology with expert installation to keep your vehicle looking its best.`,
   };
 }
+
+// Three PPF properties, the /quote/ feature strip's wording and icons
+// (icons by id in pages/quote/FeatureStrip.jsx) in the brands' own layout.
+export const features = {
+  label: 'Why paint protection film',
+  items: [
+    { id: 'invisible', label: 'Invisible layer of protection' },
+    { id: 'self-healing', label: 'Self-healing properties' },
+    { id: 'resale', label: 'Increase resale value' },
+  ],
+};
