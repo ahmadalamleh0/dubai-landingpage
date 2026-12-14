@@ -11,6 +11,13 @@
   --focus: var(--accent);
   min-height: 100vh; background: var(--bg); color: var(--text);
   font-family: 'Manrope', system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6;
+  /* shared sections (shared/blocks.module.css) */
+  --bk-bg: var(--bg); --bk-surface: var(--surface); --bk-card: var(--surface); --bk-field: rgb(255 255 255 / 0.03);
+  --bk-ink: var(--text); --bk-muted: var(--muted); --bk-line: var(--line); --bk-rule: rgb(255 255 255 / 0.3);
+  --bk-accent: var(--accent); --bk-accent-ink: var(--accent-ink); --bk-error: #ff9b7d;
+  --bk-night: #000; --bk-on-night: var(--text);
+  --bk-btn-radius: 2px; --bk-field-radius: 2px; --bk-title: 700; --bk-num: 'Bebas Neue', Impact, sans-serif;
+  --bk-max: var(--max); --bk-gutter: var(--gutter); --bk-wrap: var(--wrap);
 }
 .page section[id] { scroll-margin-top: 4.5rem; }
 
@@ -63,8 +70,11 @@
 .nav { display: flex; gap: 2rem; }
 .nav a { color: var(--muted); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: color 0.2s ease; }
 .nav a:hover { color: var(--text); }
+.headerEnd { justify-self: end; display: flex; align-items: center; gap: 1rem; }
+.headerPhone { color: var(--text); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; transition: color 0.2s ease; }
+.headerPhone:hover { color: var(--accent); }
 .headerWa {
-  justify-self: end; display: inline-flex; align-items: center; gap: 0.5rem;
+  display: inline-flex; align-items: center; gap: 0.5rem;
   min-height: 2.4rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 2px;
   font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none;
   transition: border-color 0.2s ease;
@@ -198,14 +208,8 @@
   .workItem { flex: 0 0 78%; aspect-ratio: 4 / 5; scroll-snap-align: center; }
 }
 
-/* ---------- steps ---------- */
-.steps { max-width: var(--max); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7rem) var(--gutter) 0; }
-.stepList { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
-.step { padding-top: 1.25rem; border-top: 1px solid var(--line); }
-.stepIndex { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 2rem; line-height: 1; color: var(--accent); }
-.stepTitle { margin-top: 0.6rem; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.015em; }
-.stepText { margin-top: 0.35rem; color: var(--muted); font-size: 0.98rem; max-width: 32ch; }
-@media (max-width: 760px) { .stepList { grid-template-columns: 1fr; gap: 1.25rem; } }
+/* ---------- call-back ---------- */
+.callbackWrap { border-top: 1px solid var(--line); }
 
 /* ---------- enquiry ---------- */
 .enquire {
@@ -270,14 +274,19 @@
 @media (max-width: 860px) {
   .nav { display: none; }
   .header { grid-template-columns: 1fr auto; }
+  .headerEnd { gap: 0.6rem; }
+  .headerWa { width: 2.5rem; padding: 0; justify-content: center; border-radius: 50%; }
+  .headerWaText { display: none; }
   .footer { padding-bottom: 6.5rem; } /* room for the dock */
   .dock {
     position: fixed; z-index: 25; left: var(--gutter); right: var(--gutter); bottom: calc(0.75rem + env(safe-area-inset-bottom));
     display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; padding: 0.4rem;
-    background: rgb(10 10 10 / 0.82); border: 1px solid var(--line); border-radius: 2px;
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: rgb(10 10 10 / 0.86); border: 1px solid var(--line); border-radius: 999px;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
     transition: transform 0.3s ease, opacity 0.3s ease;
   }
-  .dockWa { display: grid; place-items: center; width: 3.25rem; border: 1px solid var(--line); border-radius: 2px; color: #25d366; }
+  /* Same pill shape as Brand Two's dock. */
+  .dock .btn { border-radius: 999px; }
+  .dockWa { display: grid; place-items: center; width: 3.25rem; border: 1px solid var(--line); border-radius: 50%; color: #25d366; }
   .dockHidden { transform: translateY(150%); opacity: 0; }
 }

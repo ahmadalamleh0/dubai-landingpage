@@ -1,0 +1,127 @@
+// Copy both brands share for: How it works, Questions, the call-back form,
+// the paint layers and the location sections. Each brand's config.js calls
+// these with its own name and packages, so the wording stays in one place.
+//
+// Facts used, and where they come from:
+//   studio address, areas served     src/shared/studio.js (shared with /quote/)
+//   opening hours                    /quote/ footer (listed on Google, client
+//                                    2026-12-08)
+//   12-year warranty                 CONFIRM: on /quote/ it is confirmed for
+//                                    the full-body PPF offers; shown here at
+//                                    the client's request (2026-12-14) for
+//                                    Clear and Colour PPF. Vinyl Wrap: not.
+//   prices, complimentary coating    each brand's config.js
+// Not stated anywhere (no figures given): install times, deposits.
+import { AREAS, STUDIO } from '../../shared/studio.js';
+
+export const WARRANTY_YEARS = 12; // CONFIRM (see above)
+
+// photos: four entries { image, pos, alt } from src/shared/images.js, one
+// per step. Only photos cleared in docs/brand-image-inventory.md (no Wraptors
+// signs or logos), and not ones the brand's page already shows.
+export function howItWorks(photos) {
+  return {
+    title: 'How it works',
+    warranty: { years: WARRANTY_YEARS, sealLabel: 'Year', text: `${WARRANTY_YEARS}-year warranty on PPF` },
+    items: [
+      {
+        title: 'A short call',
+        text: 'We talk through your car and the package, and confirm the price. Any time from 9 am to 7 pm, Monday to Saturday.',
+        ...photos[0],
+      },
+      {
+        title: 'Hold your date',
+        text: 'Pick a day that suits you and we book your car in.',
+        ...photos[1],
+      },
+      {
+        title: 'Drop off',
+        text: 'Every car is inspected and prepped before any film or coating goes on.',
+        detail: 'At our studio in Al Quoz, Dubai',
+        ...photos[2],
+      },
+      {
+        title: 'Pick up, protected',
+        text: 'We walk you around the car and explain the aftercare. Your warranty starts that day.',
+        warranty: true,
+        ...photos[3],
+      },
+    ],
+  };
+}
+
+export function faq(packages) {
+  const [clear, colour, wrap] = packages;
+  return {
+    title: 'Questions',
+    items: [
+      { q: 'How long will you have my car?', a: 'It depends on the car and the package. We confirm the timing with your quote, before you book.' },
+      { q: 'How long is the warranty?', a: `${clear.name} and ${colour.name} come with a ${WARRANTY_YEARS}-year warranty. For ${wrap.name}, we confirm the warranty with your quote.` },
+      { q: 'How does booking work?', a: 'Build your package or message us on WhatsApp. We confirm the price for your car, then book a day that suits you at the studio in Al Quoz.' },
+      { q: 'Are the prices on this site final?', a: 'Each package price is shown plus VAT, with complimentary ceramic coating included. We confirm the price for your car before you book.' },
+      { q: 'Do I need film if I am getting a ceramic coating?', a: 'They do different jobs. Film is a physical layer that takes stone chips and light scratches. Ceramic coating adds gloss and makes the car easier to wash. Every package here includes complimentary ceramic coating.' },
+      { q: `${clear.name}, ${colour.name} or ${wrap.name}: what is the difference?`, a: `${clear.name}: ${clear.summary} ${colour.name}: ${colour.summary} ${wrap.name}: ${wrap.summary}` },
+      { q: 'Can the film be removed later?', a: 'Yes. When it is removed professionally, the film comes off and leaves the factory paint underneath intact.' },
+      { q: 'Where are you?', a: 'At the studio: 32 9B St, Unit B05, Al Quoz Industrial Area 4, Dubai. Open Monday to Saturday.' },
+    ],
+  };
+}
+
+// Call slots follow the studio's opening hours (Dubai time). Index = day of
+// the week, 0 = Sunday. [first hour, closing hour): Mon–Sat 9 am–7 pm,
+// Friday opens 9:30 so calls start at 10. null = closed.
+const OPEN_HOURS = [null, [9, 19], [9, 19], [9, 19], [9, 19], [10, 19], [9, 19]];
+
+export function callback(packages) {
+  return {
+    title: 'We’ll call you',
+    topicLabel: 'What’s it about?',
+    topics: [...packages.map((p) => p.name), 'Something else'],
+    dayLabel: 'Day',
+    hourLabel: 'Hour. We call you within it.',
+    zoneLabel: 'Dubai time',
+    todayLabel: 'Today',
+    timeZone: 'Asia/Dubai',
+    days: 7,
+    hours: OPEN_HOURS,
+    nameLabel: 'Name',
+    phoneLabel: 'Phone',
+    submit: 'Request a call',
+    sending: 'Sending…',
+    confirmPrefix: 'We’ll call you',
+    note: 'WhatsApp opens with your request. Press send and we’ll call you then.',
+    slotError: 'Choose a day and an hour for the call.',
+    sentTitleDelivered: 'Thanks, we’ll call you',
+    sentBodyDelivered: 'We have your request. WhatsApp has opened too, if you’d rather message us now.',
+    sentTitle: 'One last step',
+    sentBody: 'WhatsApp has opened with your request. Press send and we’ll call you at that time. If it didn’t open, use the button below.',
+    sentCta: 'Open WhatsApp',
+  };
+}
+
+// The film, top to bottom (Clear PPF).
+export const paintLayers = {
+  title: 'What actually goes on your paint',
+  lead: 'Paint protection film, layer by layer.',
+  layers: [
+    { kind: 'coat', name: 'Top coat', text: 'The outer layer that faces the weather.' },
+    { kind: 'film', name: 'Film', text: 'Takes the hit from stone chips.' },
+    { kind: 'adhesive', name: 'Adhesive', text: 'Holds the film to the paint.' },
+    { kind: 'paint', name: 'Your paint', text: 'Untouched, underneath.' },
+  ],
+};
+
+export function location(brand) {
+  return {
+    areas: {
+      title: 'PPF Installation Across Dubai',
+      lead: `${brand.name} installs paint protection film and wraps for drivers across these Dubai areas, from the studio in Al Quoz.`,
+      studioArea: STUDIO.area,
+      studioTag: 'Studio',
+      areas: AREAS,
+      initialCount: 8,
+      moreCta: 'See more areas',
+    },
+    visit: { title: 'Visit Us', ...STUDIO, placeName: brand.name },
+  };
+}

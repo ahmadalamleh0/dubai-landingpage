@@ -42,21 +42,32 @@ export function scrollToId(id) {
 }
 
 // Mobile dock: hidden while the hero is on screen (it has its own buttons)
-// and while the enquiry section is, so it never covers the form or keyboard.
-export function useDock(heroRef, enquiryRef) {
+// and while any form section is (enquiry, call-back), so it never covers a
+// form or the keyboard.
+export function useDock(heroRef, ...formRefs) {
   const [heroOn, setHeroOn] = useState(true);
-  const [formOn, setFormOn] = useState(false);
+  const [formsOn, setFormsOn] = useState(() => new Set());
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return undefined;
-    const watch = (ref, set, opts) => {
-      if (!ref.current) return null;
-      const io = new IntersectionObserver(([e]) => set(e.isIntersecting), opts);
+    const ios = [];
+    if (heroRef.current) {
+      const io = new IntersectionObserver(([e]) => setHeroOn(e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' });
+      io.observe(heroRef.current);
+      ios.push(io);
+    }
+    formRefs.forEach((ref, i) => {
+      if (!ref.current) return;
+      const io = new IntersectionObserver(([e]) => setFormsOn((prev) => {
+        const next = new Set(prev);
+        if (e.isIntersecting) next.add(i); else next.delete(i);
+        return next;
+      }), { threshold: 0.05 });
       io.observe(ref.current);
-      return io;
-    };
-    const a = watch(heroRef, setHeroOn, { rootMargin: '-80px 0px 0px 0px' });
-    const b = watch(enquiryRef, setFormOn, { threshold: 0.05 });
-    return () => { a?.disconnect(); b?.disconnect(); };
-  }, [heroRef, enquiryRef]);
-  return heroOn || formOn;
+      ios.push(io);
+    });
+    return () => ios.forEach((io) => io.disconnect());
+    // refs are stable objects
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return heroOn || formsOn.size > 0;
 }

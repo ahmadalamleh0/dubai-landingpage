@@ -1,3 +1,5 @@
+import { AREAS, STUDIO } from '../../shared/studio.js';
+
 // LANDING PAGE 2 — PPF conversion funnel (ad traffic → enquiry).
 // Every piece of copy lives here. `tbc: true` = placeholder, rendered with
 // a dashed underline until confirmed. Do not replace placeholders with
@@ -404,13 +406,9 @@ export const method = {
 export const areasServed = {
   title: 'PPF Installation Across Dubai',
   lead: 'Wraptors provides paint protection film installation for drivers across these Dubai areas, from our studio in Al Quoz.',
-  studioArea: 'Al Quoz',
+  studioArea: STUDIO.area,
   studioTag: 'Studio',
-  areas: [
-    'Al Quoz', 'Palm Jumeirah', 'Jumeirah', 'Dubai Marina', 'Downtown Dubai', 'Emirates Hills',
-    'JBR', 'Business Bay', 'DIFC', 'Dubai Hills Estate', 'Arabian Ranches', 'JLT',
-    'Motor City', 'Al Barsha', 'JVC', 'Meydan', 'Nad Al Sheba',
-  ],
+  areas: AREAS, // shared/studio.js
   initialCount: 8, // shown first (the main site's top areas); the rest behind "See more areas"
   moreCta: 'See more areas',
 };
@@ -419,9 +417,10 @@ export const areasServed = {
 // map query and pin as the Wraptors Dubai site (Wraptors Demo: VisitUs.jsx).
 export const visitUs = {
   title: 'Visit Us',
-  addressLine: '32 9B St, Al Quoz Industrial Area 4, Dubai — Unit B05',
-  mapsQuery: 'Unit B05, 32 9B St, Al Quoz Industrial Area 4, Dubai',
-  coords: '25.1225728,55.2354906', // where Google places Unit B05
+  addressLine: STUDIO.addressLine, // shared/studio.js
+  mapsQuery: STUDIO.mapsQuery,
+  coords: STUDIO.coords,
+  placeName: 'Wraptors Dubai', // map card and labels
 };
 
 // Explore other services: compact photo boxes like the film finishes.

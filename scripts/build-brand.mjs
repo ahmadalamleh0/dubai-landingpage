@@ -19,6 +19,7 @@ import { existsSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { build } from 'vite';
 import { IMG } from '../src/shared/images.js';
+import { BODY_STYLES } from '../src/brands/shared/vehicles.js';
 import { brandHead } from '../src/brands/shared/head.js';
 import { MARK, renderBrands } from './brand-ssr.mjs';
 
@@ -64,6 +65,7 @@ const imageKeys = new Set([
   cfg.feature?.image,
   ...(cfg.work?.items ?? []).map((w) => w.image),
   ...(cfg.portfolio?.items ?? []).map((w) => w.image),
+  ...(cfg.howItWorks?.items ?? []).map((w) => w.image),
 ].filter(Boolean));
 for (const key of imageKeys) {
   const img = IMG[key];
@@ -71,6 +73,8 @@ for (const key of imageKeys) {
   for (const w of img.widths) await copy(`/img/${img.name}-${w}.webp`);
 }
 for (const f of ['/fonts/manrope-latin.woff2', '/fonts/bebas-neue-latin.woff2']) await copy(f);
+if (cfg.location) await copy('/img/dubai-satellite.webp'); // Visit Us map still
+if (cfg.builder) for (const b of BODY_STYLES) if (b.image) await copy(b.image); // builder body-style pictures
 await copy(cfg.seo.ogImage);
 for (const f of Object.values(cfg.brand.favicon ?? {})) await copy(f);
 if (cfg.brand.logo?.src) await copy(cfg.brand.logo.src);

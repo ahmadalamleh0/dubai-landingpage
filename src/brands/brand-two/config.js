@@ -11,6 +11,7 @@
 //   contact      currently the Wraptors Dubai WhatsApp/phone (Wraptors
 //                fulfils every order); confirm or replace
 import { buildPackages, priceText } from '../shared/services.js';
+import * as shared from '../shared/content.js';
 
 export const id = 'brand-two'; // folder, route and data-page id; don't change
 
@@ -111,16 +112,8 @@ export const ceramic = {
   imageAlt: 'Satin black McLaren wheel and orange brake caliper',
 };
 
-// Full-bleed photo between the packages and the portfolio.
-export const feature = {
-  image: 'huracanStreet',
-  imageAlt: 'Matte black Lamborghini Huracán parked beside a concrete wall',
-  caption: 'From the portfolio',
-};
-
 export const portfolio = {
-  kicker: 'Portfolio',
-  title: 'Photographs of real installations.',
+  label: 'Portfolio', // not shown; the section is photos only
   items: [
     { image: 'urusFront', alt: 'Two-tone Lamborghini Urus with clear film being fitted over the front', pos: '50% 55%' },
     { image: 'gwagon', alt: 'Mercedes G-Class covered in foam during preparation', pos: '50% 50%' },
@@ -148,8 +141,58 @@ export const enquiry = {
   callLabel: 'Or call',
 };
 
+// "Build your package" (replaces the old enquiry form; same WhatsApp
+// hand-off). Body-style pictures: see shared/vehicles.js.
+export const builder = {
+  title: 'Build your PPF package',
+  steps: ['Car', 'Package', 'Details'],
+  progressLabel: 'Steps',
+  previewCaption: 'Your car,',
+  carTitle: 'What do you drive?',
+  yearLabel: 'Year', yearPlaceholder: 'Year',
+  makeLabel: 'Make', makePlaceholder: 'Choose a make', otherMake: 'Other make',
+  modelLabel: 'Model', modelPlaceholder: 'Choose a model',
+  otherLabel: 'Make and model', otherPlaceholder: 'e.g. Genesis GV80',
+  bodyHint: 'Choose your year, make and model and we’ll match the body style. Or pick the closest one here.',
+  bodyLegend: 'Body style',
+  carError: 'Choose the make and model of your car.',
+  packageTitle: 'Choose your package',
+  packageError: 'Choose a package.',
+  detailsTitle: 'Where do we send your quote?',
+  nameLabel: 'Name',
+  phoneLabel: 'Mobile or WhatsApp',
+  priceFrom: 'Starting from',
+  priceSelected: 'Your package',
+  back: 'Back',
+  next: 'Next',
+  submit: 'Send on WhatsApp',
+  sending: 'Sending…',
+  errorText: 'Your enquiry didn’t go through. Please try again, or',
+  privacy: 'WhatsApp opens with your package filled in. We only use your details to reply.',
+  sentTitleDelivered: 'Thank you, we have your details',
+  sentBodyDelivered: 'We’ll reply shortly. WhatsApp has opened too, if you’d rather message us there now.',
+  sentTitle: 'One last step',
+  sentBody: 'WhatsApp has opened with your package. Press send and we’ll reply. If it didn’t open, use the button below.',
+  sentCta: 'Open WhatsApp',
+};
+
+// Package price badge (starburst).
+export const priceBadge = { small: 'Free', big: 'Ceramic coating' };
+
+export const paintLayers = shared.paintLayers;
+export const howItWorks = shared.howItWorks([
+  { image: 'yellowF8', pos: '50% 60%', alt: 'Yellow Ferrari F8 in the studio under strip lights' },
+  { image: 'porscheInstall', pos: '50% 40%', alt: 'Installer working on the front of a blue Porsche' },
+  { image: 'yellowInstall', pos: '50% 50%', alt: 'Hands fitting film around the headlight of a yellow car' },
+  { image: 'urusGrey', pos: '50% 50%', alt: 'Grey Lamborghini Urus under the studio lights' },
+]);
+export const faq = shared.faq(packages);
+export const callback = shared.callback(packages);
+export const location = shared.location(brand);
+
 export const nav = [
   { label: 'Packages', href: '#packages' },
+  { label: 'How it works', href: '#how' },
   { label: 'Portfolio', href: '#portfolio' },
 ];
 

@@ -2,14 +2,25 @@ import { useRef, useState } from 'react';
 import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import BrandEnquiryForm, { enquiryText } from '../shared/BrandEnquiryForm.jsx';
+import { enquiryText } from '../shared/BrandEnquiryForm.jsx';
 import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock } from '../shared/brandKit.jsx';
 import { CURRENCY, PRICE_NOTE, formatPrice, priceText } from '../shared/services.js';
-import { brand, ceramic, enquiry, feature, footer, hero, nav, packages, packagesSection, portfolio, theme } from './config.js';
+import PackageBuilder from '../shared/PackageBuilder.jsx';
+import PaintLayers from '../shared/PaintLayers.jsx';
+import HowItWorks from '../shared/HowItWorks.jsx';
+import Faq from '../shared/Faq.jsx';
+import CallbackForm from '../shared/CallbackForm.jsx';
+import Location from '../shared/Location.jsx';
+import {
+  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav,
+  packages, packagesSection, paintLayers, portfolio, priceBadge, theme,
+} from './config.js';
+import k from '../shared/blocks.module.css';
 import s from './BrandTwoPage.module.css';
 
 const PAGE_ID = 'brand-two';
 const FORM_ID = 'brand-two-enquiry';
+const CALLBACK_ID = 'brand-two-callback';
 const lowest = packages.reduce((a, b) => (b.price < a.price ? b : a));
 
 function WaLink({ className, location, text, children }) {
@@ -30,7 +41,8 @@ export default function BrandTwoPage() {
   const [pkgId, setPkgId] = useState(null);
   const heroRef = useRef(null);
   const enquiryRef = useRef(null);
-  const dockHidden = useDock(heroRef, enquiryRef);
+  const callbackRef = useRef(null);
+  const dockHidden = useDock(heroRef, enquiryRef, callbackRef);
 
   const toEnquiry = (e, location) => {
     e?.preventDefault();
@@ -52,7 +64,11 @@ export default function BrandTwoPage() {
         <a href="#top" className={s.logoLink} aria-label={`${brand.name}, back to top`}>
           <Wordmark brand={brand} className={s.wordmark} markClassName={s.mark} nameClassName={s.wordmarkName} />
         </a>
-        <a href="#enquire" className={s.headerCta} onClick={(e) => toEnquiry(e, 'header')}>{hero.primaryCta}</a>
+        <div className={s.headerEnd}>
+          <a className={s.headerPhone} href={brand.phoneHref} onClick={() => track('call_click', { location: 'header' })}>{brand.phoneDisplay}</a>
+          <WaLink className={s.headerWa} location="header"><WhatsAppIcon size={20} /><span className="sr-only">WhatsApp</span></WaLink>
+          <a href="#enquire" className={s.headerCta} onClick={(e) => toEnquiry(e, 'header')}>{hero.primaryCta}</a>
+        </div>
       </header>
 
       <main id="top">
@@ -83,11 +99,17 @@ export default function BrandTwoPage() {
                   <Picture {...IMG[p.image]} className={s.cover} style={{ objectPosition: p.imagePosition }} sizes="(min-width: 900px) 32vw, 100vw" alt={p.imageAlt} />
                 </div>
                 <h3 className={s.pkgName}>{p.name}</h3>
-                <p className={s.pkgPrice}>
-                  <span className={s.cur}>{CURRENCY}</span>
-                  <span className={s.num}>{formatPrice(p.price)}</span>
-                  <span className={s.vat}>{PRICE_NOTE}</span>
-                </p>
+                <div className={s.pkgPriceRow}>
+                  <p className={s.pkgPrice}>
+                    <span className={s.cur}>{CURRENCY}</span>
+                    <span className={s.num}>{formatPrice(p.price)}</span>
+                    <span className={s.vat}>{PRICE_NOTE}</span>
+                  </p>
+                  <span className={`${k.burst} ${s.burst}`}>
+                    <span className={k.burstSmall}>{priceBadge.small}</span>
+                    <span className={k.burstBig}>{priceBadge.big}</span>
+                  </span>
+                </div>
                 <p className={s.pkgSummary}>{p.summary}</p>
                 <div className={s.pkgIncludes}>
                   <p className={s.smallLabel}>{packagesSection.includesLabel}</p>
@@ -113,16 +135,12 @@ export default function BrandTwoPage() {
           </div>
         </section>
 
-        <figure className={s.feature}>
-          <Picture {...IMG[feature.image]} className={s.cover} sizes="100vw" alt={feature.imageAlt} />
-          <figcaption className={s.featureCaption}>{feature.caption}</figcaption>
-        </figure>
+        <PaintLayers copy={paintLayers} />
 
-        <section id="portfolio" className={s.portfolio} aria-labelledby="portfolio-title">
-          <div className={s.head}>
-            <p className={s.kicker}>{portfolio.kicker}</p>
-            <h2 id="portfolio-title" className={s.h2}>{portfolio.title}</h2>
-          </div>
+        <HowItWorks copy={howItWorks} />
+
+        {/* Photos only, no heading (client, 2026-12-14); the label names it for screen readers. */}
+        <section id="portfolio" className={s.portfolio} aria-label={portfolio.label}>
           <ul className={s.portfolioGrid}>
             {portfolio.items.map((w) => (
               <li key={w.image} className={s.portfolioItem}>
@@ -132,29 +150,29 @@ export default function BrandTwoPage() {
           </ul>
         </section>
 
-        <section id="enquire" className={s.enquire} aria-labelledby="enquire-title" ref={enquiryRef}>
-          <div className={s.enquireInner}>
-            <div className={s.enquireIntro}>
-              <p className={s.kicker}>{enquiry.kicker}</p>
-              <h2 id="enquire-title" className={s.h2}>{enquiry.title}</h2>
-              <p className={s.enquireLead}>{enquiry.lead}</p>
-              <p className={s.call}>
-                {enquiry.callLabel}{' '}
-                <a href={brand.phoneHref} onClick={() => track('call_click', { location: 'enquire' })}>{brand.phoneDisplay}</a>
-              </p>
-            </div>
-            <BrandEnquiryForm
-              brand={brand}
-              packages={packages}
-              selectedId={pkgId}
-              onSelect={setPkgId}
-              copy={enquiry}
-              s={s}
-              pageId={PAGE_ID}
-              formId={FORM_ID}
-            />
-          </div>
+        <section id="enquire" className={s.enquire} aria-label={builder.title} ref={enquiryRef}>
+          <PackageBuilder
+            brand={brand}
+            packages={packages}
+            selectedId={pkgId}
+            onSelect={setPkgId}
+            copy={builder}
+            pageId={PAGE_ID}
+            formId={FORM_ID}
+          />
+          <p className={s.call}>
+            {enquiry.callLabel}{' '}
+            <a href={brand.phoneHref} onClick={() => track('call_click', { location: 'enquire' })}>{brand.phoneDisplay}</a>
+          </p>
         </section>
+
+        <Faq copy={faq} />
+
+        <div ref={callbackRef} className={s.callbackWrap}>
+          <CallbackForm brand={brand} copy={callback} pageId={PAGE_ID} formId={CALLBACK_ID} />
+        </div>
+
+        <Location copy={location} />
       </main>
 
       <footer className={s.footer}>

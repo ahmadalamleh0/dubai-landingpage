@@ -17,7 +17,7 @@ confirmed as taken in Dubai. Please confirm before launch.
 | `bmw-hood-install` | One | Clear PPF package | Installer fitting film to a grey BMW bonnet | `PPF.jpeg` | Unknown | BMW badge only | 1080×2025 | 28 / 50 / 72 KB |
 | `mclaren-satin-detail` | One, Two | Colour PPF package | Satin black McLaren front wing and headlight, outdoors | `Signture Section/Mclaren(2).jpeg` | Unknown. Amber front side marker means a North-American-spec car | McLaren only | 1080×1439 | 43 / 107 / 188 KB |
 | `mclaren-orange-wrap` | One, Two | Vinyl Wrap package | Orange chrome wrap on a McLaren on stands | `Wrappin(1new).jpeg`, **cropped** (see below) | Unknown. Same black-block studio as the Urus | None after crop | 1284×835 | 24 / 47 / 80 KB |
-| `huracan-street` | One, Two | One: ceramic band. Two: full-width photo | Matte black Huracán Performante beside a concrete wall | Supplied by the client earlier (already in this repo) | Unknown. Amber side marker means a North-American-spec car | Lamborghini only | 1380×680 | 760w 26 KB, 1380w 75 KB |
+| `huracan-street` | One | Ceramic band (removed from Two's full-width slot, client 2026-12-14) | Matte black Huracán Performante beside a concrete wall | Supplied by the client earlier (already in this repo) | Unknown. Amber side marker means a North-American-spec car | Lamborghini only | 1380×680 | 760w 26 KB, 1380w 75 KB |
 | `yellow-f8-studio` | One | Work grid | Yellow Ferrari F8 in the bar-light studio | `PPF/full_car.jpeg` | Unknown. Black-block studio | None. Same decorative "AB 886 51" plate, very small | 1080×1439 | 34 / 71 / 113 KB |
 | `strip-photo-5` | One | Work grid | Installer working on the front of a blue Porsche | User-supplied photo strip | Unknown. Marble-effect floor matches the studio in a photo with a "Wraptors Dubai" sign; not confirmed | None | 600×800 | 70 KB |
 | `mclaren-satin-wheel` | One, Two | One: work grid. Two: ceramic section | McLaren wheel and orange caliper | `Signture Section/Mclaren(3).jpeg` | Unknown | McLaren / Pirelli only | 1080×1439 | 31 / 64 / 102 KB |
@@ -32,6 +32,22 @@ confirmed as taken in Dubai. Please confirm before launch.
 Share images (1200×630 JPEG, only referenced in a brand's public build):
 `public/brands/brand-one/og.jpg` (Urus crop, 109 KB) and
 `public/brands/brand-two/og.jpg` (Porsche crop, 40 KB).
+
+## How it works photos (added 2026-12-14)
+
+Each brand's four step photos (`howItWorks` in its config.js) come from the
+cleared photos above and avoid ones already on that page.
+
+| Brand | 1 A short call | 2 Hold your date | 3 Drop off | 4 Pick up |
+| --- | --- | --- | --- | --- |
+| One | `yellow-hood` | `porsche-chalk-front` | `gwagon-studio` | `white-ferrari-nose` |
+| Two | `yellow-f8-studio` | `strip-photo-5` | `yellow-install` | `urus-grey-studio` |
+
+Not used for the steps: `porsche-studio`, `gclass-studio` (lit "Wraptors
+Dubai" sign) and `urus-install-hands` (not audited for the brands).
+
+The Visit Us map still (`dubai-satellite.webp`) is copied into both brand
+builds; its alt text and map card use the brand's own name.
 
 ## Removed from the brand pages, and why
 

@@ -12,7 +12,9 @@ const satellite = '/img/dubai-satellite.webp';
 const ZOOM_MS = 1400;
 
 export default function VisitUs({ config }) {
-  const { title, addressLine, mapsQuery, coords } = config;
+  // placeName: whose studio the card and map are labelled with (each page
+  // passes its own, see content.js / brands/shared/content.js).
+  const { title, addressLine, mapsQuery, coords, placeName } = config;
   const openMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapsQuery)}`;
   // Keyless Google Maps embed, satellite layer (t=k), zoomed to street level.
@@ -73,7 +75,7 @@ export default function VisitUs({ config }) {
           <img
             className={styles.stillImg}
             src={satellite}
-            alt="Satellite view of Dubai with the Wraptors studio in Al Quoz Industrial Area 4 marked"
+            alt={`Satellite view of Dubai with the ${placeName} studio in Al Quoz Industrial Area 4 marked`}
             loading="lazy"
             decoding="async"
           />
@@ -93,7 +95,7 @@ export default function VisitUs({ config }) {
           <iframe
             className={styles.live}
             src={embedUrl}
-            title="Wraptors Dubai on Google Maps"
+            title={`${placeName} on Google Maps`}
             loading="eager"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
@@ -101,7 +103,7 @@ export default function VisitUs({ config }) {
         )}
         {stage === 'live' && (
           <div className={styles.card}>
-            <p className={styles.cardName}>Wraptors Dubai</p>
+            <p className={styles.cardName}>{placeName}</p>
             <p className={styles.cardAddress}>{addressLine}</p>
             <a
               className={styles.cardLink}

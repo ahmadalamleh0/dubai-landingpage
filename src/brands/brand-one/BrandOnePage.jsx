@@ -5,11 +5,18 @@ import { track } from '../../shared/tracking.js';
 import BrandEnquiryForm, { enquiryText } from '../shared/BrandEnquiryForm.jsx';
 import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock } from '../shared/brandKit.jsx';
 import { CURRENCY, PRICE_NOTE, formatPrice } from '../shared/services.js';
-import { brand, ceramic, enquiry, footer, hero, nav, packages, packagesSection, steps, theme, work } from './config.js';
+import HowItWorks from '../shared/HowItWorks.jsx';
+import Faq from '../shared/Faq.jsx';
+import CallbackForm from '../shared/CallbackForm.jsx';
+import Location from '../shared/Location.jsx';
+import {
+  brand, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, packages, packagesSection, theme, work,
+} from './config.js';
 import s from './BrandOnePage.module.css';
 
 const PAGE_ID = 'brand-one';
 const FORM_ID = 'brand-one-enquiry';
+const CALLBACK_ID = 'brand-one-callback';
 const pad = (i) => String(i + 1).padStart(2, '0');
 
 function Price({ p, className }) {
@@ -40,7 +47,8 @@ export default function BrandOnePage() {
   const [pkgId, setPkgId] = useState(null);
   const heroRef = useRef(null);
   const enquiryRef = useRef(null);
-  const dockHidden = useDock(heroRef, enquiryRef);
+  const callbackRef = useRef(null);
+  const dockHidden = useDock(heroRef, enquiryRef, callbackRef);
 
   const toEnquiry = (e, location) => {
     e?.preventDefault();
@@ -62,10 +70,13 @@ export default function BrandOnePage() {
         <nav className={s.nav} aria-label="Page sections">
           {nav.map((l) => <a key={l.href} href={l.href} onClick={() => track('nav_click', { target: l.href })}>{l.label}</a>)}
         </nav>
-        <WaLink className={s.headerWa} location="header">
-          <WhatsAppIcon size={16} />
-          <span>WhatsApp</span>
-        </WaLink>
+        <div className={s.headerEnd}>
+          <a className={s.headerPhone} href={brand.phoneHref} onClick={() => track('call_click', { location: 'header' })}>{brand.phoneDisplay}</a>
+          <WaLink className={s.headerWa} location="header">
+            <WhatsAppIcon size={16} />
+            <span className={s.headerWaText}>WhatsApp</span>
+          </WaLink>
+        </div>
       </header>
 
       <main id="top">
@@ -150,18 +161,7 @@ export default function BrandOnePage() {
           </ul>
         </section>
 
-        <section className={s.steps} aria-labelledby="steps-title">
-          <h2 id="steps-title" className={s.kicker}>{steps.kicker}</h2>
-          <ol className={s.stepList}>
-            {steps.items.map((st, i) => (
-              <li key={st.title} className={s.step}>
-                <span className={s.stepIndex} aria-hidden="true">{pad(i)}</span>
-                <h3 className={s.stepTitle}>{st.title}</h3>
-                <p className={s.stepText}>{st.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <HowItWorks copy={howItWorks} />
 
         <section id="enquire" className={s.enquire} aria-labelledby="enquire-title" ref={enquiryRef}>
           <div className={s.enquireIntro}>
@@ -184,6 +184,14 @@ export default function BrandOnePage() {
             formId={FORM_ID}
           />
         </section>
+
+        <Faq copy={faq} />
+
+        <div ref={callbackRef} className={s.callbackWrap}>
+          <CallbackForm brand={brand} copy={callback} pageId={PAGE_ID} formId={CALLBACK_ID} />
+        </div>
+
+        <Location copy={location} />
       </main>
 
       <footer className={s.footer}>

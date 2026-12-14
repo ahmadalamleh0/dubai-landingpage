@@ -11,6 +11,7 @@
 //   contact      currently the Wraptors Dubai WhatsApp/phone (Wraptors
 //                fulfils every order); confirm or replace
 import { buildPackages, priceText } from '../shared/services.js';
+import * as shared from '../shared/content.js';
 
 export const id = 'brand-one'; // folder, route and data-page id; don't change
 
@@ -121,14 +122,17 @@ export const work = {
   ],
 };
 
-export const steps = {
-  kicker: 'How it works',
-  items: [
-    { title: 'Tell us the car', text: 'Make, model and the package you want.' },
-    { title: 'We confirm on WhatsApp', text: 'We reply to confirm the package and price for your car.' },
-    { title: 'Book your date', text: 'Pick a day that suits you and we take it from there.' },
-  ],
-};
+// How it works, Questions, call-back and location: shared wording
+// (shared/content.js); photos are this brand's own picks.
+export const howItWorks = shared.howItWorks([
+  { image: 'yellowHood', pos: '50% 50%', alt: 'Bonnet and headlight of a yellow Ferrari' },
+  { image: 'porscheChalk', pos: '50% 45%', alt: 'Chalk-coloured Porsche 911, bonnet and headlight' },
+  { image: 'gwagon', pos: '50% 50%', alt: 'Mercedes G-Class covered in foam during preparation' },
+  { image: 'ferrariNose', pos: '50% 50%', alt: 'Front of a white Ferrari' },
+]);
+export const faq = shared.faq(packages);
+export const callback = shared.callback(packages);
+export const location = shared.location(brand);
 
 export const enquiry = {
   kicker: 'Enquire',
@@ -152,6 +156,7 @@ export const enquiry = {
 export const nav = [
   { label: 'Packages', href: '#packages' },
   { label: 'Work', href: '#work' },
+  { label: 'How it works', href: '#how' },
   { label: 'Enquire', href: '#enquire' },
 ];
 
