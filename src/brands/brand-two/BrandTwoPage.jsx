@@ -86,11 +86,12 @@ export default function BrandTwoPage() {
       <main id="top">
         <section className={s.hero} aria-labelledby="hero-title" ref={heroRef}>
           <div className={s.heroText}>
-            <TrustPill text={trustPill} className={s.trust} />
             <h1 id="hero-title" className={s.kicker}>{hero.h1}</h1>
             <p className={s.heroTitle}>{hero.title}</p>
             <p className={s.heroLead}>{hero.lead.replace('{from}', priceText(lowest).replace(/ /g, '\u00a0'))}</p>
             <p className={s.heroOffer}>{hero.offer}</p>
+            {/* Trust pill sits just above the buttons (client, 2026-12-14). */}
+            <TrustPill text={trustPill} className={s.trust} />
             <div className={s.actions}>
               <a href="#enquire" className={s.btn} onClick={(e) => toEnquiry(e, 'hero')}>{hero.heroCta}</a>
               <WaLink className={s.btnLine} location="hero"><WhatsAppIcon size={17} /><span>{hero.whatsappCta}</span></WaLink>

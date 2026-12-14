@@ -92,7 +92,7 @@
 }
 .heroLead { margin-top: 1.25rem; max-width: 36ch; color: rgb(255 255 255 / 0.84); font-size: 1.1rem; font-weight: 500; line-height: 1.55; text-wrap: pretty; }
 .heroOffer { margin-top: 0.6rem; color: var(--accent-soft); font-size: 0.98rem; font-weight: 600; text-wrap: balance; }
-.actions { margin-top: auto; padding-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; text-shadow: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; text-shadow: none; }
 .hero .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .hero .btn:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
 .hero .btnLine { color: #fff; border-color: rgb(255 255 255 / 0.7); background: rgb(0 0 0 / 0.25); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
@@ -124,7 +124,6 @@
 }
 /* Short phones: slightly tighter type. */
 @media (max-width: 899px) and (max-height: 720px) {
-  .hero .trust { margin-bottom: 0.9rem; }
   .heroTitle { font-size: 1.9rem; }
 }
 @media (max-width: 380px) { .hero .kicker { letter-spacing: 0.2em; } }
@@ -207,4 +206,6 @@ footer .mark { border-color: var(--accent-soft); background: radial-gradient(cir
 }
 
 /* Trust pill above the hero copy. */
-.trust { margin-bottom: 1.25rem; }
+/* Hero trust pill: pushed to the bottom with the buttons, right above them. */
+.trust { margin-top: auto; margin-bottom: 0.9rem; }
+.heroOffer { margin-bottom: 2rem; }
