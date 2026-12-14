@@ -94,8 +94,12 @@
 .previewImg { width: min(80%, 26rem); height: auto; }
 .previewCaption { font-weight: 700; font-size: 0.98rem; }
 
-.carRow { display: grid; grid-template-columns: 0.75fr 1fr 1fr; gap: 0.6rem; }
-@media (max-width: 460px) { .carRow { grid-template-columns: 1fr 1fr; } .carRow > :first-child { grid-column: 1 / -1; } }
+/* Year, make and model always on one line (client, 2026-12-14). */
+.carRow { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 0.6rem; }
+@media (max-width: 520px) {
+  .carRow { gap: 0.4rem; }
+  .carRow .select, .carRow .input { padding: 0 1.45rem 0 0.6rem; font-size: 0.9rem; background-position: calc(100% - 0.9rem) 52%, calc(100% - 0.55rem) 52%; }
+}
 
 .bodies {
   margin: 0; padding: 0 0 0.25rem; border: 0; min-width: 0;
