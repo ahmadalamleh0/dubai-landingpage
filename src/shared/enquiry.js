@@ -43,12 +43,13 @@ export function validateEnquiry(form, required = ['name', 'phone', 'vehicle']) {
 const LEAD_TIMEOUT_MS = 12000;
 
 export async function submitEnquiry(pageId, form) {
+  // Honeypot first, so a bot never counts as a WhatsApp handoff either.
+  if (form.website) return { ok: false, delivered: false, spam: true };
   const endpoint = import.meta.env.VITE_LEAD_ENDPOINT;
   if (!endpoint) {
     if (import.meta.env.DEV) console.info('[enquiry — not sent: VITE_LEAD_ENDPOINT not set]', form);
     return { ok: false, delivered: false, notConfigured: true };
   }
-  if (form.website) return { ok: false, delivered: false, spam: true };
 
   const { website, ...fields } = form; // eslint-disable-line no-unused-vars
   const payload = {

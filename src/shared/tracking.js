@@ -2,14 +2,10 @@
 //
 // Every meaningful action calls `track()`, which pushes a structured event onto
 // `window.dataLayer` (what Google Tag Manager reads) and mirrors it to the Meta
-// Pixel when one is loaded. Nothing is sent to an ad platform until the IDs are
-// set (Netlify env vars, or a local .env file):
-//
-//   VITE_GTM_ID=GTM-XXXXXXX          Google Tag Manager container
-//   VITE_META_PIXEL_ID=123456789     Meta Pixel (optional if Meta runs via GTM)
-//
-// loadTags() injects those tags on page load. In GTM, map events to Google Ads
-// conversions with "Custom Event" triggers on the names below.
+// Pixel when one is loaded. Only /quote/ loads tags: its IDs and the allowed
+// production hostnames are set in src/pages/quote/main.jsx, and loadTags()
+// injects GTM + the Meta Pixel only on those hostnames. In GTM, map events to
+// Google Ads conversions with "Custom Event" triggers on the names below.
 //
 // Events (all carry page_id; lead events also carry the ad attribution):
 //   cta_click          any quote button               { location, ... }
@@ -38,7 +34,8 @@
 // enquiry reached the endpoint (src/shared/enquiry.js). Its event_id is also
 // sent to Meta as eventID so a Conversions API (server) event can be deduped.
 // Note: submitting the Page 2 form also fires whatsapp_click
-// (location form_submit), because it opens WhatsApp. Don't count both
+// (location form_submit) in the dataLayer, because it opens WhatsApp; Meta
+// gets only WhatsAppEnquiryHandoff for it (see META_SKIP). Don't count both
 // whatsapp_click and generate_lead as primary conversions.
 
 const ATTR_KEY = 'ppf_attribution';
@@ -48,14 +45,43 @@ const ATTR_PARAMS = [
 ];
 
 // Meta standard events; everything else goes as a custom event.
+//   Lead     only generate_lead: an enquiry a real lead endpoint accepted.
+//   Contact  a WhatsApp or phone link was clicked.
 const META_EVENT = {
   generate_lead: 'Lead',
   whatsapp_click: 'Contact',
   call_click: 'Contact',
 };
-// form_start is custom on purpose: Meta's InitiateCheckout is an e-commerce
-// event and would mislead campaign optimisation for a lead form.
-const META_CUSTOM = new Set(['cta_click', 'form_start', 'form_submit', 'service_click', 'offer_select', 'enquiry_whatsapp_handoff']);
+// Custom events (our name -> name shown in Meta). form_start is custom on
+// purpose: Meta's InitiateCheckout is an e-commerce event and would mislead
+// campaign optimisation for a lead form.
+//   WhatsAppEnquiryHandoff  the form passed validation and WhatsApp opened
+//                           with the details. The visitor may not press send:
+//                           NOT a lead, never report it as one.
+const META_CUSTOM = {
+  cta_click: 'cta_click',
+  form_start: 'form_start',
+  form_submit: 'form_submit',
+  service_click: 'service_click',
+  offer_select: 'offer_select',
+  enquiry_whatsapp_handoff: 'WhatsAppEnquiryHandoff',
+};
+// The valid form submit also opens WhatsApp (whatsapp_click, location
+// form_submit). Meta gets WhatsAppEnquiryHandoff for that action instead of a
+// second event (Contact), so one submit = one Meta event.
+const META_SKIP = (event, params) => event === 'whatsapp_click' && params.location === 'form_submit';
+// Only these params ever go to Meta: no name, phone, email, vehicle or free
+// text. UTMs and Meta's own click id (fbclid) keep campaign attribution;
+// Google click ids stay in the dataLayer only.
+const META_PARAMS = [
+  'location', 'form_id', 'offer', 'price', 'currency', 'package', 'coverage', 'service',
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid',
+];
+function metaParams(params) {
+  const out = {};
+  for (const k of META_PARAMS) if (params[k] !== undefined && params[k] !== '') out[k] = params[k];
+  return out;
+}
 
 export function track(event, params = {}) {
   const payload = { event, page_id: document.body.dataset.page, ...params };
@@ -70,10 +96,10 @@ export function track(event, params = {}) {
     window.gtag('event', event, eventParams);
   }
 
-  if (typeof window.fbq === 'function') {
+  if (typeof window.fbq === 'function' && !META_SKIP(event, params)) {
     const opts = params.event_id ? { eventID: params.event_id } : undefined;
-    if (META_EVENT[event]) window.fbq('track', META_EVENT[event], params, opts);
-    else if (META_CUSTOM.has(event)) window.fbq('trackCustom', event, params, opts);
+    if (META_EVENT[event]) window.fbq('track', META_EVENT[event], metaParams(params), opts);
+    else if (META_CUSTOM[event]) window.fbq('trackCustom', META_CUSTOM[event], metaParams(params), opts);
   }
   if (import.meta.env.DEV) console.info('[track]', payload);
 }
@@ -86,13 +112,13 @@ export function newEventId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-// Inject GTM and the Meta Pixel when their IDs are configured: a page's own
-// IDs (passed through mount()) win over the VITE_ env vars. Never on the dev
-// server, so local testing doesn't send page views or events to the ad accounts.
-export function loadTags(ids = {}) {
+// Inject GTM and the Meta Pixel for a page that passes its own IDs and
+// production hostnames through mount() (only /quote/ does). Nothing loads on
+// any other hostname (localhost, preview deploys, other domains) or on the dev
+// server, so no page views or events reach the ad accounts from testing.
+export function loadTags({ gtm, pixel, hosts = [] } = {}) {
   if (import.meta.env.DEV) return;
-  const gtm = ids.gtm || import.meta.env.VITE_GTM_ID;
-  const pixel = ids.pixel || import.meta.env.VITE_META_PIXEL_ID;
+  if (!hosts.includes(window.location.hostname)) return;
 
   if (gtm && /^GTM-[A-Z0-9]+$/.test(gtm)) {
     window.dataLayer = window.dataLayer || [];

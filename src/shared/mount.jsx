@@ -5,12 +5,12 @@ import './base.css';
 
 // A page whose HTML was pre-rendered at build time (Page 2, see
 // scripts/prerender.mjs) is hydrated; the others render from scratch.
-// `tags: false` skips the shared GTM / Meta Pixel (VITE_GTM_ID,
-// VITE_META_PIXEL_ID): the brand pages use their own GA4 from config.js.
-// `tags: { gtm, pixel }` gives a page its own IDs (Page 2, see quote/main.jsx).
-export function mount(Page, { tags = true } = {}) {
+// `tags: { gtm, pixel, hosts }` loads GTM + Meta Pixel on those production
+// hostnames only (just /quote/, see quote/main.jsx). Other pages load no ad
+// tags; the brand pages use their own GA4 from config.js.
+export function mount(Page, { tags = null } = {}) {
   captureAttribution();
-  if (tags) loadTags(tags === true ? {} : tags);
+  if (tags) loadTags(tags);
   const root = document.getElementById('root');
   const tree = (
     <StrictMode>
