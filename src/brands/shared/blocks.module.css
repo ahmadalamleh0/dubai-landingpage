@@ -654,7 +654,7 @@
 
 /* ---------- brand introduction (BrandIntro.jsx), straight after the hero ---------- */
 .brandIntro {
-  max-width: var(--bk-max, 1240px); margin: 0 auto; padding: clamp(3.75rem, 8vw, 6rem) var(--bk-gutter, 1.25rem) 0;
+  max-width: var(--bk-max, 1240px); margin: 0 auto; padding: clamp(3.75rem, 8vw, 6rem) var(--bk-gutter, 1.25rem) clamp(2.5rem, 5vw, 3.5rem);
   display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--bk-ink);
 }
 .brandIntroStatement {

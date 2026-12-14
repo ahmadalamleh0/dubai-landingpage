@@ -13,13 +13,12 @@ import Location from '../shared/Location.jsx';
 import OtherServices from '../shared/OtherServices.jsx';
 import BrandIntro from '../shared/BrandIntro.jsx';
 import FeatureRow from '../shared/FeatureRow.jsx';
-import PpfIntro from '../shared/PpfIntro.jsx';
 import PpfEducation from '../shared/PpfEducation.jsx';
 import PhotoCarousel from '../shared/PhotoCarousel.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfIntro, ppfEducation, packages, packagesSection, theme, work,
+  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfEducation, packages, packagesSection, theme, work,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
@@ -112,8 +111,6 @@ export default function BrandOnePage() {
         </section>
 
         <BrandIntro copy={brandIntro} />
-
-        <PpfIntro copy={ppfIntro} />
 
         <FeatureRow copy={features} />
 
