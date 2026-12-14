@@ -155,6 +155,7 @@ export const location = { ...shared.location(brand), plain: true };
 export const otherServices = shared.otherServices;
 export const trustPill = shared.trustPill;
 export const offerBar = shared.offerBar;
+export const brandIntro = shared.brandIntro(brand);
 export const ppfIntro = shared.ppfIntro(brand);
 export const ppfEducation = shared.ppfEducation(brand, { image: 'bmwInstall', pos: '50% 38%', alt: 'Installer squeegeeing paint protection film onto the bonnet of a grey BMW' });
 

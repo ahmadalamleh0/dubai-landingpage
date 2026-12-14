@@ -282,3 +282,14 @@ export const offerBar = {
     'Free with every Clear PPF, Colour PPF and Vinyl Wrap package',
   ],
 };
+
+// Short brand introduction straight after the hero (client brief,
+// 2026-12-14; the business name swapped for the brand's). The warranty is
+// WARRANTY_YEARS (CONFIRM, see the top of this file); no other claims.
+export function brandIntro(brand) {
+  return {
+    label: `About ${brand.name}`,
+    statement: `Looking to protect your car’s paint with premium Paint Protection Film backed by a ${WARRANTY_YEARS}\u2011year warranty? Or give your vehicle a completely new look with our range of colour PPF and car wraps?`,
+    text: `At ${brand.name}, we offer professional paint protection and vehicle customisation, combining the latest film technology with expert installation to keep your vehicle looking its best.`,
+  };
+}
