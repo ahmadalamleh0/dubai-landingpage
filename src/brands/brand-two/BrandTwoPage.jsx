@@ -102,6 +102,8 @@ export default function BrandTwoPage() {
 
         <PpfIntro copy={ppfIntro} />
 
+        <PaintLayers copy={paintLayers} />
+
         <section id="enquire" className={s.enquire} aria-label={builder.title} ref={enquiryRef}>
           <PackageBuilder
             brand={brand}
@@ -151,8 +153,6 @@ export default function BrandTwoPage() {
             ))}
           </ul>
         </section>
-
-        <PaintLayers copy={paintLayers} />
 
         <HowItWorks copy={howItWorks} />
 
