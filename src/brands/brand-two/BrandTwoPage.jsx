@@ -11,6 +11,8 @@ import HowItWorks from '../shared/HowItWorks.jsx';
 import Faq from '../shared/Faq.jsx';
 import CallbackForm from '../shared/CallbackForm.jsx';
 import Location from '../shared/Location.jsx';
+import BrandFooter from '../shared/BrandFooter.jsx';
+import { footerContact } from '../shared/content.js';
 import {
   brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav,
   packages, packagesSection, paintLayers, portfolio, priceBadge, theme,
@@ -124,7 +126,7 @@ export default function BrandTwoPage() {
           </ul>
         </section>
 
-        <section className={s.ceramic} aria-labelledby="ceramic-title">
+        <section id="ceramic" className={s.ceramic} aria-labelledby="ceramic-title">
           <div className={s.ceramicText}>
             <p className={s.kicker}>{ceramic.kicker}</p>
             <h2 id="ceramic-title" className={s.ceramicTitle}>{ceramic.title}</h2>
@@ -175,15 +177,14 @@ export default function BrandTwoPage() {
         <Location copy={location} />
       </main>
 
-      <footer className={s.footer}>
-        <Wordmark brand={brand} className={s.wordmark} markClassName={s.mark} nameClassName={s.wordmarkName} />
-        <p className={s.footerLine}>{footer.line}</p>
-        <div className={s.footerLinks}>
-          <WaLink className={s.footerLink} location="footer">WhatsApp</WaLink>
-          <a className={s.footerLink} href={brand.phoneHref} onClick={() => track('call_click', { location: 'footer' })}>{brand.phoneDisplay}</a>
-        </div>
-        <p className={s.powered}>{footer.poweredBy}</p>
-      </footer>
+      <BrandFooter
+        brand={brand}
+        copy={footer}
+        contact={{ ...footerContact, whatsappText: enquiryText(brand, null) }}
+        wordmarkClassName={s.wordmark}
+        markClassName={s.mark}
+        nameClassName={s.wordmarkName}
+      />
 
       <div className={`${s.dock} ${dockHidden ? s.dockHidden : ''}`} inert={dockHidden}>
         <a href="#enquire" className={s.btn} onClick={(e) => toEnquiry(e, 'dock')}>{hero.primaryCta}</a>

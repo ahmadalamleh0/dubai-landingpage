@@ -120,7 +120,9 @@ const walk = async (dir) => {
 };
 await walk(out);
 const problems = [];
-const forbidden = [other, otherCfg.brand.name, 'wraptorsdubai', 'Wraptors Dubai', ...(otherCfg.site.url ? [otherCfg.site.url] : []), ...(otherCfg.analytics.ga4Id ? [otherCfg.analytics.ga4Id] : [])];
+// The footer credits Wraptors Dubai by name and links its site (client
+// request, 2026-12-14), so only the OTHER brand is forbidden now.
+const forbidden = [other, otherCfg.brand.name, ...(otherCfg.site.url ? [otherCfg.site.url] : []), ...(otherCfg.analytics.ga4Id ? [otherCfg.analytics.ga4Id] : [])];
 for (const f of files.filter((p) => /\.(html|js|css|txt|xml)$/.test(p) || p.endsWith('_headers'))) {
   const text = await readFile(f, 'utf8');
   for (const word of forbidden) if (text.includes(word)) problems.push(`${relative(out, f)} contains "${word}"`);

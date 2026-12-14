@@ -196,7 +196,7 @@ export const nav = [
   { label: 'Portfolio', href: '#portfolio' },
 ];
 
-export const footer = {
-  line: 'Clear PPF, Colour PPF and Vinyl Wrap in Dubai.',
-  poweredBy: 'Powered by Wraptors',
-};
+export const footer = shared.footer({
+  description: 'Paint protection film and vinyl wraps for cars in Dubai. Clear or colour PPF, or a full wrap, fitted at our Al Quoz studio and finished with complimentary ceramic coating.',
+  workHref: '#portfolio',
+});

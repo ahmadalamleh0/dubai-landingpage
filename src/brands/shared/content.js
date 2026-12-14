@@ -12,7 +12,7 @@
 //                                    Clear and Colour PPF. Vinyl Wrap: not.
 //   prices, complimentary coating    each brand's config.js
 // Not stated anywhere (no figures given): install times, deposits.
-import { AREAS, STUDIO } from '../../shared/studio.js';
+import { AREAS, CONTACT, STUDIO } from '../../shared/studio.js';
 
 export const WARRANTY_YEARS = 12; // CONFIRM (see above)
 
@@ -125,3 +125,41 @@ export function location(brand) {
     visit: { title: 'Visit Us', ...STUDIO, placeName: brand.name },
   };
 }
+
+// Footer. Every link goes to a section on the page or a real contact
+// channel. Left out until they exist: About Us, Window Tinting (neither
+// brand sells it), the brand's own social accounts, Privacy and Terms pages.
+// workHref: the brand's photo section (#work / #portfolio).
+export function footer({ description, workHref }) {
+  return {
+    description,
+    columns: [
+      { title: 'Company', links: [
+        { label: 'Our services', href: '#packages' },
+        { label: 'Contact', href: '#enquire' },
+        { label: 'Request a call', href: '#callback' },
+        { label: 'Visit the studio', href: '#visit-us' },
+      ] },
+      { title: 'Services', links: [
+        { label: 'Paint Protection Film', href: '#packages' },
+        { label: 'Car Wrapping', href: '#packages' },
+        { label: 'Ceramic Coating', href: '#ceramic' },
+      ] },
+      { title: 'Explore', links: [
+        { label: 'Our work', href: workHref },
+        { label: 'How it works', href: '#how' },
+        { label: 'FAQs', href: '#questions' },
+        { label: 'Areas we serve', href: '#areas' },
+      ] },
+    ],
+    legal: [], // e.g. { label: 'Privacy Policy', href: '/privacy/' } once the page exists
+    socials: [], // the brand's own accounts only, e.g. { label: 'Instagram', href, external: true }
+    poweredBy: { label: 'Powered by Wraptors Dubai', href: CONTACT.website },
+  };
+}
+
+export const footerContact = {
+  address: '32 9B St, Unit B05, Al Quoz Industrial Area 4, Dubai',
+  mapsQuery: STUDIO.mapsQuery,
+  email: CONTACT.email,
+};

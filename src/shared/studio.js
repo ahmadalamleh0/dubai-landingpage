@@ -15,3 +15,21 @@ export const AREAS = [
   'JBR', 'Business Bay', 'DIFC', 'Dubai Hills Estate', 'Arabian Ranches', 'JLT',
   'Motor City', 'Al Barsha', 'JVC', 'Meydan', 'Nad Al Sheba',
 ];
+
+// Contact details on the Wraptors Dubai site (Wraptors Demo:
+// src/lib/studioContact.js). Both brands use them: Wraptors fulfils every order.
+export const CONTACT = {
+  email: 'Wrap@wraptorsdubai.com',
+  website: 'https://wraptorsdubai.com',
+};
+
+// Opening hours as listed on Google (client, 2026-12-08).
+export const HOURS = [
+  { day: 'Mon', time: '9 a.m.–7 p.m.' },
+  { day: 'Tue', time: '9 a.m.–7 p.m.' },
+  { day: 'Wed', time: '9 a.m.–7 p.m.' },
+  { day: 'Thu', time: '9 a.m.–7 p.m.' },
+  { day: 'Fri', time: '9:30 a.m.–7 p.m.' },
+  { day: 'Sat', time: '9 a.m.–7 p.m.' },
+  { day: 'Sun', time: 'Closed' },
+];

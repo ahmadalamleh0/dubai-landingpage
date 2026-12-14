@@ -160,7 +160,7 @@ export const nav = [
   { label: 'Enquire', href: '#enquire' },
 ];
 
-export const footer = {
-  line: 'Clear PPF · Colour PPF · Vinyl Wrap · Dubai',
-  poweredBy: 'Powered by Wraptors',
-};
+export const footer = shared.footer({
+  description: 'Clear PPF, colour PPF and vinyl wraps in Dubai, fitted at our studio in Al Quoz. Three fixed packages with the price on the page, and complimentary ceramic coating with every one.',
+  workHref: '#work',
+});

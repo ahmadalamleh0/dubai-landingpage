@@ -1,4 +1,4 @@
-import { AREAS, STUDIO } from '../../shared/studio.js';
+import { AREAS, HOURS, STUDIO } from '../../shared/studio.js';
 
 // LANDING PAGE 2 — PPF conversion funnel (ad traffic → enquiry).
 // Every piece of copy lives here. `tbc: true` = placeholder, rendered with
@@ -496,15 +496,7 @@ export const footer = {
   contactTitle: 'Contact',
   mapsQuery: 'Unit B05, 32 9B St, Al Quoz Industrial Area 4, Dubai',
   hoursTitle: 'Hours',
-  hours: [
-    { day: 'Mon', time: '9 a.m.–7 p.m.' },
-    { day: 'Tue', time: '9 a.m.–7 p.m.' },
-    { day: 'Wed', time: '9 a.m.–7 p.m.' },
-    { day: 'Thu', time: '9 a.m.–7 p.m.' },
-    { day: 'Fri', time: '9:30 a.m.–7 p.m.' },
-    { day: 'Sat', time: '9 a.m.–7 p.m.' },
-    { day: 'Sun', time: 'Closed' },
-  ],
+  hours: HOURS, // shared/studio.js
   socials: [
     { network: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/wraptors.dubai/' },
   ],

@@ -99,10 +99,21 @@ site on its own domain.
 
 Shared by both (`src/brands/shared/`): service names and the complimentary
 ceramic coating line (`services.js`), the enquiry form
-(`BrandEnquiryForm.jsx`), the `<head>` builder (`head.js`) and small helpers.
+(`BrandEnquiryForm.jsx`), the package builder, paint layers, How it works,
+Questions, call-back form, location and footer (wording in `content.js`,
+styles in `blocks.module.css` / `footer.module.css`, coloured by each
+brand's `--bk-*` / `--ft-*` variables), the `<head>` builder (`head.js`) and
+small helpers. Studio address, areas, hours and Wraptors Dubai contact
+details: `src/shared/studio.js` (also used by /quote/).
 Editing one brand's `config.js` can't change the other: the standalone build
-fails if a brand's output contains the other brand's name, domain or GA4 ID,
-or any "Wraptors Dubai" text.
+fails if a brand's output contains the other brand's name, domain or GA4 ID.
+"Wraptors Dubai" is allowed: the footer credits it ("Powered by Wraptors
+Dubai", linking wraptorsdubai.com) and lists its contact details.
+
+Footer links point only at sections on the page or real contact channels.
+Not shown until they exist: About Us, Window Tinting, the brand's own social
+accounts, Privacy Policy and Terms (add them to `legal` / `socials` in
+`shared/content.js` `footer()`).
 
 Photos: see `docs/brand-image-inventory.md` (sources, location notes,
 branding checks, what was removed and why).
