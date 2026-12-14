@@ -89,7 +89,7 @@ export const hero = {
   h1: 'Paint protection film & wraps in Dubai', // the page H1 (small line)
   title: 'Three packages. Every price on the page.',
   ceramicNote: 'Complimentary ceramic coating with every package.',
-  primaryCta: 'Get a quote',
+  primaryCta: 'Get your price today',
   whatsappCta: 'WhatsApp us',
   image: 'amgGt',
   imageAlt: 'Satin grey Mercedes-AMG GT 63 from the rear, under the studio strip lights',
@@ -99,7 +99,7 @@ export const packagesSection = {
   kicker: 'Packages',
   title: 'Pick the work. The price is already here.',
   includesLabel: 'Included',
-  cta: 'Get a quote',
+  cta: 'Get your price today',
 };
 
 export const ceramic = {
