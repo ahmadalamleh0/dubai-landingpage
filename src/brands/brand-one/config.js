@@ -106,8 +106,6 @@ export const ceramic = {
   kicker: 'Included',
   title: 'Ceramic coating comes with every package.',
   lead: 'Clear PPF, Colour PPF or Vinyl Wrap: the ceramic coating is complimentary, not an add-on.',
-  image: 'huracanStreet',
-  imageAlt: 'Matte black Lamborghini Huracán parked beside a concrete wall',
 };
 
 export const work = {
@@ -132,6 +130,7 @@ export const howItWorks = shared.howItWorks([
 ]);
 export const faq = shared.faq(packages);
 export const callback = shared.callback(packages);
+export const builder = shared.builder;
 export const location = shared.location(brand);
 
 export const enquiry = {

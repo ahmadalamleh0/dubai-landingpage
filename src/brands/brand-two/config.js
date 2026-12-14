@@ -93,8 +93,8 @@ export const hero = {
   lead: 'Three packages from {from}. Ceramic coating is complimentary with each.',
   primaryCta: 'Enquire now',
   whatsappCta: 'WhatsApp',
-  image: 'urusFront',
-  imageAlt: 'Lamborghini Urus with clear film being fitted over the bonnet in the studio',
+  image: 'bmwM4Matte',
+  imageAlt: 'Front of a matte black BMW M4: bonnet, kidney grille and headlight',
 };
 
 export const packagesSection = {
@@ -144,43 +144,7 @@ export const enquiry = {
 // "Build your package": Car → Film → Add-ons → Price (replaces the old
 // enquiry form). Body-style pictures: see shared/vehicles.js. Tint is priced
 // on the call (client, 2026-12-14); no fit options or deposit.
-export const builder = {
-  title: 'Build your PPF package',
-  steps: ['Car', 'Film', 'Add-ons', 'Price'],
-  progressLabel: 'Steps',
-  previewCaption: 'Your car,',
-  carTitle: 'What do you drive?',
-  yearLabel: 'Year', yearPlaceholder: 'Year',
-  makeLabel: 'Make', makePlaceholder: 'Make', otherMake: 'Other make',
-  modelLabel: 'Model', modelPlaceholder: 'Model',
-  otherLabel: 'Make and model', otherPlaceholder: 'e.g. Genesis GV80',
-  bodyHint: 'Choose your year, make and model and we’ll match the body style. Or pick the closest one here.',
-  bodyLegend: 'Body style',
-  carError: 'Choose the make and model of your car.',
-  packageTitle: 'Which film do you want?',
-  packageError: 'Choose a package.',
-  promo: { title: 'Ceramic coating included', text: 'Every package comes with complimentary ceramic coating.' },
-  includedLabel: 'Included',
-  tint: {
-    title: 'Add window tint?',
-    label: 'Window tint',
-    lineLabel: 'Window tint',
-    priceNote: 'Priced on your call',
-    options: [
-      { id: 'none', label: 'No tint' },
-      { id: 'front', label: 'Front two' },
-      { id: 'all', label: 'All around' },
-    ],
-  },
-  priceTitle: 'Your starting price',
-  priceFrom: 'Starting from',
-  priceNote: 'Plus VAT. We confirm the final price for your car on a short call.',
-  bookCall: 'Book my call',
-  callNow: 'Call now',
-  back: 'Back',
-  next: 'Next',
-  seePrice: 'See my price',
-};
+export const builder = shared.builder;
 
 // Package price badge (starburst).
 export const priceBadge = { small: 'Free', big: 'Ceramic coating' };
@@ -194,7 +158,8 @@ export const howItWorks = shared.howItWorks([
 ]);
 export const faq = shared.faq(packages);
 export const callback = shared.callback(packages);
-export const location = shared.location(brand);
+// plain: on the page background with a road map (client, 2026-12-14).
+export const location = { ...shared.location(brand), plain: true };
 
 export const nav = [
   { label: 'Packages', href: '#packages' },

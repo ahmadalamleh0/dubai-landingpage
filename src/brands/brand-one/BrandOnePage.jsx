@@ -7,12 +7,13 @@ import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock } from '../shar
 import { CURRENCY, PRICE_NOTE, formatPrice } from '../shared/services.js';
 import HowItWorks from '../shared/HowItWorks.jsx';
 import Faq from '../shared/Faq.jsx';
+import PackageBuilder from '../shared/PackageBuilder.jsx';
 import CallbackForm from '../shared/CallbackForm.jsx';
 import Location from '../shared/Location.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, packages, packagesSection, theme, work,
+  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, packages, packagesSection, theme, work,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
@@ -50,13 +51,17 @@ export default function BrandOnePage() {
   const heroRef = useRef(null);
   const enquiryRef = useRef(null);
   const callbackRef = useRef(null);
-  const dockHidden = useDock(heroRef, enquiryRef, callbackRef);
+  const buildRef = useRef(null);
+  const [callTopic, setCallTopic] = useState(null);
+  const dockHidden = useDock(heroRef, buildRef, enquiryRef, callbackRef);
 
   const toEnquiry = (e, location) => {
     e?.preventDefault();
     track('cta_click', { location });
     scrollToId('enquire');
   };
+  // Builder → Book my call: the call-back form with the package picked.
+  const bookCall = (pkg) => { setCallTopic({ name: pkg.name, key: Date.now() }); scrollToId('callback'); };
   const choose = (id, location) => {
     setPkgId(id);
     track('package_select', { package: id, location });
@@ -82,8 +87,8 @@ export default function BrandOnePage() {
       </header>
 
       <main id="top">
-        {/* Hero: copy and the price ledger on the left, the photo on the right
-            (desktop); on phones the photo fills the screen behind the copy. */}
+        {/* Hero: the photo fills the screen behind the copy. No prices here;
+            they start in the packages section. */}
         <section className={s.hero} aria-labelledby="hero-title" ref={heroRef}>
           <div className={s.heroMedia}>
             <Picture {...IMG[hero.image]} priority className={s.heroImg} sizes="100vw" alt={hero.imageAlt} />
@@ -91,22 +96,17 @@ export default function BrandOnePage() {
           <div className={s.heroText}>
             <h1 id="hero-title" className={s.eyebrow}>{hero.h1}</h1>
             <p className={s.heroTitle}>{hero.title}</p>
-            <ul className={s.ledger} aria-label="Packages and prices">
-              {packages.map((p) => (
-                <li key={p.id}>
-                  <button type="button" className={s.ledgerRow} onClick={() => choose(p.id, 'hero_ledger')}>
-                    <span className={s.ledgerName}>{p.name}</span>
-                    <Price p={p} className={s.ledgerPrice} />
-                  </button>
-                </li>
-              ))}
-            </ul>
             <p className={s.heroNote}><span className={s.plus} aria-hidden="true">+</span>{hero.ceramicNote}</p>
             <div className={s.actions}>
               <a href="#enquire" className={s.btn} onClick={(e) => toEnquiry(e, 'hero')}>{hero.primaryCta}</a>
               <WaLink className={s.btnGhost} location="hero"><WhatsAppIcon size={18} /><span>{hero.whatsappCta}</span></WaLink>
             </div>
           </div>
+        </section>
+
+        {/* Package builder, straight after the hero (client, 2026-12-14). */}
+        <section id="build" className={s.build} aria-label={builder.title} ref={buildRef}>
+          <PackageBuilder brand={brand} packages={packages} selectedId={pkgId} onSelect={setPkgId} copy={builder} onBookCall={bookCall} />
         </section>
 
         <section id="packages" className={s.packages} aria-labelledby="packages-title">
@@ -141,7 +141,6 @@ export default function BrandOnePage() {
         </section>
 
         <section id="ceramic" className={s.ceramic} aria-labelledby="ceramic-title">
-          <Picture {...IMG[ceramic.image]} className={s.ceramicImg} sizes="100vw" alt={ceramic.imageAlt} />
           <div className={s.ceramicText}>
             <p className={s.kicker}>{ceramic.kicker}</p>
             <h2 id="ceramic-title" className={s.ceramicTitle}>{ceramic.title}</h2>
@@ -190,7 +189,7 @@ export default function BrandOnePage() {
         <Faq copy={faq} />
 
         <div ref={callbackRef} className={s.callbackWrap}>
-          <CallbackForm brand={brand} copy={callback} pageId={PAGE_ID} formId={CALLBACK_ID} />
+          <CallbackForm brand={brand} copy={callback} pageId={PAGE_ID} formId={CALLBACK_ID} topic={callTopic} />
         </div>
 
         <Location copy={location} />

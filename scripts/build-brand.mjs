@@ -72,8 +72,8 @@ for (const key of imageKeys) {
   if (!img) throw new Error(`config image "${key}" is not in src/shared/images.js`);
   for (const w of img.widths) await copy(`/img/${img.name}-${w}.webp`);
 }
-for (const f of ['/fonts/manrope-latin.woff2', '/fonts/bebas-neue-latin.woff2']) await copy(f);
-if (cfg.location) await copy('/img/dubai-satellite.webp'); // Visit Us map still
+for (const f of ['/fonts/manrope-latin.woff2', '/fonts/bebas-neue-latin.woff2', '/fonts/archivo-var-latin.woff2']) await copy(f);
+if (cfg.location && !cfg.location.plain) await copy('/img/dubai-satellite.webp'); // Visit Us map still (dark version only)
 if (cfg.builder) for (const b of BODY_STYLES) if (b.image) await copy(b.image); // builder body-style pictures
 await copy(cfg.seo.ogImage);
 for (const f of Object.values(cfg.brand.favicon ?? {})) await copy(f);

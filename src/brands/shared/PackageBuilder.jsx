@@ -8,7 +8,9 @@ import { COMPLIMENTARY, CURRENCY, PRICE_NOTE, formatPrice } from './services.js'
 import k from './blocks.module.css';
 
 // "Build your package": Car → Film → Add-ons → Price, one step at a time,
-// with the price in a bar at the bottom. The last step sums it up and offers
+// laid out as one screen (client asked for Sunny's layout, 2026-12-14): title
+// and progress on top, the car, the step's options, the price bar at the
+// bottom. Desktop: car left, options right. The last step sums it up and offers
 // three ways to go on: book a call (scrolls to the call-back form with the
 // package picked), call now, or WhatsApp with everything filled in.
 //
@@ -97,25 +99,26 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
   const tone = pkg ? ART_TONE[pkg.id] : 'clear';
 
   return (
-    <div className={k.builder} ref={rootRef}>
-      <h2 className={k.builderTitle}>{copy.title}</h2>
+    <div className={k.builder} ref={rootRef} data-last={step === last || undefined}>
+      <div className={k.builderTop}>
+        <h2 className={k.builderTitle}>{copy.title}</h2>
+        <ol className={k.progress} aria-label={copy.progressLabel}>
+          {copy.steps.map((label, i) => (
+            <li key={label} className={k.progressStep} data-state={i < step ? 'done' : i === step ? 'current' : 'todo'} aria-current={i === step ? 'step' : undefined}>
+              <span className={k.progressLabel}>{i === step ? label : <span className="sr-only">{label}</span>}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
 
-      <ol className={k.progress} aria-label={copy.progressLabel}>
-        {copy.steps.map((label, i) => (
-          <li key={label} className={k.progressStep} data-state={i < step ? 'done' : i === step ? 'current' : 'todo'} aria-current={i === step ? 'step' : undefined}>
-            <span className={k.progressLabel}>{i === step ? label : <span className="sr-only">{label}</span>}</span>
-          </li>
-        ))}
-      </ol>
+      <figure className={k.preview}>
+        <Car body={body} tone={tone} tint={step >= 2 ? tint : 'none'} className={k.previewArt} />
+        <figcaption className={k.previewCaption}>
+          {step === 0 || !vehicle ? `${copy.previewCaption} ${carLabel(body)}` : `${vehicle}, ${carLabel(body)}`}
+        </figcaption>
+      </figure>
 
-      {step < last && (
-        <figure className={k.preview}>
-          <Car body={body} tone={tone} className={k.previewArt} />
-          <figcaption className={k.previewCaption}>
-            {step === 0 || !vehicle ? `${copy.previewCaption} ${carLabel(body)}` : `${vehicle}, ${carLabel(body)}`}
-          </figcaption>
-        </figure>
-      )}
+      <div className={k.panel}>
 
       {step === 0 && (
         <div className={k.step}>
@@ -241,6 +244,7 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
       )}
 
       {stepError && <p className={k.error} role="alert">{stepError}</p>}
+      </div>
 
       <div className={k.bar}>
         {step > 0 && <button type="button" className={k.back} onClick={() => go(step - 1)}>{copy.back}</button>}

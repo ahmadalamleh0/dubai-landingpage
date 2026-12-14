@@ -41,19 +41,6 @@ export function scrollToId(id) {
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// True while the hero is on screen (less the top 80px). Used to keep a
-// page's top bar out of the way on the first screen.
-export function useHeroInView(heroRef) {
-  const [on, setOn] = useState(true);
-  useEffect(() => {
-    if (!heroRef.current || !('IntersectionObserver' in window)) return undefined;
-    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' });
-    io.observe(heroRef.current);
-    return () => io.disconnect();
-  }, [heroRef]);
-  return on;
-}
-
 // Mobile dock: hidden while the hero is on screen (it has its own buttons)
 // and while any form section is (enquiry, call-back), so it never covers a
 // form or the keyboard.

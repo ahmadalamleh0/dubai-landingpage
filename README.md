@@ -105,6 +105,12 @@ styles in `blocks.module.css` / `footer.module.css`, coloured by each
 brand's `--bk-*` / `--ft-*` variables), the `<head>` builder (`head.js`) and
 small helpers. Studio address, areas, hours and Wraptors Dubai contact
 details: `src/shared/studio.js` (also used by /quote/).
+The package builder (both brands, right after the hero) is a one-screen
+app: car on the left and options on the right on desktop, everything inside
+100svh on phones. It uses Archivo (self-hosted variable font,
+`public/fonts/archivo-var-latin.woff2`). Brand Two's location
+(`location.plain`) sits on the page background with a road-map embed; Brand
+One keeps /quote/'s dark satellite version.
 Editing one brand's `config.js` can't change the other: the standalone build
 fails if a brand's output contains the other brand's name, domain or GA4 ID.
 "Wraptors Dubai" is allowed: the footer credits it ("Powered by Wraptors

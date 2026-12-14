@@ -31,4 +31,5 @@ export const IMG = {
   // Brand One hero (client, 2026-12-14): Landing page PPF/610742983_…_n.jpg,
   // only 640 wide at source. The "Wraptors" plate frame is blurred.
   amgGt: { name: 'amg-gt-studio', widths: [480, 640], w: 640, h: 853 },
+  bmwM4Matte: { name: 'bmw-m4-matte', widths: [480, 640], w: 640, h: 853 },
 };

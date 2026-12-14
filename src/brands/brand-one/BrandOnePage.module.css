@@ -54,6 +54,9 @@
 .btnGhost:hover { border-color: var(--text); }
 .btnGhost svg { color: #25d366; }
 
+/* ---------- package builder: one screen, clears the 4rem header ---------- */
+.build { padding: 0 var(--gutter) clamp(2rem, 4vw, 3rem); --bk-builder-top: 5.5rem; --bk-builder-top-sm: 4.5rem; }
+
 /* ---------- header ---------- */
 .header {
   position: fixed; z-index: 30; inset: 0 0 auto;
@@ -108,37 +111,23 @@
   font-weight: 800; font-size: clamp(2.4rem, 5vw, 4.3rem); line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance;
   text-shadow: 0 2px 24px rgb(0 0 0 / 0.75), 0 1px 3px rgb(0 0 0 / 0.5);
 }
-/* Prices and buttons sit at the bottom of the photo. */
-.ledger { margin-top: auto; padding-top: 2rem; width: 100%; max-width: 30rem; }
-.ledger li:first-child .ledgerRow { border-top: 1px solid rgb(255 255 255 / 0.18); }
-.ledgerRow {
-  width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
-  padding: 0.8rem 0; background: none; border: 0; border-bottom: 1px solid rgb(255 255 255 / 0.18); text-align: left; color: #fff;
-}
-.ledgerName { font-weight: 600; font-size: 1rem; transition: color 0.2s ease; }
-.ledgerRow:hover .ledgerName { color: var(--accent); }
-.ledgerPrice { display: inline-flex; align-items: baseline; gap: 0.4rem; }
-.ledgerPrice .num { font-size: 1.85rem; }
-.ledgerPrice .cur, .ledgerPrice .vat { color: #c9c9c6; }
-.heroNote { margin-top: 1rem; display: flex; gap: 0.6rem; align-items: baseline; font-weight: 600; font-size: 0.95rem; color: #fff; }
+/* The note and buttons sit at the bottom of the photo. */
+.heroNote { margin-top: auto; padding-top: 2rem; display: flex; gap: 0.6rem; align-items: baseline; font-weight: 600; font-size: 0.95rem; color: #fff; }
 .plus { color: var(--accent); font-weight: 800; }
 .actions { margin-top: clamp(1.5rem, 3vw, 2rem); display: flex; flex-wrap: wrap; gap: 0.6rem; text-shadow: none; }
 
 @media (max-width: 999px) {
   /* Phones/tablets: the headline over the lights, the car in the middle,
-     prices and buttons on the dark fade at the bottom. */
+     the note and buttons on the dark fade at the bottom. */
   .heroImg { object-position: 62% 50%; }
   .heroMedia::after {
     background: linear-gradient(180deg, rgb(10 10 10 / 0.6) 0%, rgb(10 10 10 / 0.25) 24%, rgb(10 10 10 / 0) 38%, rgb(10 10 10 / 0.35) 55%, rgb(10 10 10 / 0.88) 72%, var(--bg) 100%);
   }
   .heroText { width: 100%; padding: 6rem var(--gutter) 2.25rem; }
-  .ledger { max-width: none; }
 }
 @media (max-width: 600px) {
   .eyebrow { font-size: 0.66rem; letter-spacing: 0.2em; }
   .heroTitle { margin-top: 0.75rem; font-size: 2.35rem; }
-  .ledgerRow { padding: 0.6rem 0; }
-  .ledgerPrice .num { font-size: 1.6rem; }
   .actions { flex-wrap: nowrap; width: 100%; }
   .actions > * { flex: 1; padding: 0 0.8rem; font-size: 0.68rem; letter-spacing: 0.16em; }
 }
@@ -181,21 +170,15 @@
   .pkgFoot .btn { flex: 1 1 100%; }
 }
 
-/* ---------- ceramic (full bleed) ---------- */
+/* ---------- ceramic: text only, centred (client, 2026-12-14) ---------- */
 .ceramic {
-  position: relative; isolation: isolate; overflow: hidden;
-  margin-top: clamp(4.5rem, 9vw, 7rem); min-height: min(88svh, 52rem);
-  display: flex; align-items: flex-end; padding: clamp(3rem, 7vw, 5rem) var(--wrap);
+  margin-top: clamp(4.5rem, 9vw, 7rem); padding: clamp(4rem, 9vw, 7rem) var(--wrap);
+  display: grid; justify-items: center; text-align: center;
+  border-block: 1px solid rgb(255 255 255 / 0.1);
 }
-.ceramicImg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
-.ceramic::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(10 10 10 / 0.86) 0%, rgb(10 10 10 / 0.45) 45%, rgb(10 10 10 / 0) 75%), linear-gradient(0deg, rgb(10 10 10 / 0.6) 0%, rgb(10 10 10 / 0) 40%); }
-.ceramicText { max-width: 34rem; }
+.ceramicText { max-width: 44rem; display: grid; justify-items: center; }
 .ceramicTitle { margin-top: 1rem; font-weight: 700; font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; }
-.ceramicLead { margin-top: 1rem; color: #d6d5d1; max-width: 40ch; }
-@media (max-width: 680px) {
-  .ceramic { min-height: 32rem; }
-  .ceramic::after { background: linear-gradient(0deg, rgb(10 10 10 / 0.92) 0%, rgb(10 10 10 / 0.55) 50%, rgb(10 10 10 / 0.1) 100%); }
-}
+.ceramicLead { margin-top: 1rem; color: #d6d5d1; max-width: 40ch; text-wrap: balance; }
 
 /* ---------- work ---------- */
 .work { max-width: var(--max); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7rem) var(--gutter) 0; }

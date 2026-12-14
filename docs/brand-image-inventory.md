@@ -17,7 +17,7 @@ confirmed as taken in Dubai. Please confirm before launch.
 | `bmw-hood-install` | One | Clear PPF package | Installer fitting film to a grey BMW bonnet | `PPF.jpeg` | Unknown | BMW badge only | 1080×2025 | 28 / 50 / 72 KB |
 | `mclaren-satin-detail` | One, Two | Colour PPF package | Satin black McLaren front wing and headlight, outdoors | `Signture Section/Mclaren(2).jpeg` | Unknown. Amber front side marker means a North-American-spec car | McLaren only | 1080×1439 | 43 / 107 / 188 KB |
 | `mclaren-orange-wrap` | One, Two | Vinyl Wrap package | Orange chrome wrap on a McLaren on stands | `Wrappin(1new).jpeg`, **cropped** (see below) | Unknown. Same black-block studio as the Urus | None after crop | 1284×835 | 24 / 47 / 80 KB |
-| `huracan-street` | One | Ceramic band (removed from Two's full-width slot, client 2026-12-14) | Matte black Huracán Performante beside a concrete wall | Supplied by the client earlier (already in this repo) | Unknown. Amber side marker means a North-American-spec car | Lamborghini only | 1380×680 | 760w 26 KB, 1380w 75 KB |
+| `huracan-street` | None | Not used: Brand One's ceramic band is text only now (client, 2026-12-14); before that it was removed from Two's full-width slot | Matte black Huracán Performante beside a concrete wall | Supplied by the client earlier (already in this repo) | Unknown. Amber side marker means a North-American-spec car | Lamborghini only | 1380×680 | 760w 26 KB, 1380w 75 KB |
 | `yellow-f8-studio` | One | Work grid | Yellow Ferrari F8 in the bar-light studio | `PPF/full_car.jpeg` | Unknown. Black-block studio | None. Same decorative "AB 886 51" plate, very small | 1080×1439 | 34 / 71 / 113 KB |
 | `strip-photo-5` | One | Work grid | Installer working on the front of a blue Porsche | User-supplied photo strip | Unknown. Marble-effect floor matches the studio in a photo with a "Wraptors Dubai" sign; not confirmed | None | 600×800 | 70 KB |
 | `mclaren-satin-wheel` | One, Two | One: work grid. Two: ceramic section | McLaren wheel and orange caliper | `Signture Section/Mclaren(3).jpeg` | Unknown | McLaren / Pirelli only | 1080×1439 | 31 / 64 / 102 KB |
@@ -38,7 +38,8 @@ Share images (1200×630 JPEG, only referenced in a brand's public build):
 | File | Brand | Slot | Notes |
 | --- | --- | --- | --- |
 | `amg-gt-studio` (new) | One | Hero, full-bleed | Satin grey Mercedes-AMG GT 63 from the rear. Source: `WRAPTORS PROJECT/Landing page PPF/610742983_18383130706146462_3850153414955736655_n.jpg`, only 640×853, so soft on large screens; ask for the full-size original. The licence-plate frame read "Wraptors" in script and is blurred. |
-| `urus-front-film` | Two | Hero, full-bleed (was portfolio) | Same file as before; replaced in the portfolio by `porsche-chalk-front`. 1200 wide, a still from video, so soft on large screens. |
+| `bmw-m4-matte` (new) | Two | Hero, full-bleed | Matte black BMW M4 front: bonnet, grille, headlight. Supplied by the client (Downloads, `952264367_18025962185954816_4954224909447689504_n.jpg`), only 640×853, so soft on large screens; ask for the full-size original. No shop signage or plate in frame. Origin and usage rights not stated. |
+| `urus-front-film` | None on the brands | No longer Brand Two's hero (replaced by `bmw-m4-matte`, later the same day) | Still used by /quote/. |
 | `urus-grey-studio` | One / Two | No longer Brand One's hero | Still Brand One's OG crop and Brand Two's How it works step 4. |
 | `porsche-chalk-front` | Two | Portfolio (was hero) | Still Brand Two's OG image. |
 
