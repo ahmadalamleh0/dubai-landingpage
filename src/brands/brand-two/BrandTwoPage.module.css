@@ -164,22 +164,8 @@
   .ceramicMedia { min-height: 0; aspect-ratio: 4 / 3; }
 }
 
-/* ---------- portfolio: two staggered columns ---------- */
+/* ---------- portfolio: photo carousel (shared/PhotoCarousel.jsx) ---------- */
 .portfolio { max-width: var(--max); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7.5rem) var(--gutter) clamp(4.5rem, 9vw, 7.5rem); }
-.portfolioGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
-.portfolioItem { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: var(--paper-deep); }
-.portfolioItem:nth-child(even) { transform: translateY(clamp(2rem, 6vw, 5rem)); }
-.portfolio { padding-bottom: calc(clamp(4.5rem, 9vw, 7.5rem) + clamp(2rem, 6vw, 5rem)); }
-@media (max-width: 699px) {
-  .portfolioGrid {
-    display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); scrollbar-width: none;
-  }
-  .portfolioGrid::-webkit-scrollbar { display: none; }
-  .portfolioItem { flex: 0 0 80%; scroll-snap-align: center; }
-  .portfolioItem:nth-child(even) { transform: none; }
-  .portfolio { padding-bottom: 4.5rem; }
-}
 
 /* ---------- package builder ---------- */
 /* The builder fills one screen; its top padding clears the fixed header. */

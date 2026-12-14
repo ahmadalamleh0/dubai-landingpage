@@ -15,6 +15,7 @@ import OtherServices from '../shared/OtherServices.jsx';
 import PpfIntro from '../shared/PpfIntro.jsx';
 import PpfEducation from '../shared/PpfEducation.jsx';
 import OfferBar from '../shared/OfferBar.jsx';
+import PhotoCarousel from '../shared/PhotoCarousel.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
@@ -168,13 +169,7 @@ export default function BrandTwoPage() {
 
         {/* Photos only, no heading (client, 2026-12-14); the label names it for screen readers. */}
         <section id="portfolio" className={s.portfolio} aria-label={portfolio.label}>
-          <ul className={s.portfolioGrid}>
-            {portfolio.items.map((w) => (
-              <li key={w.image} className={s.portfolioItem}>
-                <Picture {...IMG[w.image]} className={s.cover} style={{ objectPosition: w.pos }} sizes="(min-width: 760px) 45vw, 85vw" alt={w.alt} />
-              </li>
-            ))}
-          </ul>
+          <PhotoCarousel items={portfolio.items} label={portfolio.label} />
         </section>
 
         <Faq copy={faq} />

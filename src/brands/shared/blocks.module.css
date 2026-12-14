@@ -609,3 +609,32 @@
 @media (prefers-reduced-motion: reduce) {
   .offerTrack { animation: none; }
 }
+
+/* ---------- photo carousel (PhotoCarousel.jsx) ----------
+   Tall rounded cards on a scroll-snap row; the centred one is full size,
+   the neighbours peek smaller and dimmer. Side padding lets the first and
+   last cards reach the middle. */
+.carousel { --card-w: clamp(15rem, 70vw, 23rem); margin-inline: calc(var(--bk-gutter, 1rem) * -1); }
+.carouselTrack {
+  margin: 0; padding: 0.5rem calc(50% - var(--card-w) / 2); list-style: none;
+  display: flex; gap: clamp(0.75rem, 2vw, 1.25rem); overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.carouselTrack::-webkit-scrollbar { display: none; }
+.carouselCard {
+  position: relative; flex: 0 0 var(--card-w); aspect-ratio: 7 / 10; overflow: hidden;
+  border-radius: 16px; background: var(--bk-surface); scroll-snap-align: center;
+  transform: scale(0.9); opacity: 0.55; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+}
+.carouselCard[data-active] { transform: none; opacity: 1; }
+.carouselImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.carouselNav { margin-top: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.carouselBtn {
+  width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--bk-line); background: transparent; color: var(--bk-ink); font-size: 1.1rem; cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+.carouselBtn:hover:not(:disabled) { border-color: var(--bk-ink); }
+.carouselBtn:disabled { opacity: 0.35; cursor: default; }
+.carouselCount { min-width: 3.5rem; text-align: center; color: var(--bk-muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .carouselCard { transition: none; } }

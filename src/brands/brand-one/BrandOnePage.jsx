@@ -14,6 +14,7 @@ import OtherServices from '../shared/OtherServices.jsx';
 import PpfIntro from '../shared/PpfIntro.jsx';
 import PpfEducation from '../shared/PpfEducation.jsx';
 import OfferBar from '../shared/OfferBar.jsx';
+import PhotoCarousel from '../shared/PhotoCarousel.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
@@ -163,13 +164,7 @@ export default function BrandOnePage() {
             <p className={s.kicker}>{work.kicker}</p>
             <h2 id="work-title" className={s.h2}>{work.title}</h2>
           </div>
-          <ul className={s.workGrid}>
-            {work.items.map((w) => (
-              <li key={w.image} className={s.workItem}>
-                <Picture {...IMG[w.image]} className={s.cover} style={{ objectPosition: w.pos }} sizes="(min-width: 1000px) 34vw, (min-width: 700px) 50vw, 80vw" alt={w.alt} />
-              </li>
-            ))}
-          </ul>
+          <PhotoCarousel items={work.items} label={work.title} />
         </section>
 
         <HowItWorks copy={howItWorks} />
