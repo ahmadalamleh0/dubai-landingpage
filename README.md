@@ -91,7 +91,8 @@ site on its own domain.
 | --- | --- |
 | `brand` | `name`, `logo` (null = typographic placeholder), `favicon` (null = no icon, never the Wraptors one), `whatsapp` (digits only), `phoneDisplay`, `phoneHref` |
 | `site.url` | The brand's own domain (`https://…`, no path). null = always noindex |
-| `analytics.ga4Id` | The brand's own GA4 measurement ID (`G-…`). null = no analytics |
+| `analytics.ga4Id` | The brand's own GA4 measurement ID (`G-…`). null = no GA4 |
+| `analytics.metaPixelId` | The brand's own Meta Pixel ID (digits, as a string). null = no Pixel |
 | `theme` | Colours (each key becomes a CSS variable) |
 | `packages` | Price per package (`clear-ppf`, `colour-ppf`, `vinyl-wrap`), photo, crop and alt text |
 | `seo` | Title, description, Open Graph text, share image (`public/brands/<id>/og.jpg`, 1200×630), theme colour. Prices in the description come from `packages` |
@@ -108,9 +109,10 @@ details: `src/shared/studio.js` (also used by /quote/).
 The package builder (both brands, right after the hero) is a one-screen
 app: car on the left and options on the right on desktop, everything inside
 100svh on phones. It uses Archivo (self-hosted variable font,
-`public/fonts/archivo-var-latin.woff2`). Brand Two's location
-(`location.plain`) sits on the page background with a road-map embed; Brand
-One keeps /quote/'s dark satellite version.
+`public/fonts/archivo-var-latin.woff2`). Both brands end the
+location block with the same card in their accent colour (pin + address,
+road-map embed, Open in Maps); the areas list above it is /quote/'s dark
+version on Brand One and plain (`location.plain`) on Brand Two.
 Editing one brand's `config.js` can't change the other: the standalone build
 fails if a brand's output contains the other brand's name, domain or GA4 ID.
 "Wraptors Dubai" is allowed: the footer credits it ("Powered by Wraptors
@@ -128,7 +130,7 @@ branding checks, what was removed and why).
 
 A brand page is `index, follow`, with canonical, `og:url`/`og:image`,
 JSON-LD (Organization, WebPage, Service with the three AED offers) and
-`sitemap.xml`, and loads its GA4, **only** when all three hold:
+`sitemap.xml`, and loads its GA4 and Meta Pixel, **only** when all three hold:
 
 1. built on its own: `BRAND=<id> npm run build:brand`;
 2. `BRAND_PUBLIC=1` is set (set it only on the production environment);
@@ -136,9 +138,16 @@ JSON-LD (Organization, WebPage, Service with the three AED offers) and
 
 Anything else (local builds, preview deploys, `/brand-one/` and `/brand-two/`
 inside the combined landing build) is `noindex, nofollow` with
-`robots.txt: Disallow: /` and no analytics. The standalone output also ships
-`_headers` that send `X-Robots-Tag: noindex` on any `*.pages.dev` address,
-and a branded `404.html`.
+`robots.txt: Disallow: /` and no analytics. Even in the public build, the
+tags load only when the page is opened on `site.url`'s hostname or its `www`
+twin (`analyticsScript()` in `head.js`), so the production deploy's
+`*.pages.dev` alias sends no hits. The standalone output also ships `_headers`
+(`X-Robots-Tag: noindex` on any `*.pages.dev` address; `nosniff`,
+`X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy` on
+everything) and a branded `404.html`.
+
+Every environment variable the project reads is listed in `.env.example`
+(none are secrets; IDs that are public by nature stay in `config.js`).
 
 ### Deploying on Cloudflare Pages (not done yet)
 
@@ -152,7 +161,7 @@ One Pages project per brand, both connected to this repo:
 | Env (production only) | `BRAND_PUBLIC=1` | `BRAND_PUBLIC=1` |
 | Custom domain | the brand's domain = `site.url` | the brand's domain = `site.url` |
 
-Order: fill `site.url` and `analytics.ga4Id` in that brand's `config.js`,
+Order: fill `site.url`, `analytics.ga4Id` and `analytics.metaPixelId` in that brand's `config.js`,
 commit, create the project with the settings above, add the custom domain,
 then check `view-source:` shows `index, follow` and the canonical on the
 domain while the `*.pages.dev` address still sends `X-Robots-Tag: noindex`.
@@ -160,8 +169,13 @@ The existing landing deploy (`npm run build`, `dist/`) is unaffected.
 
 ### Analytics: what counts as what
 
-Events go to `dataLayer` and, in a brand's public build, to its own GA4;
-`page_id` (`brand-one` / `brand-two`) identifies the brand.
+Events go to `dataLayer` and, in a brand's public build, to its own GA4
+and Meta Pixel; `page_id` (`brand-one` / `brand-two`) identifies the brand.
+GA4 gets `page_view` from its config call; Meta gets `PageView`, `Contact`
+(WhatsApp and phone clicks), `Lead` (only `generate_lead`) and the custom
+`cta_click`, `package_select`, `form_start`, `form_submit`,
+`WhatsAppEnquiryHandoff`, with the same parameter allowlist as /quote/ (no
+name, phone, vehicle or free text).
 
 | Event | Meaning |
 | --- | --- |

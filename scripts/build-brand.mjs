@@ -9,7 +9,8 @@
 //
 // Indexing and analytics (src/brands/shared/head.js):
 //   BRAND_PUBLIC=1 AND config site.url set → index, canonical, sitemap,
-//     structured data, GA4 (if analytics.ga4Id is set).
+//     structured data, GA4 / Meta Pixel (if their IDs are set; they load on
+//     site.url's hostname only).
 //   otherwise (previews, no domain yet)     → noindex, robots.txt Disallow,
 //     no sitemap, no analytics.
 // Every build also sends X-Robots-Tag: noindex on *.pages.dev addresses, so a
@@ -74,7 +75,6 @@ for (const key of imageKeys) {
   for (const w of img.widths) await copy(`/img/${img.name}-${w}.webp`);
 }
 for (const f of ['/fonts/manrope-latin.woff2', '/fonts/bebas-neue-latin.woff2', '/fonts/archivo-var-latin.woff2']) await copy(f);
-if (cfg.location && !cfg.location.plain) await copy('/img/dubai-satellite.webp'); // Visit Us map still (dark version only)
 if (cfg.builder) for (const b of BODY_STYLES) { const img = cfg.builder.bodyImages?.[b.id] ?? b.image; if (img) await copy(img); } // builder body-style pictures (brand's own when set)
 for (const svc of cfg.otherServices?.items || []) await copy(svc.image); // Explore other services
 await copy(cfg.seo.ogImage);
@@ -98,7 +98,16 @@ await writeFile(join(out, '404.html'), `<!doctype html>
 <style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:1rem;text-align:center;background:${bg};color:${fg};font:17px/1.6 system-ui,sans-serif}a{color:inherit;font-weight:700}</style></head>
 <body><h1 style="margin:0;font-size:1.6rem">Page not found</h1><p style="margin:0"><a href="/">Back to ${cfg.brand.name}</a></p></body></html>
 `);
-await writeFile(join(out, '_headers'), `/assets/*
+// Security headers on every response (no CSP: the page needs inline JSON-LD
+// and tag loaders, gtag/fbevents and the Google Maps embed; a CSP would need
+// maintaining per tag change). The page is never framed by another site.
+await writeFile(join(out, '_headers'), `/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=()
+
+/assets/*
   Cache-Control: public, max-age=31536000, immutable
 
 /
@@ -124,7 +133,7 @@ await walk(out);
 const problems = [];
 // The footer credits Wraptors Dubai by name and links its site (client
 // request, 2026-12-14), so only the OTHER brand is forbidden now.
-const forbidden = [other, otherCfg.brand.name, ...(otherCfg.site.url ? [otherCfg.site.url] : []), ...(otherCfg.analytics.ga4Id ? [otherCfg.analytics.ga4Id] : [])];
+const forbidden = [other, otherCfg.brand.name, ...(otherCfg.site.url ? [otherCfg.site.url] : []), ...(otherCfg.analytics.ga4Id ? [otherCfg.analytics.ga4Id] : []), ...(otherCfg.analytics.metaPixelId ? [otherCfg.analytics.metaPixelId] : [])];
 for (const f of files.filter((p) => /\.(html|js|css|txt|xml)$/.test(p) || p.endsWith('_headers'))) {
   const text = await readFile(f, 'utf8');
   for (const word of forbidden) if (text.includes(word)) problems.push(`${relative(out, f)} contains "${word}"`);
@@ -138,5 +147,6 @@ if (problems.length) {
   console.error(`[build-brand ${id}] FAILED:\n  - ${[...new Set(problems)].join('\n  - ')}`);
   process.exit(1);
 }
-log(`${pub ? 'PUBLIC: index, follow at ' + cfg.site.url : 'noindex (preview or no domain yet)'}; GA4 ${pub && cfg.analytics.ga4Id ? 'on' : 'off'}`);
+const onOff = (v) => (pub && v ? 'on' : 'off');
+log(`${pub ? 'PUBLIC: index, follow at ' + cfg.site.url : 'noindex (preview or no domain yet)'}; GA4 ${onOff(cfg.analytics.ga4Id)}; Meta Pixel ${onOff(cfg.analytics.metaPixelId)}`);
 log(`${files.length} files in ${relative(root, out)}/`);

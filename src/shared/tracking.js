@@ -64,6 +64,7 @@ const META_CUSTOM = {
   form_submit: 'form_submit',
   service_click: 'service_click',
   offer_select: 'offer_select',
+  package_select: 'package_select', // brand pages only (/quote/ never sends it)
   enquiry_whatsapp_handoff: 'WhatsAppEnquiryHandoff',
 };
 // The valid form submit also opens WhatsApp (whatsapp_click, location
