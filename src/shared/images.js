@@ -40,6 +40,7 @@ export const IMG = {
   clearFilmStretch: { name: 'clear-film-stretch', widths: [480, 800, 1076], w: 1076, h: 2010 },
   redViperPpf: { name: 'red-viper-ppf', widths: [480, 800, 1088], w: 1088, h: 2048 },
   porsche996Red: { name: 'porsche-996-red', widths: [480, 800, 1080], w: 1080, h: 1350 },
+  ppfExplained: { name: 'ppf-explained', widths: [800, 1448], w: 1448, h: 1086 },
   porscheChalk: { name: 'porsche-chalk-front', widths: [480, 800, 1200], w: 1200, h: 1599 },
   // Brand One hero (client, 2026-12-14): Landing page PPF/610742983_…_n.jpg,
   // only 640 wide at source. The "Wraptors" plate frame is blurred.

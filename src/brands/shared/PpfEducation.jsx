@@ -13,6 +13,9 @@ import k from './blocks.module.css';
 // `ppfEducation`.
 // `showIntro={false}` drops the "What is PPF?" copy + photo, and
 // `showCta={false}` the "Ready to protect your vehicle?" prompt (Brand Two).
+// `copy.figure` swaps the intro for one full-width explainer graphic (Brand
+// One, client, 2026-12-15); the heading stays for screen readers and search,
+// and phones also get the callouts as text (they're too small in the image).
 export default function PpfEducation({ brand, copy, showIntro = true, showCta = true }) {
   const photo = IMG[copy.photo.image];
   return (
@@ -21,7 +24,17 @@ export default function PpfEducation({ brand, copy, showIntro = true, showCta = 
       className={k.edu}
       {...(showIntro ? { 'aria-labelledby': 'edu-title' } : { 'aria-label': copy.eyebrow })}
     >
-      {showIntro && <div className={k.eduIntro}>
+      {showIntro && copy.figure && <figure className={k.eduFigure}>
+        <h2 id="edu-title" className="sr-only">{copy.title}</h2>
+        <Picture {...IMG[copy.figure.image]} className={k.eduFigureImg} sizes="(min-width: 1240px) 1240px, 100vw" alt={copy.figure.alt} />
+        {copy.figure.notes && (
+          <ul className={k.eduNotes}>
+            {copy.figure.notes.map((n) => <li key={n.title}><strong>{n.title}</strong> {n.text}</li>)}
+          </ul>
+        )}
+      </figure>}
+
+      {showIntro && !copy.figure && <div className={k.eduIntro}>
         <div className={k.eduText}>
           <p className={k.eduEyebrow}>{copy.eyebrow}</p>
           <h2 id="edu-title" className={k.blockTitle}>{copy.title}</h2>

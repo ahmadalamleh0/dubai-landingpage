@@ -159,7 +159,20 @@ export const location = shared.location(brand);
 export const otherServices = shared.otherServices;
 export const brandIntro = shared.brandIntro(brand);
 export const features = shared.features;
-export const ppfEducation = shared.ppfEducation(brand, { image: 'urusFront', pos: '50% 45%', alt: 'Clear paint protection film being fitted over the front of a Lamborghini Urus' });
+// "What is PPF": the client's explainer graphic, full width (2026-12-15).
+// Its "5-year warranty" callout was painted out: this page offers 12 years.
+export const ppfEducation = {
+  ...shared.ppfEducation(brand, { image: 'urusFront', pos: '50% 45%', alt: 'Clear paint protection film being fitted over the front of a Lamborghini Urus' }),
+  figure: {
+    image: 'ppfExplained',
+    alt: 'Black Lamborghini Huracán with its paint protection film panels drawn around it: self-healing protection, hydrophobic surface and crystal gloss finish',
+    notes: [
+      { title: 'Self-healing protection', text: 'Minor scratches disappear with heat, keeping your vehicle looking fresh longer.' },
+      { title: 'Hydrophobic surface', text: 'Water, dirt, and road grime slide off easily for simpler maintenance and a cleaner finish.' },
+      { title: 'Crystal gloss finish', text: 'Enhances paint depth and shine while maintaining a factory-like appearance.' },
+    ],
+  },
+};
 
 export const enquiry = {
   kicker: 'Enquire',
