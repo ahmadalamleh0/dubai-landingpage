@@ -113,7 +113,6 @@ export const portfolio = {
   items: [
     { image: 'sclassFoam', alt: 'Silver Mercedes S-Class covered in snow foam in the studio', pos: '50% 60%' }, // client, 2026-12-15 (1st photo)
     { image: 'urusMatteRear', alt: 'Matte black Lamborghini Urus from the rear, next to a silver Mercedes S-Class in the studio', pos: '50% 70%' }, // client, 2026-12-15 (2nd photo; story sticker and status bar cropped out)
-    { image: 'mercedesClearFilm', alt: 'Installer smoothing clear film over the bonnet of a black Mercedes-AMG', pos: '50% 45%' }, // client, 2026-12-15 (was the Clear PPF card photo; 2nd photo)
     { image: 'yellowHood', alt: 'Bonnet and headlight of a yellow Ferrari', pos: '50% 50%' },
     { image: 'urusPurple', alt: 'Purple Lamborghini Urus under the studio strip lights', pos: '50% 50%' }, // client, 2026-12-15 (4th photo)
     { image: 'porscheLilacWrap', alt: 'Lilac vinyl wrap being fitted over the rear bumper of a white Porsche', pos: '50% 50%' }, // client, 2026-12-15 (was the Vinyl Wrap card photo)
@@ -150,7 +149,7 @@ export const priceBadge = { small: 'Free', big: 'Ceramic coating' };
 
 export const paintLayers = shared.paintLayers;
 export const howItWorks = shared.howItWorks([
-  { image: 'yellowF8', pos: '50% 60%', alt: 'Yellow Ferrari F8 in the studio under strip lights' },
+  { image: 'mercedesClearFilm', pos: '50% 40%', alt: 'Installer smoothing clear film over the bonnet of a black Mercedes-AMG' }, // client, 2026-12-15 (moved from the photos)
   { image: 'porscheInstall', pos: '50% 40%', alt: 'Installer working on the front of a blue Porsche' },
   { image: 'yellowInstall', pos: '50% 50%', alt: 'Hands fitting film around the headlight of a yellow car' },
   { image: 'urusGrey', pos: '50% 50%', alt: 'Grey Lamborghini Urus under the studio lights' },
