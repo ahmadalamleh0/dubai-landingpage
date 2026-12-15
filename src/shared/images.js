@@ -32,6 +32,8 @@ export const IMG = {
   mercedesClearFilm: { name: 'mercedes-clear-film', widths: [480, 800, 1080], w: 1086, h: 1448 },
   gwagonGreyStudio: { name: 'gwagon-grey-studio', widths: [480, 800, 1080], w: 1094, h: 1459 },
   porscheLilacWrap: { name: 'porsche-lilac-wrap', widths: [480, 794], w: 794, h: 1058 },
+  urusWrapTeam: { name: 'urus-wrap-team', widths: [480, 640], w: 640, h: 853 },
+  sclassFoam: { name: 'sclass-foam', widths: [480, 800, 1080], w: 1080, h: 1532 },
   porscheChalk: { name: 'porsche-chalk-front', widths: [480, 800, 1200], w: 1200, h: 1599 },
   // Brand One hero (client, 2026-12-14): Landing page PPF/610742983_…_n.jpg,
   // only 640 wide at source. The "Wraptors" plate frame is blurred.

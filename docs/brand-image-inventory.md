@@ -114,3 +114,11 @@ service pages. They use copies in `public/brands/shared/svc-*-480.webp`;
 | `porsche-lilac-wrap` (new) | Two | Vinyl Wrap package | `Downloads/da154898-6aa1-4b16-aecb-70c6dcf24994.jpg` | Phone screenshot: cropped below the wall, which removes the status bar and a large white graffiti/logo mark on the back wall. Location unknown |
 | `urus-grey-studio`, `huracan-street` | One | Why choose us, cards 01 and 03 | existing | Not shown elsewhere on Brand One |
 | `urus-front-film`, `mclaren-satin-wheel` | Two | Why choose us, cards 02 and 03 | existing | Not shown elsewhere on Brand Two |
+
+### Brand Two Vinyl Wrap card, 2026-12-15
+
+| File | Brand | Used for | Source | Notes |
+| --- | --- | --- | --- | --- |
+| `urus-wrap-team` (new) | Two | Vinyl Wrap package card | `Downloads/958103660_18026439182954816_5121147461257897621_n.jpg` (640×853) | **Shows Wraptors branding** (shirt prints and the lit wall sign). Used at the client's explicit request on 2026-12-15, overriding the no-Wraptors-branding rule for this photo. Low resolution. CONFIRM usage rights |
+| `porsche-lilac-wrap` | Two | Moved to the photos carousel (2nd photo) | as above | — |
+| `sclass-foam` (new) | Two | Photos carousel, 2nd photo | `Landing page PPF/WhatsApp Image 2026-12-15 at 10.12.14 AM.jpeg` | **Shows a large "Wraptors Dubai" wall sign** and a city neon sign. Used at the client's explicit request on 2026-12-15. Top status strip trimmed. CONFIRM usage rights |

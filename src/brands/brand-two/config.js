@@ -71,8 +71,8 @@ export const packages = buildPackages([
   },
   {
     id: 'vinyl-wrap', price: 6500,
-    image: 'porscheLilacWrap', imagePosition: '50% 50%', // client, 2026-12-15
-    imageAlt: 'Lilac vinyl wrap being fitted over the rear bumper of a white Porsche',
+    image: 'urusWrapTeam', imagePosition: '50% 50%', // client, 2026-12-15 (replaced the lilac Porsche, now in the photos)
+    imageAlt: 'Installers fitting vinyl wrap to the front of a blue Lamborghini Urus in the studio',
   },
 ]);
 
@@ -112,6 +112,8 @@ export const portfolio = {
   label: 'Portfolio', // not shown; the section is photos only
   items: [
     { image: 'porscheChalk', alt: 'Chalk-coloured Porsche 911, bonnet and headlight', pos: '50% 45%' },
+    { image: 'sclassFoam', alt: 'Silver Mercedes S-Class covered in snow foam in the studio', pos: '50% 60%' }, // client, 2026-12-15 (2nd photo)
+    { image: 'porscheLilacWrap', alt: 'Lilac vinyl wrap being fitted over the rear bumper of a white Porsche', pos: '50% 50%' }, // client, 2026-12-15 (was the Vinyl Wrap card photo)
     { image: 'gwagon', alt: 'Mercedes G-Class covered in foam during preparation', pos: '50% 50%' },
     { image: 'yellowHood', alt: 'Bonnet and headlight of a yellow Ferrari', pos: '50% 50%' },
     { image: 'ferrariWheel', alt: 'Gold wheel on a white Ferrari', pos: '50% 50%' },
