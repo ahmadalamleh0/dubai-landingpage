@@ -113,9 +113,9 @@ export const portfolio = {
   items: [
     { image: 'sclassFoam', alt: 'Silver Mercedes S-Class covered in snow foam in the studio', pos: '50% 60%' }, // client, 2026-12-15 (1st photo)
     { image: 'mercedesClearFilm', alt: 'Installer smoothing clear film over the bonnet of a black Mercedes-AMG', pos: '50% 45%' }, // client, 2026-12-15 (was the Clear PPF card photo; 2nd photo)
+    { image: 'yellowHood', alt: 'Bonnet and headlight of a yellow Ferrari', pos: '50% 50%' },
     { image: 'porscheLilacWrap', alt: 'Lilac vinyl wrap being fitted over the rear bumper of a white Porsche', pos: '50% 50%' }, // client, 2026-12-15 (was the Vinyl Wrap card photo)
     { image: 'gwagon', alt: 'Mercedes G-Class covered in foam during preparation', pos: '50% 50%' },
-    { image: 'yellowHood', alt: 'Bonnet and headlight of a yellow Ferrari', pos: '50% 50%' },
     { image: 'ferrariWheel', alt: 'Gold wheel on a white Ferrari', pos: '50% 50%' },
   ],
 };
