@@ -12,7 +12,6 @@ import Faq from '../shared/Faq.jsx';
 import CallbackForm from '../shared/CallbackForm.jsx';
 import Location from '../shared/Location.jsx';
 import OtherServices from '../shared/OtherServices.jsx';
-import FeatureRow from '../shared/FeatureRow.jsx';
 import PpfIntro from '../shared/PpfIntro.jsx';
 import PpfEducation from '../shared/PpfEducation.jsx';
 import OfferBar from '../shared/OfferBar.jsx';
@@ -20,7 +19,7 @@ import PhotoCarousel from '../shared/PhotoCarousel.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, faq, footer, hero, howItWorks, location, nav, offerBar, features, otherServices, ppfIntro, ppfEducation, trustPill,
+  brand, builder, callback, faq, footer, hero, howItWorks, location, nav, offerBar, otherServices, ppfIntro, ppfEducation, trustPill,
   packages, packagesSection, paintLayers, portfolio, priceBadge, theme,
 } from './config.js';
 import k from '../shared/blocks.module.css';
@@ -98,8 +97,6 @@ export default function BrandTwoPage() {
         </section>
 
         <PpfIntro copy={ppfIntro} />
-
-        <FeatureRow copy={features} />
 
         <PaintLayers copy={paintLayers} />
 
