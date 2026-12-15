@@ -65,8 +65,8 @@ export const packages = buildPackages([
   },
   {
     id: 'colour-ppf', price: 15000,
-    image: 'mclarenSatin', imagePosition: '50% 50%',
-    imageAlt: 'Satin black McLaren, front wing and headlight',
+    image: 'corvetteOrange', imagePosition: '50% 42%', // client, 2026-12-15
+    imageAlt: 'Orange Chevrolet Corvette, bonnet and front end',
   },
   {
     id: 'vinyl-wrap', price: 5500,
