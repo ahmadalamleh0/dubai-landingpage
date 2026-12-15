@@ -61,8 +61,8 @@ export const theme = {
 export const packages = buildPackages([
   {
     id: 'clear-ppf', price: 11000,
-    image: 'mercedesClearFilm', imagePosition: '50% 45%', // client, 2026-12-15
-    imageAlt: 'Installer smoothing clear film over the bonnet of a black Mercedes-AMG',
+    image: 'porscheTargaPpf', imagePosition: '50% 58%', // client, 2026-12-15 (the AMG photo moved to the photos, 1st)
+    imageAlt: 'Installer fitting clear film to the door of a black Porsche 911 Targa',
   },
   {
     id: 'colour-ppf', price: 16000,
@@ -111,6 +111,7 @@ export const packagesSection = {
 export const portfolio = {
   label: 'Portfolio', // not shown; the section is photos only
   items: [
+    { image: 'mercedesClearFilm', alt: 'Installer smoothing clear film over the bonnet of a black Mercedes-AMG', pos: '50% 45%' }, // client, 2026-12-15 (was the Clear PPF card photo)
     { image: 'porscheChalk', alt: 'Chalk-coloured Porsche 911, bonnet and headlight', pos: '50% 45%' },
     { image: 'sclassFoam', alt: 'Silver Mercedes S-Class covered in snow foam in the studio', pos: '50% 60%' }, // client, 2026-12-15 (2nd photo)
     { image: 'porscheLilacWrap', alt: 'Lilac vinyl wrap being fitted over the rear bumper of a white Porsche', pos: '50% 50%' }, // client, 2026-12-15 (was the Vinyl Wrap card photo)
