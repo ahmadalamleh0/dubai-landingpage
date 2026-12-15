@@ -154,7 +154,6 @@ export default function BrandTwoPage() {
 
         <section id="packages" className={s.packages} aria-labelledby="packages-title">
           <div className={s.head}>
-            <p className={s.kicker}>{packagesSection.kicker}</p>
             <h2 id="packages-title" className={s.h2}>{packagesSection.title}</h2>
           </div>
           <div className={s.pkgToggle} role="group" aria-label="Show a package">

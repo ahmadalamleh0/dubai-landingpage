@@ -104,8 +104,8 @@ export const hero = {
 };
 
 export const packagesSection = {
-  kicker: 'Limited time offer', // client wording, 2026-12-15
-  title: 'Choose the finish. Ceramic coating is on us.',
+  // Heading only, no eyebrow (client, 2026-12-15).
+  title: 'Limited time offer',
 };
 
 export const portfolio = {
