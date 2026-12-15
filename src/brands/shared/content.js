@@ -41,7 +41,7 @@ export function howItWorks(photos) {
     items: [
       {
         title: 'A short call',
-        text: 'We talk through your car and the package, and confirm the price. Any time from 9 am to 7 pm, Monday to Saturday.',
+        text: 'We talk through your car and the package, and confirm the price. Monday to Saturday, 9 am to 7 pm (Fridays from 9:30).',
         ...photos[0],
       },
       {
@@ -72,12 +72,12 @@ export function faq(packages) {
     items: [
       { q: 'How long will you have my car?', a: 'It depends on the car and the package. We confirm the timing with your quote, before you book.' },
       { q: 'How long is the warranty?', a: `${clear.name} and ${colour.name} come with a ${WARRANTY_YEARS}-year warranty. For ${wrap.name}, we confirm the warranty with your quote.` },
-      { q: 'How does booking work?', a: 'Build your package or message us on WhatsApp. We confirm the price for your car, then book a day that suits you at the studio in Al Quoz.' },
+      { q: 'How does booking work?', a: 'Build your package or message us on WhatsApp. We confirm the price for your car, then book a day that suits you at our studio in Al Quoz.' },
       { q: 'Are the prices on this site final?', a: 'Each package price is shown plus VAT, with complimentary ceramic coating included. We confirm the price for your car before you book.' },
-      { q: 'Do I need film if I am getting a ceramic coating?', a: 'They do different jobs. Film is a physical layer that takes stone chips and light scratches. Ceramic coating adds gloss and makes the car easier to wash. Every package here includes complimentary ceramic coating.' },
+      { q: 'Do I need film if I am getting a ceramic coating?', a: 'They do different jobs. Film is a physical layer that takes stone chips and light scratches. Ceramic coating adds gloss and makes the car easier to wash. Every package we offer includes complimentary ceramic coating.' },
       { q: `${clear.name}, ${colour.name} or ${wrap.name}: what is the difference?`, a: `${clear.name}: ${clear.summary} ${colour.name}: ${colour.summary} ${wrap.name}: ${wrap.summary}` },
       { q: 'Can the film be removed later?', a: 'Yes. When it is removed professionally, the film comes off and leaves the factory paint underneath intact.' },
-      { q: 'Where are you?', a: 'At the studio: 32 9B St, Unit B05, Al Quoz Industrial Area 4, Dubai. Open Monday to Saturday.' },
+      { q: 'Where are you?', a: 'At our studio: 32 9B St, Unit B05, Al Quoz Industrial Area 4, Dubai. Open Monday to Saturday.' },
     ],
   };
 }
@@ -137,10 +137,10 @@ export const paintLayers = {
 export function whyChoose(brand, photos = {}) {
   return {
     title: 'Why choose us?', // client, 2026-12-15 (not the brand name)
-    lead: `From premium paint protection film to expert installation, ${brand.name} combines quality materials, attention to detail and professional automotive care to keep your vehicle looking its best.`,
+    lead: `From premium paint protection film to expert installation, we combine quality materials, attention to detail and professional automotive care to keep your vehicle looking its best.`,
     label: `Reasons to choose ${brand.name}`,
     items: [
-      { icon: 'shield', title: 'Experience you can trust', text: `With experience in automotive protection and customisation, ${brand.name} understands what it takes to protect and maintain premium vehicles. Every installation is approached with attention to detail and a focus on a quality finish.` },
+      { icon: 'shield', title: 'Experience you can trust', text: `With experience in automotive protection and customisation, we understand what it takes to protect and maintain premium vehicles. We approach every installation with attention to detail and a focus on a quality finish.` },
       { icon: 'hand', title: 'Professional installation', text: "Paint protection is only as good as its installation. Our team uses professional techniques and careful application so the film follows your vehicle's contours with a clean, precise finish." },
       { icon: 'layers', title: 'Premium paint protection films', text: "Choose Clear or Colour PPF to protect your vehicle's original paint while keeping its appearance, in the finish that suits your car and your style." },
       { icon: 'car', title: 'Options for every vehicle', text: 'Clear PPF, Colour PPF or a full vinyl wrap, for coupes, sedans, hatchbacks, SUVs and pickups. Build your package to see the starting price for your car.' },
@@ -153,7 +153,7 @@ export function location(brand) {
   return {
     areas: {
       title: 'PPF Installation Across Dubai',
-      lead: `${brand.name} installs paint protection film and wraps for drivers across these Dubai areas, from the studio in Al Quoz.`,
+      lead: 'We install paint protection film and wraps for drivers across these Dubai areas, from our studio in Al Quoz.',
       studioArea: STUDIO.area,
       studioTag: 'Studio',
       areas: AREAS,
@@ -180,13 +180,13 @@ export function location(brand) {
 // brand sells it), the brand's own social accounts, Privacy and Terms pages.
 // workHref: the brand's photo section (#work / #portfolio). ceramicHref:
 // where the ceramic link goes (Brand Two has no ceramic section).
-export function footer({ description, workHref, ceramicHref = '#ceramic' }) {
+export function footer({ description, workHref, ceramicHref = '#ceramic', contactHref = '#enquire' }) {
   return {
     description,
     columns: [
       { title: 'Company', links: [
         { label: 'Our services', href: '#packages' },
-        { label: 'Contact', href: '#enquire' },
+        { label: 'Contact', href: contactHref },
         { label: 'Request a call', href: '#callback' },
         { label: 'Visit the studio', href: '#visit-us' },
       ] },
@@ -276,7 +276,7 @@ export function ppfIntro(brand) {
   return {
     eyebrow: 'Paint Protection Film · Dubai',
     title: 'PPF for Cars in Dubai',
-    lead: `Protect your car’s original paint with professional Paint Protection Film (PPF) from ${brand.name.replace(/ /g, '\u00a0')}, fitted at our studio in Al Quoz, Dubai.`,
+    lead: `Protect your car’s original paint with professional Paint Protection Film (PPF), fitted by our team at our studio in Al Quoz, Dubai.`,
     body: [
       'Dubai’s intense sun, road debris, sand and everyday driving conditions can take a toll on your vehicle’s exterior.',
       'PPF adds a transparent protective layer that helps defend against stone chips, minor scratches, surface abrasions and environmental contaminants.',
@@ -316,7 +316,7 @@ export function ppfEducation(brand, photo) {
     },
     cta: {
       title: 'Ready to protect your vehicle?',
-      text: `Explore your PPF options in Dubai with ${brand.name}. Message us and we’ll talk you through vehicle paint protection for your car.`,
+      text: `Explore your PPF options with us. Message us and we’ll talk you through paint protection for your car.`,
       button: 'Ask on WhatsApp',
     },
   };

@@ -2,10 +2,10 @@ import { useRef, useState } from 'react';
 import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
-import BrandEnquiryForm, { enquiryText } from '../shared/BrandEnquiryForm.jsx';
+import { enquiryText } from '../shared/BrandEnquiryForm.jsx';
 import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock, WarrantyTag } from '../shared/brandKit.jsx';
 import { CURRENCY, PRICE_NOTE, formatPrice } from '../shared/services.js';
-import HowItWorks from '../shared/HowItWorks.jsx';
+import HowCircles from './HowCircles.jsx';
 import Faq from '../shared/Faq.jsx';
 import PackageBuilder from '../shared/PackageBuilder.jsx';
 import CallbackForm from '../shared/CallbackForm.jsx';
@@ -19,12 +19,11 @@ import WhyChoose from '../shared/WhyChoose.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfEducation, whyChoose, warranty, packages, packagesSection, theme, work,
+  brand, builder, callback, ceramic, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfEducation, whyChoose, warranty, packages, packagesSection, theme, work,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
 const PAGE_ID = 'brand-one';
-const FORM_ID = 'brand-one-enquiry';
 const CALLBACK_ID = 'brand-one-callback';
 const pad = (i) => String(i + 1).padStart(2, '0');
 
@@ -55,23 +54,22 @@ function WaLink({ className, location, text, children }) {
 export default function BrandOnePage() {
   const [pkgId, setPkgId] = useState(null);
   const heroRef = useRef(null);
-  const enquiryRef = useRef(null);
   const callbackRef = useRef(null);
   const buildRef = useRef(null);
   const [callTopic, setCallTopic] = useState(null);
-  const dockHidden = useDock(heroRef, buildRef, enquiryRef, callbackRef);
+  const dockHidden = useDock(heroRef, buildRef, callbackRef);
 
   const toEnquiry = (e, location) => {
     e?.preventDefault();
     track('cta_click', { location });
-    scrollToId('enquire');
+    scrollToId('build');
   };
   // Builder → Book my call: the call-back form with the package picked.
   const bookCall = (pkg) => { setCallTopic({ name: pkg.name, key: Date.now() }); scrollToId('callback'); };
   const choose = (id, location) => {
     setPkgId(id);
     track('package_select', { package: id, location });
-    scrollToId('enquire');
+    scrollToId('build');
   };
 
   return (
@@ -161,7 +159,7 @@ export default function BrandOnePage() {
           <div className={s.ceramicText}>
             <p className={s.kicker}>{ceramic.kicker}</p>
             <h2 id="ceramic-title" className={s.ceramicTitle}>{ceramic.title}</h2>
-            <p className={s.ceramicLead}>{ceramic.lead}</p>
+            {ceramic.lead && <p className={s.ceramicLead}>{ceramic.lead}</p>}
           </div>
         </section>
 
@@ -173,38 +171,22 @@ export default function BrandOnePage() {
           <PhotoCarousel items={work.items} label={work.title} />
         </section>
 
-        <HowItWorks copy={howItWorks} />
+        <HowCircles copy={howItWorks} lead={howItWorks.lead}>
+          <WaLink location="how">
+            {howItWorks.cta}
+            <span className={s.howCtaIcon} aria-hidden="true">↗</span>
+          </WaLink>
+        </HowCircles>
 
-        <section id="enquire" className={s.enquire} aria-labelledby="enquire-title" ref={enquiryRef}>
-          <div className={s.enquireIntro}>
-            <p className={s.kicker}>{enquiry.kicker}</p>
-            <h2 id="enquire-title" className={s.h2}>{enquiry.title}</h2>
-            <p className={s.lead}>{enquiry.lead}</p>
-            <p className={s.call}>
-              {enquiry.callLabel}{' '}
-              <a href={brand.phoneHref} onClick={() => track('call_click', { location: 'enquire' })}>{brand.phoneDisplay}</a>
-            </p>
-          </div>
-          <BrandEnquiryForm
-            brand={brand}
-            packages={packages}
-            selectedId={pkgId}
-            onSelect={setPkgId}
-            copy={enquiry}
-            s={s}
-            pageId={PAGE_ID}
-            formId={FORM_ID}
-          />
-        </section>
-
-        {/* Areas served + location card before Questions (client, 2026-12-15). */}
-        <Location copy={location} />
-
-        <Faq copy={faq} />
-
+        {/* Enquiry form removed; the call-back sits straight above the
+            location section (client, 2026-12-15). */}
         <div ref={callbackRef} className={s.callbackWrap}>
           <CallbackForm brand={brand} copy={callback} pageId={PAGE_ID} formId={CALLBACK_ID} topic={callTopic} />
         </div>
+
+        <Location copy={location} />
+
+        <Faq copy={faq} />
 
         <OtherServices copy={otherServices} />
       </main>
@@ -219,7 +201,7 @@ export default function BrandOnePage() {
       />
 
       <div className={`${s.dock} ${dockHidden ? s.dockHidden : ''}`} inert={dockHidden}>
-        <a href="#enquire" className={s.btn} onClick={(e) => toEnquiry(e, 'dock')}>{hero.primaryCta}</a>
+        <a href="#build" className={s.btn} onClick={(e) => toEnquiry(e, 'dock')}>{hero.primaryCta}</a>
         <WaLink className={s.dockWa} location="dock"><WhatsAppIcon size={22} /><span className="sr-only">WhatsApp</span></WaLink>
       </div>
     </div>

@@ -109,9 +109,11 @@ export const packagesSection = {
 };
 
 export const ceramic = {
-  kicker: 'Included',
-  title: 'Ceramic coating comes with every package.',
-  lead: 'Clear PPF, Colour PPF or Vinyl Wrap: the ceramic coating is complimentary, not an add-on.',
+  // Client copy, 2026-12-15 (replaces the 'ceramic coating included' line,
+  // which the hero note and packages still state).
+  kicker: 'Our approach',
+  title: 'What we do is not just detailing. It’s care, experience and passion invested in every millimetre of your car.',
+  lead: null,
 };
 
 export const work = {
@@ -128,12 +130,16 @@ export const work = {
 
 // How it works, Questions, call-back and location: shared wording
 // (shared/content.js); photos are this brand's own picks.
-export const howItWorks = shared.howItWorks([
-  { image: 'yellowHood', pos: '50% 50%', alt: 'Bonnet and headlight of a yellow Ferrari' },
-  { image: 'porscheChalk', pos: '50% 45%', alt: 'Chalk-coloured Porsche 911, bonnet and headlight' },
-  { image: 'gwagon', pos: '50% 50%', alt: 'Mercedes G-Class covered in foam during preparation' },
-  { image: 'ferrariNose', pos: '50% 50%', alt: 'Front of a white Ferrari' },
-]);
+export const howItWorks = {
+  lead: 'Four steps from your first call to picking up your car, protected.',
+  cta: 'Ask us on WhatsApp',
+  ...shared.howItWorks([
+    { image: 'yellowHood', pos: '50% 50%', alt: 'Bonnet and headlight of a yellow Ferrari' },
+    { image: 'porscheChalk', pos: '50% 45%', alt: 'Chalk-coloured Porsche 911, bonnet and headlight' },
+    { image: 'gwagon', pos: '50% 50%', alt: 'Mercedes G-Class covered in foam during preparation' },
+    { image: 'ferrariNose', pos: '50% 50%', alt: 'Front of a white Ferrari' },
+  ]),
+};
 export const faq = shared.faq(packages);
 export const callback = shared.callback(packages);
 // Builder cars: the silver studio lineup cut from its black background
@@ -178,10 +184,12 @@ export const nav = [
   { label: 'Packages', href: '#packages' },
   { label: 'Work', href: '#work' },
   { label: 'How it works', href: '#how' },
-  { label: 'Enquire', href: '#enquire' },
+  { label: 'Enquire', href: '#build' }, // the enquiry form was removed (client, 2026-12-15)
 ];
 
 export const footer = shared.footer({
   description: 'Clear PPF, colour PPF and vinyl wraps in Dubai, fitted at our studio in Al Quoz. Three fixed packages with the price on the page, and complimentary ceramic coating with every one.',
   workHref: '#work',
+  contactHref: '#build',
+  ceramicHref: '#packages', // the #ceramic band no longer talks about ceramic coating
 });

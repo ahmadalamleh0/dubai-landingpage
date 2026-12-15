@@ -273,3 +273,9 @@
 }
 
 /* Trust pill above the hero copy. */
+
+/* How it works CTA: the small round arrow from the reference layout. */
+.howCtaIcon {
+  display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+  background: var(--text); color: var(--accent); font-size: 0.95rem; text-decoration: none;
+}

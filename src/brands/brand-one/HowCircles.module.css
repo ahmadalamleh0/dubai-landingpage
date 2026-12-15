@@ -1,0 +1,97 @@
+/* Brand One "How it works": statement left, circular photo steps right
+   (client reference layout, 2026-12-15). Uses the page's --wrap, --text,
+   --muted, --line and --accent. */
+.how {
+  --big: clamp(17rem, 27vw, 26rem);
+  --small: calc(var(--big) * 0.52);
+  --gap: clamp(1.25rem, 2.6vw, 2.5rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  padding: clamp(4.5rem, 9vw, 7.5rem) var(--wrap);
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 4.5rem);
+  overflow: hidden;
+}
+
+/* ---- left: the statement ---- */
+.intro { display: flex; flex-direction: column; min-width: 0; }
+.title {
+  font-weight: 600; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 0.98; letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.lead { margin-top: clamp(1.25rem, 2.5vw, 2rem); max-width: 34ch; color: var(--muted); }
+.introEnd { margin-top: auto; padding-top: 2.5rem; }
+.introEnd a {
+  display: inline-flex; align-items: center; gap: 0.85rem;
+  color: var(--text); font-weight: 700; font-size: 0.95rem; text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.35); text-underline-offset: 0.35em;
+}
+.introEnd a:hover { text-decoration-color: var(--accent); }
+.introEnd a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ---- right: the circles ---- */
+.stage { min-width: 0; display: flex; flex-direction: column; }
+/* Bleeds off the right edge of the page, like the reference. */
+/* vw, not --wrap: --wrap uses 100%, which would resolve against this column. */
+.viewport { overflow: hidden; margin-right: calc(-1 * max(var(--gutter), (100vw - var(--max)) / 2 + var(--gutter))); touch-action: pan-y; }
+.track {
+  margin: 0; padding: 0; list-style: none;
+  display: flex; align-items: flex-start; gap: var(--gap);
+  transform: translateX(calc(var(--i) * -1 * (var(--small) + var(--gap))));
+  transition: transform 0.6s var(--ease);
+}
+.step { flex: none; width: var(--small); transition: width 0.6s var(--ease), opacity 0.4s ease; }
+.step[data-state='on'] { width: var(--big); }
+.step[data-state='past'] { opacity: 0; }
+
+.circle {
+  display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%;
+  overflow: hidden; background: #1a1a1a; cursor: pointer;
+}
+.step[data-state='on'] .circle { cursor: default; }
+.circle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.step[data-state='next'] .circle:hover .img { transform: scale(1.05); }
+
+.caption { margin-top: clamp(1.25rem, 2.4vw, 2rem); max-width: 34rem; transition: opacity 0.4s ease; }
+.step[data-state='next'] .caption { opacity: 0.45; }
+.num { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.05rem; letter-spacing: 0.08em; color: var(--accent); }
+.step[data-state='next'] .num { color: var(--muted); }
+.stepTitle { margin-top: 0.35rem; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+.text { margin-top: 0.45rem; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+.step[data-state='next'] .stepTitle { font-size: 0.95rem; }
+.step[data-state='next'] .text { font-size: 0.85rem; }
+.detail {
+  margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line);
+  display: flex; align-items: center; gap: 0.85rem; font-size: 0.9rem; font-weight: 700;
+}
+.step[data-state='next'] .detail { display: none; }
+
+/* ---- counter + arrows ---- */
+.controls { margin-top: clamp(2rem, 4vw, 3rem); display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2rem); }
+.counter { flex: 1; max-width: 22rem; margin-left: auto; display: grid; gap: 0.5rem; font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { position: relative; height: 1px; background: rgb(255 255 255 / 0.18); }
+.bar span { position: absolute; inset: -0.5px auto -0.5px 0; background: var(--text); transition: width 0.6s var(--ease); }
+.arrow {
+  flex: none; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 0;
+  display: grid; place-items: center; background: var(--text); color: var(--accent); cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.arrow svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.arrow:hover:not(:disabled) { transform: scale(1.06); }
+.arrow:active:not(:disabled) { transform: scale(0.96); }
+.arrow:disabled { opacity: 0.3; cursor: default; }
+.arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---- tablet and phone: stacked, one big circle with the next peeking ---- */
+@media (max-width: 999px) {
+  .how { grid-template-columns: 1fr; --big: min(70vw, 24rem); --small: min(34vw, 12rem); }
+  .introEnd { padding-top: 1.5rem; }
+  .counter { margin-left: 0; }
+}
+@media (max-width: 599px) {
+  .step[data-state='next'] .text { display: none; }
+  .arrow { width: 3rem; height: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track, .step, .img, .caption, .bar span { transition: none; }
+}
