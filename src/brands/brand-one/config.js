@@ -108,14 +108,6 @@ export const packagesSection = {
   cta: 'Get your price today',
 };
 
-export const ceramic = {
-  // Client copy, 2026-12-15 (replaces the 'ceramic coating included' line,
-  // which the hero note and packages still state).
-  kicker: 'Our approach',
-  title: 'What we do is not just detailing. It’s care, experience and passion invested in every millimetre of your car.',
-  lead: null,
-};
-
 export const work = {
   kicker: 'Work',
   title: 'Real cars. Real installations.',
@@ -130,7 +122,11 @@ export const work = {
 
 // How it works, Questions, call-back and location: shared wording
 // (shared/content.js); photos are this brand's own picks.
+// Client reference layout, 2026-12-15: the client's statement is the
+// section heading, "How it works" its label, the steps the circles.
 export const howItWorks = {
+  kicker: 'How it works',
+  statement: 'What we do is not just detailing. It’s care, experience and passion invested in every millimetre of your car.',
   lead: 'Four steps from your first call to picking up your car, protected.',
   cta: 'Ask us on WhatsApp',
   ...shared.howItWorks([
@@ -191,5 +187,5 @@ export const footer = shared.footer({
   description: 'Clear PPF, colour PPF and vinyl wraps in Dubai, fitted at our studio in Al Quoz. Three fixed packages with the price on the page, and complimentary ceramic coating with every one.',
   workHref: '#work',
   contactHref: '#build',
-  ceramicHref: '#packages', // the #ceramic band no longer talks about ceramic coating
+  ceramicHref: '#packages', // no ceramic section on this page
 });

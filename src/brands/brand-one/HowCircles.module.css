@@ -95,3 +95,14 @@
 @media (prefers-reduced-motion: reduce) {
   .track, .step, .img, .caption, .bar span { transition: none; }
 }
+
+/* Statement heading (client reference: the long line, not "How it works"). */
+.kicker {
+  display: inline-flex; align-items: center; gap: 0.7rem; margin-bottom: 1.25rem;
+  color: var(--muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase;
+}
+.kicker::before { content: ''; width: 1.6rem; height: 2px; background: var(--accent); }
+.statement {
+  font-weight: 600; font-size: clamp(2rem, 3.5vw, 3.35rem); line-height: 1.04; letter-spacing: -0.04em;
+  text-wrap: balance;
+}

@@ -19,7 +19,7 @@ import WhyChoose from '../shared/WhyChoose.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, ceramic, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfEducation, whyChoose, warranty, packages, packagesSection, theme, work,
+  brand, builder, callback, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfEducation, whyChoose, warranty, packages, packagesSection, theme, work,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
@@ -155,14 +155,6 @@ export default function BrandOnePage() {
 
         <WhyChoose copy={whyChoose} />
 
-        <section id="ceramic" className={s.ceramic} aria-labelledby="ceramic-title">
-          <div className={s.ceramicText}>
-            <p className={s.kicker}>{ceramic.kicker}</p>
-            <h2 id="ceramic-title" className={s.ceramicTitle}>{ceramic.title}</h2>
-            {ceramic.lead && <p className={s.ceramicLead}>{ceramic.lead}</p>}
-          </div>
-        </section>
-
         <section id="work" className={s.work} aria-labelledby="work-title">
           <div className={s.head}>
             <p className={s.kicker}>{work.kicker}</p>
@@ -171,7 +163,7 @@ export default function BrandOnePage() {
           <PhotoCarousel items={work.items} label={work.title} />
         </section>
 
-        <HowCircles copy={howItWorks} lead={howItWorks.lead}>
+        <HowCircles copy={howItWorks} kicker={howItWorks.kicker} statement={howItWorks.statement} lead={howItWorks.lead}>
           <WaLink location="how">
             {howItWorks.cta}
             <span className={s.howCtaIcon} aria-hidden="true">↗</span>

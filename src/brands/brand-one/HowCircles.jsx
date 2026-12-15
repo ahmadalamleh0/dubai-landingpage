@@ -11,7 +11,7 @@ import c from './HowCircles.module.css';
 // tap on a small circle move along. Brand Two keeps the shared HowItWorks.
 const pad = (n) => String(n).padStart(2, '0');
 
-export default function HowCircles({ copy, lead, children }) {
+export default function HowCircles({ copy, kicker, statement, lead, children }) {
   const [active, setActive] = useState(0);
   const touch = useRef(null);
   const count = copy.items.length;
@@ -26,7 +26,8 @@ export default function HowCircles({ copy, lead, children }) {
   return (
     <section id="how" className={c.how} aria-labelledby="how-title">
       <div className={c.intro}>
-        <h2 id="how-title" className={c.title}>{copy.title}</h2>
+        {kicker && <p className={c.kicker}>{kicker}</p>}
+        <h2 id="how-title" className={statement ? c.statement : c.title}>{statement || copy.title}</h2>
         {lead && <p className={c.lead}>{lead}</p>}
         {children && <div className={c.introEnd}>{children}</div>}
       </div>
