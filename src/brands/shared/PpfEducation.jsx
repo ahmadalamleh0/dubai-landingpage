@@ -11,8 +11,9 @@ import k from './blocks.module.css';
 // threat grid, recoloured for the brand via .eduExposure), then a quiet
 // WhatsApp prompt using the page's usual enquiry message. Copy: content.js
 // `ppfEducation`.
-// `showIntro={false}` drops the "What is PPF?" copy + photo (Brand Two).
-export default function PpfEducation({ brand, copy, showIntro = true }) {
+// `showIntro={false}` drops the "What is PPF?" copy + photo, and
+// `showCta={false}` the "Ready to protect your vehicle?" prompt (Brand Two).
+export default function PpfEducation({ brand, copy, showIntro = true, showCta = true }) {
   const photo = IMG[copy.photo.image];
   return (
     <section
@@ -35,7 +36,7 @@ export default function PpfEducation({ brand, copy, showIntro = true }) {
         <ExposureGuard config={copy.exposure} />
       </div>
 
-      <div className={k.eduCta}>
+      {showCta && <div className={k.eduCta}>
         <div>
           <h3 className={k.eduH3}>{copy.cta.title}</h3>
           <p className={k.eduPara}>{copy.cta.text}</p>
@@ -49,7 +50,7 @@ export default function PpfEducation({ brand, copy, showIntro = true }) {
         >
           <WhatsAppIcon size={18} /> {copy.cta.button}
         </a>
-      </div>
+      </div>}
     </section>
   );
 }

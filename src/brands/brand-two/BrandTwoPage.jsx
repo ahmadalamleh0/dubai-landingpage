@@ -146,8 +146,8 @@ export default function BrandTwoPage() {
           </ul>
         </section>
 
-        {/* Packages → exposure grid + WhatsApp prompt → photos (client, 2026-12-15). */}
-        <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} />
+        {/* Packages → exposure grid → photos (client, 2026-12-15). */}
+        <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} showCta={false} />
 
         {/* Photos only, no heading (client, 2026-12-14); the label names it for screen readers. */}
         <section id="portfolio" className={s.portfolio} aria-label={portfolio.label}>
