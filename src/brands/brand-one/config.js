@@ -70,8 +70,8 @@ export const packages = buildPackages([
   },
   {
     id: 'vinyl-wrap', price: 5500,
-    image: 'mclarenWrap', imagePosition: '50% 45%',
-    imageAlt: 'Orange McLaren being wrapped in the studio',
+    image: 'aventadorPinkWrap', imagePosition: '50% 50%', // client, 2026-12-15
+    imageAlt: 'Satin pink wrap on a Lamborghini Aventador, rear wing and side intake',
   },
 ]);
 
