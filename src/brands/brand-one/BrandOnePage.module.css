@@ -122,7 +122,6 @@
 .heroNote { margin-top: auto; padding-top: 2rem; display: flex; gap: 0.6rem; align-items: baseline; font-weight: 600; font-size: 0.95rem; color: #fff; }
 .heroWarranty { margin-top: auto; }
 .heroWarranty + .heroNote { margin-top: 0.9rem; padding-top: 0; }
-.pkgWarranty { margin: 0.6rem 0 0.2rem; }
 .plus { color: var(--accent); font-weight: 800; }
 .actions { margin-top: clamp(1.5rem, 3vw, 2rem); display: flex; flex-wrap: wrap; gap: 0.6rem; text-shadow: none; }
 
@@ -145,53 +144,81 @@
   .actions > * { flex: 1; padding: 0 0.8rem; font-size: 0.68rem; letter-spacing: 0.16em; }
 }
 
-/* ---------- packages ---------- */
+/* ---------- packages: side-by-side comparison (client brief, 2026-12-15) ----------
+   Three columns on a shared row grid (subgrid), so name, description,
+   warranty, inclusions, price and button line up across packages. Phones:
+   a name + price selector above one package at a time. */
 .packages { max-width: var(--max); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7rem) var(--gutter) 0; }
-.pkgList { border-bottom: 1px solid var(--line); }
+.pkgPicker { display: none; }
+.pkgTable {
+  --col-pad: clamp(1rem, 2vw, 1.75rem);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(7, auto);
+  margin-inline: calc(-1 * var(--col-pad));
+}
 .pkg {
-  display: grid; grid-template-columns: 5.5rem minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 3vw, 2.75rem);
-  padding: clamp(1.75rem, 3vw, 2.5rem) 0; border-top: 1px solid var(--line);
+  position: relative; grid-row: span 7; display: grid; grid-template-rows: subgrid; row-gap: 0;
+  padding: 0 var(--col-pad) var(--col-pad); border-left: 1px solid var(--line);
 }
-.pkgIndex {
-  font-family: 'Bebas Neue', Impact, sans-serif; font-size: 4.6rem; line-height: 0.8;
-  color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / 0.4);
+.pkg:first-child { border-left-color: transparent; }
+/* Selected in the builder: an accent rule over the column. */
+.pkg::before {
+  content: ''; position: absolute; inset: 0 var(--col-pad) auto; height: 2px; z-index: 1;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.pkgMedia { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface); }
-.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pkgBody { display: flex; flex-direction: column; }
-.pkgName { font-weight: 700; font-size: clamp(1.5rem, 2.2vw, 1.9rem); letter-spacing: -0.025em; line-height: 1.1; }
-.pkgSummary { margin-top: 0.75rem; max-width: 44ch; color: var(--muted); }
-.pkgLabel { margin-top: 1.4rem; color: var(--muted); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
-.pkgIncludes { margin-top: 0.5rem; }
-.pkgIncludes li { display: flex; gap: 0.6rem; font-weight: 600; }
+.pkg[data-selected]::before { transform: scaleX(1); }
+.pkgMedia { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); }
+.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.pkg:hover .cover { transform: scale(1.03); }
+.pkgHead { display: flex; align-items: baseline; gap: 0.8rem; padding: 1.4rem 0 1.1rem; }
+.pkgIndex { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.15rem; letter-spacing: 0.06em; color: var(--accent); }
+.pkgName { font-weight: 700; font-size: clamp(1.35rem, 2vw, 1.7rem); letter-spacing: -0.025em; line-height: 1.1; }
+.pkgCell { padding: 0.95rem 0; border-top: 1px solid var(--line); }
+.pkgLabel { margin-bottom: 0.45rem; color: var(--muted); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
+.pkgSummary { color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
+.pkgWarranty { margin: 0; }
+.pkgPending { font-weight: 600; font-size: 0.95rem; }
+.pkgIncludes li { display: flex; gap: 0.6rem; font-weight: 600; font-size: 0.95rem; }
 .pkgIncludes li::before { content: '+'; color: var(--accent); font-weight: 800; }
-.pkgFoot {
-  margin-top: auto; padding-top: 1.5rem;
-  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem;
-}
-.pkgPrice { display: inline-flex; align-items: baseline; gap: 0.45rem; }
-.pkgPrice .num { font-size: clamp(3rem, 4.6vw, 3.9rem); }
+.pkgPriceCell { padding-bottom: 1.25rem; }
+.pkgPrice { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.45rem; }
+.pkgPrice .num { font-size: clamp(2.6rem, 3.6vw, 3.4rem); }
+.pkgCta { width: 100%; align-self: end; }
 
 @media (max-width: 999px) {
-  .pkg { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .pkgIndex { display: none; }
-}
-@media (max-width: 680px) {
-  .pkg { grid-template-columns: 1fr; gap: 1.25rem; }
-  .pkgMedia { aspect-ratio: 16 / 11; }
-  .pkgFoot { padding-top: 1.25rem; }
-  .pkgFoot .btn { flex: 1 1 100%; }
+  .pkgPrice .num { font-size: 2.5rem; }
+  .pkgCta { padding: 0 0.8rem; letter-spacing: 0.14em; font-size: 0.7rem; }
 }
 
-/* ---------- ceramic: text only, centred (client, 2026-12-14) ---------- */
-.ceramic {
-  margin-top: clamp(4.5rem, 9vw, 7rem); padding: clamp(4rem, 9vw, 7rem) var(--wrap);
-  display: grid; justify-items: center; text-align: center;
-  border-block: 1px solid rgb(255 255 255 / 0.1);
+/* Phones: selector + one package. Every name and price stays in view. */
+@media (max-width: 699px) {
+  .pkgPicker {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 1.25rem; border: 1px solid var(--line); border-radius: 2px;
+  }
+  .pkgTab {
+    display: grid; gap: 0.2rem; justify-items: start; padding: 0.7rem 0.75rem; min-height: 3.6rem;
+    background: none; border: 0; border-left: 1px solid var(--line); color: var(--muted); text-align: left; cursor: pointer;
+    font: inherit; transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .pkgTab:first-child { border-left: 0; }
+  .pkgTab[aria-pressed='true'] { background: rgb(255 255 255 / 0.05); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
+  .pkgTab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .pkgTabName { font-size: 0.8rem; font-weight: 700; line-height: 1.2; }
+  .pkgTabPrice { font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+  .pkgTable { display: block; margin: 0; touch-action: pan-y; }
+  .pkg { display: none; padding: 0; border: 0; }
+  .pkg[data-shown] { display: grid; grid-template-rows: none; animation: pkgIn 0.35s ease; }
+  .pkg::before { inset: 0 0 auto; }
+  .pkgMedia { aspect-ratio: 2 / 1; }
+  .pkgHead { padding: 1.1rem 0 0.8rem; }
+  .pkgCell { padding: 0.8rem 0; }
+  .pkgCta { margin-top: 0.25rem; }
 }
-.ceramicText { max-width: 44rem; display: grid; justify-items: center; }
-.ceramicTitle { margin-top: 1rem; font-weight: 700; font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; }
-.ceramicLead { margin-top: 1rem; color: #d6d5d1; max-width: 40ch; text-wrap: balance; }
+@keyframes pkgIn { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pkg[data-shown] { animation: none; }
+  .cover, .pkg::before { transition: none; }
+}
 
 /* ---------- work ---------- */
 .work { max-width: var(--max); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7rem) var(--gutter) 0; }

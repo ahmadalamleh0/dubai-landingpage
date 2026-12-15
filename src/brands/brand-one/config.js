@@ -106,6 +106,10 @@ export const packagesSection = {
   title: 'Pick the work. The price is already here.',
   includesLabel: 'Included',
   cta: 'Get your price today',
+  pickerLabel: 'Choose a package to view',
+  // Row labels of the comparison. Vinyl Wrap: the warranty is confirmed
+  // with the quote (as the FAQ says); nothing new is promised.
+  rows: { work: 'What it is', warranty: 'Warranty', included: 'Included', price: 'Price', warrantyByQuote: 'Confirmed with your quote' },
 };
 
 export const work = {

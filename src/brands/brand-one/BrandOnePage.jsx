@@ -57,6 +57,8 @@ export default function BrandOnePage() {
   const callbackRef = useRef(null);
   const buildRef = useRef(null);
   const [callTopic, setCallTopic] = useState(null);
+  const [shownPkg, setShownPkg] = useState(0); // phones: the package on show
+  const pkgTouch = useRef(null);
   const dockHidden = useDock(heroRef, buildRef, callbackRef);
 
   const toEnquiry = (e, location) => {
@@ -126,28 +128,64 @@ export default function BrandOnePage() {
             <p className={s.kicker}>{packagesSection.kicker}</p>
             <h2 id="packages-title" className={s.h2}>{packagesSection.title}</h2>
           </div>
-          <ol className={s.pkgList}>
+          {/* Side-by-side comparison; on phones a name + price selector
+              shows one package at a time (client brief, 2026-12-15). */}
+          <div className={s.pkgPicker} role="group" aria-label={packagesSection.pickerLabel}>
             {packages.map((p, i) => (
-              <li key={p.id} className={s.pkg}>
-                <span className={s.pkgIndex} aria-hidden="true">{pad(i)}</span>
+              <button
+                key={p.id}
+                type="button"
+                className={s.pkgTab}
+                aria-pressed={i === shownPkg}
+                onClick={() => { setShownPkg(i); track('package_toggle', { package: p.id }); }}
+              >
+                <span className={s.pkgTabName}>{p.name}</span>
+                <span className={s.pkgTabPrice}>{CURRENCY} {formatPrice(p.price)}</span>
+              </button>
+            ))}
+          </div>
+          <ol
+            className={s.pkgTable}
+            onTouchStart={(e) => { pkgTouch.current = e.touches[0].clientX; }}
+            onTouchEnd={(e) => {
+              if (pkgTouch.current == null) return;
+              const dx = e.changedTouches[0].clientX - pkgTouch.current;
+              pkgTouch.current = null;
+              if (Math.abs(dx) > 50) setShownPkg((i) => Math.max(0, Math.min(packages.length - 1, i + (dx < 0 ? 1 : -1))));
+            }}
+          >
+            {packages.map((p, i) => (
+              <li key={p.id} className={s.pkg} data-shown={i === shownPkg || undefined} data-selected={pkgId === p.id || undefined}>
                 <div className={s.pkgMedia}>
-                  <Picture {...IMG[p.image]} className={s.cover} style={{ objectPosition: p.imagePosition }} sizes="(min-width: 1000px) 30vw, (min-width: 700px) 40vw, 100vw" alt={p.imageAlt} />
+                  <Picture {...IMG[p.image]} className={s.cover} style={{ objectPosition: p.imagePosition }} sizes="(min-width: 700px) 30vw, 100vw" alt={p.imageAlt} />
                 </div>
-                <div className={s.pkgBody}>
+                <div className={s.pkgHead}>
+                  <span className={s.pkgIndex} aria-hidden="true">{pad(i)}</span>
                   <h3 className={s.pkgName}>{p.name}</h3>
-                  {warranty.covers(p.id) && <WarrantyTag years={warranty.years} lines={warranty.tag.card} tone="line" className={s.pkgWarranty} />}
+                </div>
+                <div className={s.pkgCell}>
+                  <p className={s.pkgLabel}>{packagesSection.rows.work}</p>
                   <p className={s.pkgSummary}>{p.summary}</p>
-                  <p className={s.pkgLabel}>{packagesSection.includesLabel}</p>
+                </div>
+                <div className={s.pkgCell}>
+                  <p className={s.pkgLabel}>{packagesSection.rows.warranty}</p>
+                  {warranty.covers(p.id)
+                    ? <WarrantyTag years={warranty.years} lines={warranty.tag.card} tone="line" className={s.pkgWarranty} />
+                    : <p className={s.pkgPending}>{packagesSection.rows.warrantyByQuote}</p>}
+                </div>
+                <div className={s.pkgCell}>
+                  <p className={s.pkgLabel}>{packagesSection.rows.included}</p>
                   <ul className={s.pkgIncludes}>
                     {p.includes.map((x) => <li key={x}>{x}</li>)}
                   </ul>
-                  <div className={s.pkgFoot}>
-                    <Price p={p} className={s.pkgPrice} />
-                    <button type="button" className={s.btn} onClick={() => choose(p.id, 'package')} aria-label={`${packagesSection.cta}: ${p.name}`}>
-                      {packagesSection.cta}
-                    </button>
-                  </div>
                 </div>
+                <div className={`${s.pkgCell} ${s.pkgPriceCell}`}>
+                  <p className={s.pkgLabel}>{packagesSection.rows.price}</p>
+                  <Price p={p} className={s.pkgPrice} />
+                </div>
+                <button type="button" className={`${s.btn} ${s.pkgCta}`} onClick={() => choose(p.id, 'package')} aria-label={`${packagesSection.cta}: ${p.name}`}>
+                  {packagesSection.cta}
+                </button>
               </li>
             ))}
           </ol>
