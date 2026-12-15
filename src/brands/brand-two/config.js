@@ -104,7 +104,7 @@ export const hero = {
 };
 
 export const packagesSection = {
-  kicker: 'The packages',
+  kicker: 'Limited time offer', // client wording, 2026-12-15
   title: 'Choose the finish. Ceramic coating is on us.',
 };
 
@@ -154,6 +154,7 @@ export const howItWorks = shared.howItWorks([
 export const faq = shared.faq(packages);
 export const callback = shared.callback(packages);
 // plain: on the page background with a road map (client, 2026-12-14).
+export const warranty = shared.warranty;
 export const whyChoose = shared.whyChoose(brand);
 export const location = { ...shared.location(brand), plain: true };
 export const otherServices = shared.otherServices;

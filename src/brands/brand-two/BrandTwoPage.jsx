@@ -3,7 +3,7 @@ import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { enquiryText } from '../shared/BrandEnquiryForm.jsx';
-import { PhoneIcon, TrustPill, WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock } from '../shared/brandKit.jsx';
+import { PhoneIcon, TrustPill, WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock, WarrantyBadge } from '../shared/brandKit.jsx';
 import { CURRENCY, PRICE_NOTE, formatPrice, priceText } from '../shared/services.js';
 import PackageBuilder from '../shared/PackageBuilder.jsx';
 import PaintLayers from '../shared/PaintLayers.jsx';
@@ -13,14 +13,14 @@ import CallbackForm from '../shared/CallbackForm.jsx';
 import Location from '../shared/Location.jsx';
 import OtherServices from '../shared/OtherServices.jsx';
 import PpfIntro from '../shared/PpfIntro.jsx';
-import PpfEducation from '../shared/PpfEducation.jsx';
+import PpfEducation, { EduCta } from '../shared/PpfEducation.jsx';
 import OfferBar from '../shared/OfferBar.jsx';
 import PhotoCarousel from '../shared/PhotoCarousel.jsx';
 import WhyChoose from '../shared/WhyChoose.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, faq, footer, hero, howItWorks, location, nav, offerBar, otherServices, ppfIntro, ppfEducation, whyChoose, trustPill,
+  brand, builder, callback, faq, footer, hero, howItWorks, location, nav, offerBar, otherServices, ppfIntro, ppfEducation, whyChoose, warranty, trustPill,
   packages, packagesSection, paintLayers, portfolio, priceBadge, theme,
 } from './config.js';
 import k from '../shared/blocks.module.css';
@@ -86,7 +86,11 @@ export default function BrandTwoPage() {
             <p className={s.heroTitle}>{hero.title}</p>
             <p className={s.heroLead}>{hero.lead.replace('{from}', priceText(lowest).replace(/ /g, '\u00a0'))}</p>
             {/* Trust pill sits just above the buttons (client, 2026-12-14). */}
-            <TrustPill text={trustPill} className={s.trust} />
+            {/* Warranty badge beside it (client, 2026-12-15). */}
+            <div className={s.badges}>
+              <WarrantyBadge text={warranty.badge} />
+              <TrustPill text={trustPill} />
+            </div>
             <div className={s.actions}>
               <a href="#enquire" className={s.btn} onClick={(e) => toEnquiry(e, 'hero')}>{hero.heroCta}</a>
               <WaLink className={s.btnLine} location="hero"><WhatsAppIcon size={17} /><span>{hero.whatsappCta}</span></WaLink>
@@ -112,7 +116,9 @@ export default function BrandTwoPage() {
           />
         </section>
 
-        <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} />
+        {/* Packages straight under the exposure grid; its WhatsApp prompt
+            follows them (client, 2026-12-15). */}
+        <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} showCta={false} />
 
         <section id="packages" className={s.packages} aria-labelledby="packages-title">
           <div className={s.head}>
@@ -126,6 +132,7 @@ export default function BrandTwoPage() {
                   <Picture {...IMG[p.image]} className={s.cover} style={{ objectPosition: p.imagePosition }} sizes="(min-width: 900px) 32vw, 100vw" alt={p.imageAlt} />
                 </div>
                 <h3 className={s.pkgName}>{p.name}</h3>
+                {warranty.covers(p.id) && <WarrantyBadge text={warranty.card} tone="line" className={s.pkgWarranty} />}
                 <div className={s.pkgPriceRow}>
                   <p className={s.pkgPrice}>
                     <span className={s.cur}>{CURRENCY}</span>
@@ -142,6 +149,8 @@ export default function BrandTwoPage() {
             ))}
           </ul>
         </section>
+
+        <EduCta brand={brand} copy={ppfEducation} />
 
         <WhyChoose copy={whyChoose} />
 

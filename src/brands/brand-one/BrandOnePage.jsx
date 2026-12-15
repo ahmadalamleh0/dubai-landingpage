@@ -3,7 +3,7 @@ import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import BrandEnquiryForm, { enquiryText } from '../shared/BrandEnquiryForm.jsx';
-import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock } from '../shared/brandKit.jsx';
+import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock, WarrantyBadge } from '../shared/brandKit.jsx';
 import { CURRENCY, PRICE_NOTE, formatPrice } from '../shared/services.js';
 import HowItWorks from '../shared/HowItWorks.jsx';
 import Faq from '../shared/Faq.jsx';
@@ -19,7 +19,7 @@ import WhyChoose from '../shared/WhyChoose.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfEducation, whyChoose, packages, packagesSection, theme, work,
+  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfEducation, whyChoose, warranty, packages, packagesSection, theme, work,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
@@ -103,6 +103,7 @@ export default function BrandOnePage() {
             <h1 id="hero-title" className={s.eyebrow}>{hero.h1}</h1>
             <p className={s.heroTitle}>{hero.title}</p>
             <p className={s.heroLead}>{hero.lead}</p>
+            <WarrantyBadge text={warranty.badge} className={s.heroWarranty} />
             <p className={s.heroNote}><span className={s.plus} aria-hidden="true">+</span>{hero.ceramicNote}</p>
             <div className={s.actions}>
               <a href="#packages" className={s.btn} onClick={(e) => { e.preventDefault(); track('cta_click', { location: 'hero' }); scrollToId('packages'); }}>{hero.heroCta}</a>
@@ -136,6 +137,7 @@ export default function BrandOnePage() {
                 </div>
                 <div className={s.pkgBody}>
                   <h3 className={s.pkgName}>{p.name}</h3>
+                  {warranty.covers(p.id) && <WarrantyBadge text={warranty.card} tone="line" className={s.pkgWarranty} />}
                   <p className={s.pkgSummary}>{p.summary}</p>
                   <p className={s.pkgLabel}>{packagesSection.includesLabel}</p>
                   <ul className={s.pkgIncludes}>

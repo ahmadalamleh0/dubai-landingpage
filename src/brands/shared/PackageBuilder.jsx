@@ -95,6 +95,7 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
     pkg && `Package: ${pkg.name} (${CURRENCY} ${formatPrice(pkg.price)} ${PRICE_NOTE})`,
     tintOption && tintOption.id !== 'none' && `Window tint: ${tintOption.label}`,
     `${COMPLIMENTARY} included.`,
+    pkg && copy.warranty?.covers(pkg.id) && `${copy.warranty.card} on the film.`,
   ].filter(Boolean).join('\n');
 
   const price = pkg || lowest;
@@ -227,6 +228,7 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
             <div><dt>{vehicle} <span className={k.muted}>({body.label})</span></dt><dd /></div>
             <div><dt>{pkg.name}</dt><dd className={k.lineNum}>{CURRENCY} {formatPrice(pkg.price)}</dd></div>
             <div><dt>{COMPLIMENTARY}</dt><dd>{copy.includedLabel}</dd></div>
+            {copy.warranty?.covers(pkg.id) && <div><dt>{copy.warranty.card}</dt><dd>{copy.includedLabel}</dd></div>}
             {tintOption.id !== 'none' && <div><dt>{copy.tint.lineLabel}: {tintOption.label}</dt><dd>{copy.tint.priceNote}</dd></div>}
             <div className={k.total}><dt>{copy.priceFrom}</dt><dd className={k.lineNum}>{CURRENCY} {formatPrice(pkg.price)}</dd></div>
           </dl>

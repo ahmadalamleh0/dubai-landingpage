@@ -143,6 +143,7 @@ export const builder = {
   ...shared.builder,
   bodyImages: Object.fromEntries(['coupe', 'sedan', 'hatchback', 'suv', 'pickup'].map((id) => [id, `/brands/brand-one/body-${id}.webp`])),
 };
+export const warranty = shared.warranty;
 export const whyChoose = shared.whyChoose(brand);
 export const location = shared.location(brand);
 export const otherServices = shared.otherServices;

@@ -92,3 +92,17 @@ export function TrustPill({ text, className = '' }) {
     </p>
   );
 }
+
+// Warranty badge (client, 2026-12-15): shield + "12-year PPF warranty".
+// tone "glass" sits on hero photos (like TrustPill); "line" on page
+// backgrounds and package cards. Copy: content.js `warranty`.
+export function WarrantyBadge({ text, tone = 'glass', className = '' }) {
+  return (
+    <p className={`${k.warrantyBadge} ${className}`} data-tone={tone}>
+      <svg className={k.warrantyIcon} viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z" /><path d="m9 12 2 2 4-4" />
+      </svg>
+      <span>{text}</span>
+    </p>
+  );
+}

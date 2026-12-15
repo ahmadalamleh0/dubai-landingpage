@@ -16,6 +16,19 @@ import { AREAS, CONTACT, OTHER_SERVICES, SERVICES_SITE, STUDIO } from '../../sha
 
 export const WARRANTY_YEARS = 12; // CONFIRM (see above)
 
+// The warranty promoted across the page (client, 2026-12-15): hero badge,
+// package cards, builder price step + WhatsApp message, offer strip. Always
+// worded as a PPF warranty and shown only for these packages, since the
+// Vinyl Wrap warranty is confirmed with the quote (see the FAQ).
+export const WARRANTY_PACKAGES = ['clear-ppf', 'colour-ppf'];
+export const warranty = {
+  years: WARRANTY_YEARS,
+  badge: `${WARRANTY_YEARS}-year PPF warranty`,
+  card: `${WARRANTY_YEARS}-year warranty`,
+  offer: `${WARRANTY_YEARS}-year warranty on Clear PPF and Colour PPF`,
+  covers: (pkgId) => WARRANTY_PACKAGES.includes(pkgId),
+};
+
 // photos: four entries { image, pos, alt } from src/shared/images.js, one
 // per step. Only photos cleared in docs/brand-image-inventory.md (no Wraptors
 // signs or logos), and not ones the brand's page already shows.
@@ -216,6 +229,7 @@ export const builder = {
   packageError: 'Choose a package.',
   promo: { title: 'Ceramic coating included', text: 'Every package comes with complimentary ceramic coating.' },
   includedLabel: 'Included',
+  warranty,
   tint: {
     title: 'Add window tint?',
     label: 'Window tint',
@@ -308,10 +322,11 @@ export function ppfEducation(brand, photo) {
 // offer (complimentary ceramic coating with every package); no new terms,
 // dates or discounts.
 export const offerBar = {
-  label: 'Free ceramic coating with every package. See the packages.',
+  label: `Free ceramic coating with every package, and a ${WARRANTY_YEARS}-year warranty on Clear and Colour PPF. See the packages.`,
   items: [
     'Get your free ceramic coating today',
     'Free with every Clear PPF, Colour PPF and Vinyl Wrap package',
+    warranty.offer,
   ],
 };
 
