@@ -3,7 +3,9 @@ import c from './HowCircles.module.css';
 
 // Brand One "How it works": the client's reference layout (2026-12-15), a
 // winding road with the four steps on it as round icon badges, each with a
-// caption box, all in view at once. Phones: the road runs down the left.
+// caption box, all in view at once. Tablet and phone: the same road map at
+// a readable fixed width, steps side by side, swiped sideways (client,
+// 2026-12-15: "put them beside each other", not stacked).
 // Brand Two keeps the shared HowItWorks.
 
 // Road through these points (viewBox 1200 x 560), smoothed below.
@@ -54,6 +56,7 @@ export default function HowCircles({ copy, kicker, statement, lead, children }) 
         </div>
       </div>
 
+      <div className={c.scroller} tabIndex={0} aria-label="How it works steps, scroll sideways">
       <div className={c.map}>
         <svg className={c.road} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path d={ROAD_D} />
@@ -86,6 +89,8 @@ export default function HowCircles({ copy, kicker, statement, lead, children }) 
           ))}
         </ol>
       </div>
+      </div>
+      <p className={c.hint} aria-hidden="true">Swipe to follow the road →</p>
     </section>
   );
 }

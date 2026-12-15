@@ -138,3 +138,6 @@ service pages. They use copies in `public/brands/shared/svc-*-480.webp`;
 | `porsche-green-911` (new) | One | Portfolio photo 3 | `Wraptors Demo/Signture Section/Porsch(2).jpeg` (read only) | No logos or signage (Porsche badge only). Location unknown. Client's pick, 2026-12-15. CONFIRM usage rights |
 | `taycan-red` (new) | One | Portfolio photo 4 | `Landing page PPF/502384171_18356039968146462_5217616276267136438_n.jpg` | "Wraptors" plate frame visible: client's explicit pick, 2026-12-15. Only 640 px wide. CONFIRM usage rights |
 | `film-install-squeegee` (new) | One | Portfolio photo 5 | `Landing page PPF/WhatsApp Image 2026-12-15 at 10.12.15 AM (6).jpeg` | No logos or signage. Location unknown. Client's pick, 2026-12-15. CONFIRM usage rights |
+| `sls-studio-rear` (new) | One | Portfolio photo 2 | `Downloads/952788543_…_n.jpg` | Wraptors neon sign in the background and a Dubai number plate: client's explicit pick, 2026-12-15. CONFIRM usage rights |
+| `team-steam-booth` (new) | One | Portfolio photo 3 | `Downloads/957870936_…_n.jpg` | WRAPTORS DUBAI neon sign and printed team shirts: client's explicit pick, 2026-12-15. CONFIRM usage rights |
+| `mclaren-blue-polish` (new) | One | Portfolio photo 4 | `Downloads/943371510_…_n.jpg` | Shirt print partly visible; no clear logos. Client's pick, 2026-12-15. CONFIRM usage rights |

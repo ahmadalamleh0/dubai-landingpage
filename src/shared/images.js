@@ -57,4 +57,7 @@ export const IMG = {
   porscheGreen911: { name: 'porsche-green-911', widths: [480, 800, 1080], w: 1080, h: 1350 },
   taycanRed: { name: 'taycan-red', widths: [480, 640], w: 640, h: 853 },
   filmInstallSqueegee: { name: 'film-install-squeegee', widths: [480, 800, 1080], w: 1080, h: 2033 },
+  slsStudioRear: { name: 'sls-studio-rear', widths: [480, 800, 1080], w: 1080, h: 1440 },
+  teamSteamBooth: { name: 'team-steam-booth', widths: [480, 800, 1080], w: 1080, h: 1440 },
+  mclarenBluePolish: { name: 'mclaren-blue-polish', widths: [480, 800, 1080], w: 1080, h: 1440 },
 };
