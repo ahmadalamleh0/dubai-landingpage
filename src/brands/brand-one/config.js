@@ -90,7 +90,7 @@ export const hero = {
   h1: 'Paint protection film & wraps in Dubai',
   title: 'Everything you need to protect your paint.',
   lead: 'Explore our clear PPF and vinyl wrap packages, with coverage options and pricing laid out upfront.',
-  ceramicNote: 'Complimentary ceramic coating with every package.',
+  ceramicNote: 'Free ceramic coating with every package.',
   heroCta: 'Explore packages', // hero button: scrolls to #packages
   primaryCta: 'Get your price today', // dock
   whatsappCta: 'WhatsApp us',
