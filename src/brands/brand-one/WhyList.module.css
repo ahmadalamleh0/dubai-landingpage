@@ -1,0 +1,50 @@
+/* Brand One "Why choose us?": editorial numbered index (2026-12-15).
+   Page variables: --max, --gutter, --text, --muted, --line, --accent. */
+.why {
+  max-width: var(--max); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7rem) var(--gutter) 0;
+  display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 6vw, 5.5rem); align-items: start;
+}
+.side { position: sticky; top: 6.5rem; display: grid; gap: 1.25rem; }
+.title { font-weight: 700; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 0.98; letter-spacing: -0.045em; }
+.lead { max-width: 40ch; color: var(--muted); }
+.media { position: relative; margin: 0.75rem 0 0; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); }
+.img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* A thin accent rule on the photo's top edge. */
+.media::before { content: ''; position: absolute; z-index: 1; inset: 0 auto auto 0; width: 4.5rem; height: 3px; background: var(--accent); }
+
+.list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.row {
+  position: relative; display: grid; grid-template-columns: clamp(4.5rem, 7vw, 6.5rem) minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 2rem);
+  padding: clamp(1.5rem, 2.8vw, 2.1rem) 0; border-bottom: 1px solid var(--line);
+}
+/* Hover: an accent bar grows down the left edge, the number fills in. */
+.row::before {
+  content: ''; position: absolute; left: 0; top: -1px; bottom: -1px; width: 2px; background: var(--accent);
+  transform: scaleY(0); transform-origin: top; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.num {
+  font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(3rem, 5vw, 4.4rem); line-height: 0.85; letter-spacing: 0.01em;
+  color: transparent; -webkit-text-stroke: 1px var(--accent); padding-left: 0.75rem;
+  transition: color 0.3s ease;
+}
+@media (hover: hover) {
+  .row:hover::before { transform: scaleY(1); }
+  .row:hover .num { color: var(--accent); }
+}
+.rowTitle { font-weight: 700; font-size: clamp(1.2rem, 1.8vw, 1.45rem); letter-spacing: -0.02em; line-height: 1.2; }
+.text { margin-top: 0.5rem; max-width: 54ch; color: var(--muted); font-size: 0.98rem; line-height: 1.65; }
+.place {
+  margin-top: 0.85rem; display: inline-flex; align-items: center; gap: 0.6rem;
+  color: var(--text); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
+}
+.place::before { content: ''; width: 1.2rem; height: 2px; background: var(--accent); }
+
+@media (max-width: 899px) {
+  .why { grid-template-columns: 1fr; }
+  .side { position: static; }
+  .media { aspect-ratio: 16 / 10; }
+  .row { grid-template-columns: 3.4rem minmax(0, 1fr); }
+  .num { font-size: 2.6rem; padding-left: 0; }
+  .row::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .row::before, .num { transition: none; } }

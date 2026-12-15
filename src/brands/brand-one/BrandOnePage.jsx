@@ -15,7 +15,7 @@ import BrandIntro from '../shared/BrandIntro.jsx';
 import FeatureRow from '../shared/FeatureRow.jsx';
 import PpfEducation from '../shared/PpfEducation.jsx';
 import PhotoCarousel from '../shared/PhotoCarousel.jsx';
-import WhyChoose from '../shared/WhyChoose.jsx';
+import WhyList from './WhyList.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
@@ -190,7 +190,7 @@ export default function BrandOnePage() {
 
         <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} showCta={false} id="protect-from" />
 
-        <WhyChoose copy={whyChoose} />
+        <WhyList copy={whyChoose} />
 
         <HowCircles copy={howItWorks} kicker={howItWorks.kicker} statement={howItWorks.statement} lead={howItWorks.lead}>
           <WaLink location="how">

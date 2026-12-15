@@ -105,7 +105,7 @@ export const packagesSection = {
   // Heading only, like Brand Two (client, 2026-12-15).
   title: 'Limited time offer',
   includesLabel: 'Included',
-  cta: 'Get your price today',
+  cta: 'Lock in your price today',
   pickerLabel: 'Choose a package to view',
   // Row labels of the comparison. Vinyl Wrap: the warranty is confirmed
   // with the quote (as the FAQ says); nothing new is promised.
