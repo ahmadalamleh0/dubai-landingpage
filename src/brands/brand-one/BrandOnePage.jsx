@@ -199,13 +199,13 @@ export default function BrandOnePage() {
           </WaLink>
         </HowCircles>
 
-        {/* Enquiry form removed; the call-back sits straight above the
-            location section (client, 2026-12-15). */}
+        {/* Areas + "Make an appointment" card before the call-back (client, 2026-12-15). */}
+        <Location copy={location} />
+
+        {/* Enquiry form removed (client, 2026-12-15). */}
         <div ref={callbackRef} className={s.callbackWrap}>
           <CallbackForm brand={brand} copy={callback} pageId={PAGE_ID} formId={CALLBACK_ID} topic={callTopic} />
         </div>
-
-        <Location copy={location} />
 
         <Faq copy={faq} />
 
