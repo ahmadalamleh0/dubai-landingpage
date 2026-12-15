@@ -3,9 +3,7 @@ import c from './HowCircles.module.css';
 
 // Brand One "How it works": the client's reference layout (2026-12-15), a
 // winding road with the four steps on it as round icon badges, each with a
-// caption box, all in view at once. Tablet and phone: the same road turned
-// on its side, snaking left and right down the page with a badge on each
-// bend and the caption beside it (client, 2026-12-15: not a plain stack).
+// caption box, all in view at once. Phones: the road runs down the left.
 // Brand Two keeps the shared HowItWorks.
 
 // Road through these points (viewBox 1200 x 560), smoothed below.
@@ -42,15 +40,6 @@ const ICONS = [
 
 const pct = (v, of) => `${(v / of) * 100}%`;
 
-// Phones: badge centre as % of the row width (left or right column, 26%
-// wide), and the S-bend above each step from the previous badge to this one.
-const SIDE = [13, 87];
-function bend(i) {
-  const from = SIDE[(i + 1) % 2]; // step 1: the road starts opposite
-  const to = SIDE[i % 2];
-  return `M${from},0 C${from},55 ${to},45 ${to},100`;
-}
-
 export default function HowCircles({ copy, kicker, statement, lead, children }) {
   return (
     <section id="how" className={c.how} aria-labelledby="how-title">
@@ -73,15 +62,12 @@ export default function HowCircles({ copy, kicker, statement, lead, children }) 
           {copy.items.map((st, i) => (
             <li
               key={st.title}
-              className={`${c.step} ${i % 2 ? c.right : ''}`}
+              className={c.step}
               style={{
                 '--nx': pct(NODES[i][0], W), '--ny': pct(NODES[i][1], H),
                 '--bx': pct(BOXES[i][0], W), '--by': pct(BOXES[i][1], H),
               }}
             >
-              <svg className={c.bend} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <path d={bend(i)} />
-              </svg>
               <span className={c.badge} aria-hidden="true">
                 <svg viewBox="0 0 24 24">{ICONS[i]}</svg>
               </span>
