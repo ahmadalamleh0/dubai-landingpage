@@ -115,28 +115,9 @@ export default function BrandOnePage() {
 
         <FeatureRow copy={features} />
 
-        {/* Package builder, straight after the hero (client, 2026-12-14). */}
-        <section id="build" className={s.build} aria-label={builder.title} ref={buildRef}>
-          <PackageBuilder brand={brand} packages={packages} selectedId={pkgId} onSelect={setPkgId} copy={builder} onBookCall={bookCall} />
-        </section>
-
-        {/* Explainer graphic, then the photos, then "What are you protecting
-            your paint from?" (client, 2026-12-15). */}
-        <PpfEducation brand={brand} copy={ppfEducation} showExposure={false} showCta={false} />
-
-        <section id="work" className={s.work} aria-labelledby="work-title">
-          <div className={s.head}>
-            <p className={s.kicker}>{work.kicker}</p>
-            <h2 id="work-title" className={s.h2}>{work.title}</h2>
-          </div>
-          <PhotoCarousel items={work.items} label={work.title} />
-        </section>
-
-        <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} showCta={false} id="protect-from" />
-
+        {/* Offers first, then the builder (client, 2026-12-15). */}
         <section id="packages" className={s.packages} aria-labelledby="packages-title">
           <div className={s.head}>
-            <p className={s.kicker}>{packagesSection.kicker}</p>
             <h2 id="packages-title" className={s.h2}>{packagesSection.title}</h2>
           </div>
           {/* Photo cards (client, 2026-12-15): the photo is the card, the
@@ -161,30 +142,54 @@ export default function BrandOnePage() {
           <ol className={s.pkgRow} ref={pkgRow.rowRef}>
             {packages.map((p, i) => (
               <li key={p.id} id={`pkg-${p.id}`} className={s.pkg} data-selected={pkgId === p.id || undefined}>
-                <Picture {...IMG[p.image]} className={s.pkgImg} style={{ objectPosition: p.imagePosition }} sizes="(min-width: 1000px) 33vw, 86vw" alt={p.imageAlt} />
-                <div className={s.pkgTop}>
-                  {warranty.covers(p.id)
-                    ? <WarrantyTag years={warranty.years} lines={warranty.tag.card} tone="solid" />
-                    : <p className={s.pkgPending}>{packagesSection.rows.warrantyByQuote}</p>}
-                  <span className={s.pkgIndex} aria-hidden="true">{pad(i)}</span>
+                {/* On the photo: warranty, name, price, button. Under it: what
+                    the package is and what's included (client, 2026-12-15). */}
+                <div className={s.pkgCard}>
+                  <Picture {...IMG[p.image]} className={s.pkgImg} style={{ objectPosition: p.imagePosition }} sizes="(min-width: 1000px) 33vw, 86vw" alt={p.imageAlt} />
+                  <div className={s.pkgTop}>
+                    {warranty.covers(p.id) ? <WarrantyTag years={warranty.years} lines={warranty.tag.card} tone="solid" /> : <span />}
+                    <span className={s.pkgIndex} aria-hidden="true">{pad(i)}</span>
+                  </div>
+                  <div className={s.pkgBottom}>
+                    <h3 className={s.pkgName}>{p.name}</h3>
+                    <div className={s.pkgFoot}>
+                      <Price p={p} className={s.pkgPrice} />
+                      <button type="button" className={s.pkgCta} onClick={() => choose(p.id, 'package')} aria-label={`${packagesSection.cta}: ${p.name}`}>
+                        {packagesSection.cta}
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
-                <div className={s.pkgBottom}>
-                  <h3 className={s.pkgName}>{p.name}</h3>
+                <div className={s.pkgInfo}>
                   <p className={s.pkgSummary}>{p.summary}</p>
                   <ul className={s.pkgIncludes}>
                     {p.includes.map((x) => <li key={x}>{x}</li>)}
                   </ul>
-                  <div className={s.pkgFoot}>
-                    <Price p={p} className={s.pkgPrice} />
-                    <button type="button" className={`${s.btn} ${s.pkgCta}`} onClick={() => choose(p.id, 'package')} aria-label={`${packagesSection.cta}: ${p.name}`}>
-                      {packagesSection.cta}
-                    </button>
-                  </div>
                 </div>
               </li>
             ))}
           </ol>
         </section>
+
+        {/* Package builder, straight after the hero (client, 2026-12-14). */}
+        <section id="build" className={s.build} aria-label={builder.title} ref={buildRef}>
+          <PackageBuilder brand={brand} packages={packages} selectedId={pkgId} onSelect={setPkgId} copy={builder} onBookCall={bookCall} />
+        </section>
+
+        {/* Explainer graphic, then the photos, then "What are you protecting
+            your paint from?" (client, 2026-12-15). */}
+        <PpfEducation brand={brand} copy={ppfEducation} showExposure={false} showCta={false} />
+
+        <section id="work" className={s.work} aria-labelledby="work-title">
+          <div className={s.head}>
+            <p className={s.kicker}>{work.kicker}</p>
+            <h2 id="work-title" className={s.h2}>{work.title}</h2>
+          </div>
+          <PhotoCarousel items={work.items} label={work.title} />
+        </section>
+
+        <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} showCta={false} id="protect-from" />
 
         <WhyChoose copy={whyChoose} />
 

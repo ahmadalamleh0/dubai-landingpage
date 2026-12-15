@@ -102,8 +102,8 @@ export const hero = {
 };
 
 export const packagesSection = {
-  kicker: 'Packages',
-  title: 'Pick the work. The price is already here.',
+  // Heading only, like Brand Two (client, 2026-12-15).
+  title: 'Limited time offer',
   includesLabel: 'Included',
   cta: 'Get your price today',
   pickerLabel: 'Choose a package to view',
