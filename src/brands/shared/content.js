@@ -133,7 +133,6 @@ export const paintLayers = {
 // facility specs: none are confirmed.
 export function whyChoose(brand) {
   return {
-    eyebrow: `Why ${brand.name}`,
     title: 'Why choose us?', // client, 2026-12-15 (not the brand name)
     lead: `From premium paint protection film to expert installation, ${brand.name} combines quality materials, attention to detail and professional automotive care to keep your vehicle looking its best.`,
     label: `Reasons to choose ${brand.name}`,

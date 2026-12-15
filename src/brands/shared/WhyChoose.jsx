@@ -50,7 +50,6 @@ export default function WhyChoose({ copy }) {
     <section id="why" className={k.why} aria-labelledby="why-title">
       <div className={k.whyHead}>
         <div>
-          <p className={k.whyEyebrow}>{copy.eyebrow}</p>
           <h2 id="why-title" className={k.blockTitle}>{copy.title}</h2>
           <p className={k.whyLead}>{copy.lead}</p>
         </div>
