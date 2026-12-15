@@ -445,7 +445,7 @@
 /* Plain location (Brand Two): areas and a road map on the page's own
    background. */
 .plainLoc { color: var(--bk-ink); padding: clamp(4rem, 8vw, 6rem) var(--bk-gutter, 1.25rem); display: grid; gap: clamp(3.5rem, 7vw, 5rem); }
-.plainAreas, .plainVisit { width: 100%; max-width: var(--bk-max, 1240px); margin: 0 auto; }
+.plainAreas { width: 100%; max-width: var(--bk-max, 1240px); margin: 0 auto; }
 .plainAreas { display: grid; justify-items: center; text-align: center; }
 .plainAreas .blockLead { margin-inline: auto; max-width: 46ch; }
 .areaList { margin: clamp(1.5rem, 3vw, 2rem) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; max-width: 56rem; }
@@ -460,16 +460,36 @@
   background: none; border: 1px dashed var(--bk-rule, var(--bk-line)); color: var(--bk-ink); font: inherit; font-size: 0.88rem; font-weight: 600;
 }
 .areaMore:hover { border-style: solid; }
-.visitHead { display: grid; justify-items: center; text-align: center; gap: 0; }
-.visitHead .blockLead { margin-inline: auto; }
-.directions {
-  margin-top: 1.25rem; display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.5rem;
-  border-radius: var(--bk-btn-radius, 0); background: var(--bk-ink); color: var(--bk-bg); font-weight: 700; font-size: 0.92rem; text-decoration: none;
+/* Location card (both brands; client reference layout 2026-12-15): one
+   block in the brand accent, stacked on phones, text | map on desktop. */
+.visitWrap { width: 100%; max-width: var(--bk-max, 1240px); margin: 0 auto; padding: clamp(3rem, 7vw, 5rem) var(--bk-gutter, 1.25rem); box-sizing: border-box; }
+.plainLoc .visitWrap { padding: 0; }
+.visitCard {
+  display: grid; gap: clamp(2rem, 4vw, 3rem); align-items: center;
+  padding: clamp(1.75rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 3.5rem);
+  border-radius: var(--bk-visit-radius, 24px); background: var(--bk-accent); color: var(--bk-accent-ink);
 }
-.directions:hover { opacity: 0.88; }
-.mapFrame {
-  display: block; width: 100%; height: clamp(320px, 52vw, 520px); margin-top: clamp(1.5rem, 3vw, 2.25rem);
-  border: 1px solid var(--bk-line); border-radius: var(--bk-radius, 0); background: var(--bk-surface);
+.visitText { display: grid; gap: 1.1rem; min-width: 0; }
+.visitEyebrow { margin: 0; display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.02rem; font-weight: 500; }
+.visitTitle { margin: 0; font-size: clamp(1.75rem, 3.6vw, 2.6rem); line-height: 1.15; font-weight: 800; text-transform: uppercase; letter-spacing: 0.005em; text-wrap: balance; }
+.visitLead { margin: 0; font-size: 1rem; line-height: 1.65; max-width: 46ch; }
+.visitRow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: start; margin-top: clamp(1.25rem, 3vw, 2rem); }
+.visitPin { display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--bk-night, #111); color: #fff; }
+.visitLabel { margin: 0.9rem 0 0.75rem; font-size: 1.3rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; }
+.visitAddress { margin: 0; font-size: 1.08rem; line-height: 1.6; }
+.visitDirections { display: inline-flex; gap: 0.4rem; margin-top: 0.9rem; color: inherit; font-weight: 700; font-size: 0.95rem; text-underline-offset: 0.25em; }
+.visitDirections:hover { text-decoration-thickness: 2px; }
+.visitMap { position: relative; min-width: 0; height: clamp(250px, 62vw, 340px); border-radius: calc(var(--bk-visit-radius, 24px) / 3); overflow: hidden; background: #e8e6e1; }
+.visitMap iframe { display: block; width: 100%; height: 100%; border: 0; }
+.visitOpen {
+  position: absolute; top: 0.75rem; left: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.6rem 0.9rem; border-radius: 3px; background: #fff; color: #16150f; font-size: 0.95rem; font-weight: 600; text-decoration: none;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+.visitOpen:hover { background: #f4f4f4; }
+@media (min-width: 900px) {
+  .visitCard { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .visitMap { height: 100%; min-height: 420px; }
 }
 
 /* =====================================================================

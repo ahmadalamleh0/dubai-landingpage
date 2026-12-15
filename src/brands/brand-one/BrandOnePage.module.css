@@ -17,7 +17,7 @@
   --bk-ink: var(--text); --bk-muted: var(--muted); --bk-line: var(--line); --bk-rule: rgb(255 255 255 / 0.3);
   --bk-accent: var(--accent); --bk-accent-ink: var(--accent-ink); --bk-error: #ff9b7d;
   --bk-night: #000; --bk-on-night: var(--text);
-  --bk-btn-radius: 2px; --bk-field-radius: 2px; --bk-title: 700; --bk-num: 'Bebas Neue', Impact, sans-serif;
+  --bk-btn-radius: 2px; --bk-field-radius: 2px; --bk-visit-radius: 8px; --bk-title: 700; --bk-num: 'Bebas Neue', Impact, sans-serif;
   --bk-max: var(--max); --bk-gutter: var(--gutter); --bk-wrap: var(--wrap);
 }
 .page section[id] { scroll-margin-top: calc(4.5rem + var(--offer-h)); }

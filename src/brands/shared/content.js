@@ -122,7 +122,18 @@ export function location(brand) {
       initialCount: 8,
       moreCta: 'See more areas',
     },
-    visit: { title: 'Visit Us', ...STUDIO, placeName: brand.name },
+    // The location card (client reference layout, 2026-12-15). Address and
+    // days from shared/studio.js (Google hours: open Monday to Saturday).
+    visit: {
+      ...STUDIO,
+      placeName: brand.name,
+      eyebrow: 'Make an appointment',
+      title: 'Locate our PPF studio in Dubai',
+      lead: `Find us at ${STUDIO.addressLine}. Open Monday to Saturday. Message us on WhatsApp or call to book a time.`,
+      label: 'Location',
+      openMaps: 'Open in Maps',
+      directions: 'Get Directions',
+    },
   };
 }
 
