@@ -112,6 +112,7 @@ export const portfolio = {
   label: 'Portfolio', // not shown; the section is photos only
   items: [
     { image: 'sclassFoam', alt: 'Silver Mercedes S-Class covered in snow foam in the studio', pos: '50% 60%' }, // client, 2026-12-15 (1st photo)
+    { image: 'urusMatteRear', alt: 'Matte black Lamborghini Urus from the rear, next to a silver Mercedes S-Class in the studio', pos: '50% 70%' }, // client, 2026-12-15 (2nd photo; story sticker and status bar cropped out)
     { image: 'mercedesClearFilm', alt: 'Installer smoothing clear film over the bonnet of a black Mercedes-AMG', pos: '50% 45%' }, // client, 2026-12-15 (was the Clear PPF card photo; 2nd photo)
     { image: 'yellowHood', alt: 'Bonnet and headlight of a yellow Ferrari', pos: '50% 50%' },
     { image: 'urusPurple', alt: 'Purple Lamborghini Urus under the studio strip lights', pos: '50% 50%' }, // client, 2026-12-15 (4th photo)

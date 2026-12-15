@@ -36,6 +36,7 @@ export const IMG = {
   sclassFoam: { name: 'sclass-foam', widths: [480, 800, 1080], w: 1080, h: 1532 },
   porscheTargaPpf: { name: 'porsche-targa-ppf', widths: [480, 800, 1096], w: 1096, h: 2048 },
   urusPurple: { name: 'urus-purple', widths: [480, 640], w: 640, h: 853 },
+  urusMatteRear: { name: 'urus-matte-rear', widths: [480, 800, 935], w: 935, h: 1474 },
   porscheChalk: { name: 'porsche-chalk-front', widths: [480, 800, 1200], w: 1200, h: 1599 },
   // Brand One hero (client, 2026-12-14): Landing page PPF/610742983_…_n.jpg,
   // only 640 wide at source. The "Wraptors" plate frame is blurred.
