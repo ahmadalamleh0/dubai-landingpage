@@ -1,0 +1,98 @@
+/* Lower half of both brand pages (art-direction pass, client 2026-12-15):
+   Why choose us, How it works, Areas, Questions, Call-back, Other services.
+   Everything is coloured by the page's --bk-* variables (each brand sets
+   them in its page CSS), plus the band variables:
+     --bk-band-bg / --bk-band-ink / --bk-band-muted / --bk-band-line
+   for the contrasting band (How it works), and --bk-soft-bg for the
+   call-back section. Each section has its own composition; shared pieces
+   are only the title, lead and arrow buttons below. */
+
+/* ---------- shared pieces ---------- */
+.title {
+  margin: 0; color: inherit; font-weight: var(--bk-title, 700);
+  font-size: clamp(2.3rem, 5.2vw, 4.1rem); line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance;
+}
+.lead { margin: 0; color: var(--bk-muted); font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.7; max-width: 46ch; }
+.kicker {
+  margin: 0 0 1.1rem; display: inline-flex; align-items: center; gap: 0.75rem;
+  color: var(--bk-muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+}
+.kicker::before { content: ''; width: 1.75rem; height: 1px; background: var(--bk-accent); }
+.arrow {
+  width: 3rem; height: 3rem; flex: none; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--bk-line); background: transparent; color: var(--bk-ink); font: inherit; font-size: 1.05rem; cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+.arrow:hover:not(:disabled) { background: var(--bk-ink); border-color: var(--bk-ink); color: var(--bk-bg); }
+.arrow:disabled { opacity: 0.3; cursor: default; }
+.arrow:focus-visible { outline: 2px solid var(--bk-accent); outline-offset: 3px; }
+.wrap { max-width: var(--bk-max, 1240px); margin: 0 auto; padding-inline: var(--bk-gutter, 1.25rem); }
+
+/* =====================================================================
+   WHY CHOOSE US: editorial header + mixed-format reason carousel
+   ===================================================================== */
+.why { max-width: var(--bk-max, 1240px); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7.5rem) var(--bk-gutter, 1.25rem); color: var(--bk-ink); }
+.whyHead {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: end;
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem); padding-bottom: clamp(1.5rem, 3vw, 2.25rem); border-bottom: 1px solid var(--bk-line);
+}
+.whyAside { display: grid; gap: 1.75rem; justify-items: start; }
+.whyControls { display: flex; align-items: center; gap: 0.75rem; width: 100%; }
+.whyCount { font-family: var(--bk-num, inherit); font-size: 1.25rem; letter-spacing: 0.06em; color: var(--bk-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.whyCount b { color: var(--bk-ink); font-weight: 400; }
+.whyBar { flex: 1; height: 1px; background: var(--bk-line); position: relative; margin-right: 0.5rem; }
+.whyBar > span { position: absolute; inset: 0 auto 0 0; background: var(--bk-accent); height: 2px; top: -0.5px; transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+.whyTrack {
+  --gap: clamp(0.9rem, 1.6vw, 1.4rem);
+  margin: 0 calc(var(--bk-gutter, 1.25rem) * -1); padding: 0.25rem var(--bk-gutter, 1.25rem) 1rem; list-style: none;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 84%; gap: var(--gap);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--bk-gutter, 1.25rem);
+  scrollbar-width: none;
+}
+.whyTrack::-webkit-scrollbar { display: none; }
+.whyTrack:focus-visible { outline: 2px solid var(--bk-accent); outline-offset: 4px; }
+@media (min-width: 700px) { .whyTrack { grid-auto-columns: calc((100% - var(--gap) * 2) / 2.2); } }
+@media (min-width: 1000px) { .whyTrack { grid-auto-columns: calc((100% - var(--gap) * 3) / 3.3); } }
+
+.whyCard {
+  position: relative; scroll-snap-align: start; display: grid; grid-template-rows: auto 1fr; min-width: 0; overflow: hidden;
+  background: var(--bk-surface); border: 1px solid var(--bk-line); border-radius: var(--bk-field-radius, 4px);
+  transition: border-color 0.3s ease;
+}
+.whyVisual { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.whyImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.whyNum { position: absolute; left: clamp(1.25rem, 2vw, 1.6rem); bottom: 0.9rem; font-family: var(--bk-num, inherit); line-height: 0.8; letter-spacing: 0.01em; }
+.whyPlace {
+  position: absolute; top: clamp(1.25rem, 2vw, 1.6rem); left: clamp(1.25rem, 2vw, 1.6rem); display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--bk-muted);
+}
+.whyPlace::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--bk-accent); }
+.whyBody { display: grid; align-content: start; gap: 0.7rem; padding: clamp(1.3rem, 2.2vw, 1.75rem); border-top: 1px solid var(--bk-line); }
+.whyTitle { margin: 0; font-size: clamp(1.15rem, 1.6vw, 1.35rem); font-weight: var(--bk-title, 700); line-height: 1.2; letter-spacing: -0.02em; }
+.whyText { margin: 0; color: var(--bk-muted); font-size: 0.95rem; line-height: 1.65; }
+
+/* photo: the number sits on the picture */
+.whyCard[data-kind="photo"] .whyVisual::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, transparent, rgb(0 0 0 / 0.55)); }
+.whyCard[data-kind="photo"] .whyNum { z-index: 1; color: #fff; font-size: 2.6rem; }
+/* numeral: an oversized outlined figure fills the visual */
+.whyCard[data-kind="numeral"] .whyVisual { background: color-mix(in srgb, var(--bk-ink) 4%, var(--bk-surface)); }
+.whyCard[data-kind="numeral"] .whyNum {
+  bottom: -0.04em; left: clamp(0.9rem, 1.6vw, 1.2rem); font-size: clamp(8rem, 15vw, 11.5rem);
+  color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--bk-ink) 38%, transparent);
+}
+/* accent: the whole card in the brand accent */
+.whyCard[data-kind="accent"] { background: var(--bk-accent); border-color: var(--bk-accent); color: var(--bk-accent-ink); }
+.whyCard[data-kind="accent"] .whyNum { bottom: -0.04em; left: clamp(0.9rem, 1.6vw, 1.2rem); font-size: clamp(8rem, 15vw, 11.5rem); color: var(--bk-accent-ink); opacity: 0.92; }
+.whyCard[data-kind="accent"] .whyBody { border-top-color: color-mix(in srgb, var(--bk-accent-ink) 25%, transparent); }
+.whyCard[data-kind="accent"] .whyText { color: color-mix(in srgb, var(--bk-accent-ink) 80%, transparent); }
+@media (hover: hover) {
+  .whyCard:not([data-kind="accent"]):hover { border-color: color-mix(in srgb, var(--bk-accent) 70%, transparent); }
+  .whyCard:hover .whyImg { transform: scale(1.04); }
+}
+@media (max-width: 760px) {
+  .whyHead { grid-template-columns: 1fr; align-items: start; }
+  .whyControls .arrow { display: none; }
+  .whyBar { margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .whyImg, .whyBar > span { transition: none; } }

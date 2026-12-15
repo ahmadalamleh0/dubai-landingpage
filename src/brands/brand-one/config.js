@@ -144,7 +144,11 @@ export const builder = {
   bodyImages: Object.fromEntries(['coupe', 'sedan', 'hatchback', 'suv', 'pickup'].map((id) => [id, `/brands/brand-one/body-${id}.webp`])),
 };
 export const warranty = shared.warranty;
-export const whyChoose = shared.whyChoose(brand);
+// Two photo cards (cleared photos not used elsewhere on this page).
+export const whyChoose = shared.whyChoose(brand, {
+  0: { image: 'urusGrey', pos: '50% 62%', alt: 'Matte grey Lamborghini Urus under studio bar lights' },
+  2: { image: 'huracanStreet', pos: '50% 55%', alt: 'Matte black Lamborghini Huracán beside a concrete wall' },
+});
 export const location = shared.location(brand);
 export const otherServices = shared.otherServices;
 export const brandIntro = shared.brandIntro(brand);

@@ -68,6 +68,7 @@ const imageKeys = new Set([
   ...(cfg.work?.items ?? []).map((w) => w.image),
   ...(cfg.portfolio?.items ?? []).map((w) => w.image),
   ...(cfg.howItWorks?.items ?? []).map((w) => w.image),
+  ...(cfg.whyChoose?.items ?? []).map((w) => w.photo?.image),
 ].filter(Boolean));
 for (const key of imageKeys) {
   const img = IMG[key];

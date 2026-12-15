@@ -1,24 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import k from './blocks.module.css';
+import Picture, { IMG } from '../../shared/Picture.jsx';
+import k from './lower.module.css';
 
-// "Why choose <brand>?" (client brief 2026-12-15): five numbered reason
-// cards in a horizontal carousel. About three cards on desktop with the next
-// one peeking, one card plus a peek on phones. Native scroll-snap, so touch
-// and trackpad swipes just work; the arrows step one card for mouse users,
-// and the track itself is focusable so arrow keys scroll it. Copy:
-// content.js `whyChoose`.
-
-const ICONS = {
-  shield: <path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Zm-3 9 2 2 4-4" />,
-  hand: <path d="M4 15c3-1 5-1 8 0l4 1.5c1 .4 2.5.1 3-.8M4 19h6l6-2.5M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-2.5a1.5 1.5 0 0 1 3 0V11m0-2a1.5 1.5 0 0 1 3 0v4" />,
-  layers: <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />,
-  car: <path d="M3 15v-2l2-5h14l2 5v2a1 1 0 0 1-1 1h-1M4 16H3m3 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0Zm8 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0Zm-4 0h4M5 13h14" />,
-  pin: <path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />,
-};
-
+// "Why choose us?" (client briefs 2026-12-15): an editorial header, then five
+// numbered reasons in a horizontal carousel, ~3 cards + a peek on desktop and
+// 1 + a peek on phones. Each card has its own look: a photo (copy.items[i].
+// photo), an oversized numeral, or the accent panel (4th card), so the row
+// never reads as five identical boxes. Native scroll-snap: touch and trackpad
+// swipes just work; the arrows step one card; the track is focusable, so
+// arrow keys scroll it. Copy: content.js `whyChoose`.
 export default function WhyChoose({ copy }) {
   const trackRef = useRef(null);
-  const [edge, setEdge] = useState({ start: true, end: false });
+  const [pos, setPos] = useState({ start: true, end: false, index: 0 });
+  const total = copy.items.length;
 
   useEffect(() => {
     const el = trackRef.current;
@@ -27,16 +21,21 @@ export default function WhyChoose({ copy }) {
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        setEdge({ start: el.scrollLeft < 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+        const card = el.children[0];
+        const stepW = card ? card.offsetWidth + (parseFloat(getComputedStyle(el).columnGap) || 0) : 1;
+        setPos({
+          start: el.scrollLeft < 4,
+          end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
+          index: Math.min(total - 1, Math.round(el.scrollLeft / stepW)),
+        });
       });
     };
     update();
     el.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     return () => { el.removeEventListener('scroll', update); window.removeEventListener('resize', update); cancelAnimationFrame(frame); };
-  }, []);
+  }, [total]);
 
-  // One card (plus the gap) per press; scrolls the track only, never the page.
   const step = (dir) => {
     const el = trackRef.current;
     const card = el?.children[0];
@@ -46,32 +45,44 @@ export default function WhyChoose({ copy }) {
     el.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: reduced ? 'instant' : 'smooth' });
   };
 
+  const num = (i) => String(i + 1).padStart(2, '0');
+
   return (
     <section id="why" className={k.why} aria-labelledby="why-title">
       <div className={k.whyHead}>
-        <div>
-          <h2 id="why-title" className={k.blockTitle}>{copy.title}</h2>
-          <p className={k.whyLead}>{copy.lead}</p>
-        </div>
-        <div className={k.whyNav}>
-          <button type="button" className={k.carouselBtn} onClick={() => step(-1)} disabled={edge.start} aria-label="Previous reason">←</button>
-          <button type="button" className={k.carouselBtn} onClick={() => step(1)} disabled={edge.end} aria-label="Next reason">→</button>
+        <h2 id="why-title" className={k.title}>{copy.title}</h2>
+        <div className={k.whyAside}>
+          <p className={k.lead}>{copy.lead}</p>
+          <div className={k.whyControls}>
+            <span className={k.whyCount} aria-hidden="true">
+              <b>{num(pos.index)}</b> / {num(total - 1)}
+            </span>
+            <span className={k.whyBar} aria-hidden="true"><span style={{ width: `${((pos.index + 1) / total) * 100}%` }} /></span>
+            <button type="button" className={k.arrow} onClick={() => step(-1)} disabled={pos.start} aria-label="Previous reason">←</button>
+            <button type="button" className={k.arrow} onClick={() => step(1)} disabled={pos.end} aria-label="Next reason">→</button>
+          </div>
         </div>
       </div>
       {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
       <ol ref={trackRef} className={k.whyTrack} aria-label={copy.label} tabIndex={0}>
-        {copy.items.map((item, i) => (
-          <li key={item.title} className={k.whyCard}>
-            <div className={k.whyTop}>
-              <span className={k.whyNum}>{String(i + 1).padStart(2, '0')}</span>
-              <svg className={k.whyIcon} viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                {ICONS[item.icon]}
-              </svg>
-            </div>
-            <h3 className={k.whyTitle}>{item.title}</h3>
-            <p className={k.whyText}>{item.text}</p>
-          </li>
-        ))}
+        {copy.items.map((item, i) => {
+          const kind = item.photo ? 'photo' : i === 3 ? 'accent' : 'numeral';
+          return (
+            <li key={item.title} className={k.whyCard} data-kind={kind}>
+              <div className={k.whyVisual}>
+                {item.photo && (
+                  <Picture {...IMG[item.photo.image]} className={k.whyImg} style={{ objectPosition: item.photo.pos }} sizes="(min-width: 1000px) 26rem, 80vw" alt={item.photo.alt} />
+                )}
+                <span className={k.whyNum} aria-hidden="true">{num(i)}</span>
+                {item.place && <span className={k.whyPlace}>{item.place}</span>}
+              </div>
+              <div className={k.whyBody}>
+                <h3 className={k.whyTitle}><span className="sr-only">{num(i)}. </span>{item.title}</h3>
+                <p className={k.whyText}>{item.text}</p>
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </section>
   );

@@ -105,3 +105,12 @@ service pages. They use copies in `public/brands/shared/svc-*-480.webp`;
 | `svc-wraps-480` | Wraptors "M" neon logo on the back wall blurred |
 | `svc-ceramic-480` | Wraptors Mafia logo on the water bottle blurred |
 | `svc-tint-480`, `svc-starlight-480`, `svc-custom-builds-480` | Unchanged copies (starlight shows the car's own Lamborghini crest) |
+
+## Brand Two packages + Why choose us (client, 2026-12-15)
+| File | Brand | Slot | Source | Notes |
+| --- | --- | --- | --- | --- |
+| `mercedes-clear-film` (new) | Two | Clear PPF package | `WRAPTORS PROJECT/Landing page PPF/WhatsApp Image 2026-12-15 at 10.12.15 AM (1).jpeg` | Cropped to 3:4 (bonnet, grille, installer). Location unknown. No signage |
+| `gwagon-grey-studio` (new) | Two | Colour PPF package | `…/WhatsApp Image 2026-12-15 at 10.12.15 AM (5).jpeg` | Cropped to 3:4. Location unknown. Installer's shirt print is illegible |
+| `porsche-lilac-wrap` (new) | Two | Vinyl Wrap package | `Downloads/da154898-6aa1-4b16-aecb-70c6dcf24994.jpg` | Phone screenshot: cropped below the wall, which removes the status bar and a large white graffiti/logo mark on the back wall. Location unknown |
+| `urus-grey-studio`, `huracan-street` | One | Why choose us, cards 01 and 03 | existing | Not shown elsewhere on Brand One |
+| `urus-front-film`, `mclaren-satin-wheel` | Two | Why choose us, cards 02 and 03 | existing | Not shown elsewhere on Brand Two |

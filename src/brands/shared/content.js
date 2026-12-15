@@ -131,7 +131,10 @@ export const paintLayers = {
 // Card 04 describes the packages these pages actually sell (no panel-only
 // coverage is offered here). No figures, certifications, film makers or
 // facility specs: none are confirmed.
-export function whyChoose(brand) {
+// photos: { <card index>: { image, pos, alt } } — cleared photos the brand's
+// page doesn't already show. Cards without one get a typographic treatment
+// (WhyChoose.jsx), so each card looks different without repeating photos.
+export function whyChoose(brand, photos = {}) {
   return {
     title: 'Why choose us?', // client, 2026-12-15 (not the brand name)
     lead: `From premium paint protection film to expert installation, ${brand.name} combines quality materials, attention to detail and professional automotive care to keep your vehicle looking its best.`,
@@ -141,8 +144,8 @@ export function whyChoose(brand) {
       { icon: 'hand', title: 'Professional installation', text: "Paint protection is only as good as its installation. Our team uses professional techniques and careful application so the film follows your vehicle's contours with a clean, precise finish." },
       { icon: 'layers', title: 'Premium paint protection films', text: "Choose Clear or Colour PPF to protect your vehicle's original paint while keeping its appearance, in the finish that suits your car and your style." },
       { icon: 'car', title: 'Options for every vehicle', text: 'Clear PPF, Colour PPF or a full vinyl wrap, for coupes, sedans, hatchbacks, SUVs and pickups. Build your package to see the starting price for your car.' },
-      { icon: 'pin', title: 'Dedicated automotive facility', text: 'Our studio in Al Quoz, Dubai is a dedicated space for vehicle protection and customisation, with the focus on careful preparation, clean installation and the details that matter.' },
-    ],
+      { icon: 'pin', title: 'Dedicated automotive facility', text: 'Our studio in Al Quoz, Dubai is a dedicated space for vehicle protection and customisation, with the focus on careful preparation, clean installation and the details that matter.', place: 'Al Quoz, Dubai' },
+    ].map((item, i) => ({ ...item, photo: photos[i] || null })),
   };
 }
 

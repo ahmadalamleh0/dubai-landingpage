@@ -27,6 +27,11 @@ export const IMG = {
   mclarenSatin: { name: 'mclaren-satin-detail', widths: [480, 800, 1080], w: 1080, h: 1439 },
   mclarenWheel: { name: 'mclaren-satin-wheel', widths: [480, 800, 1080], w: 1080, h: 1439 },
   mclarenWrap: { name: 'mclaren-orange-wrap', widths: [480, 800, 1284], w: 1284, h: 835 },
+  // Brand Two packages (client, 2026-12-15), cropped to 3:4 from the supplied
+  // photos. Lilac wrap: cropped below the wall (graffiti mark + phone status bar).
+  mercedesClearFilm: { name: 'mercedes-clear-film', widths: [480, 800, 1080], w: 1086, h: 1448 },
+  gwagonGreyStudio: { name: 'gwagon-grey-studio', widths: [480, 800, 1080], w: 1094, h: 1459 },
+  porscheLilacWrap: { name: 'porsche-lilac-wrap', widths: [480, 794], w: 794, h: 1058 },
   porscheChalk: { name: 'porsche-chalk-front', widths: [480, 800, 1200], w: 1200, h: 1599 },
   // Brand One hero (client, 2026-12-14): Landing page PPF/610742983_…_n.jpg,
   // only 640 wide at source. The "Wraptors" plate frame is blurred.

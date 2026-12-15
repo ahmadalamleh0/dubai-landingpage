@@ -61,18 +61,18 @@ export const theme = {
 export const packages = buildPackages([
   {
     id: 'clear-ppf', price: 11000,
-    image: 'ferrariNose', imagePosition: '50% 50%',
-    imageAlt: 'Front of a white Ferrari',
+    image: 'mercedesClearFilm', imagePosition: '50% 45%', // client, 2026-12-15
+    imageAlt: 'Installer smoothing clear film over the bonnet of a black Mercedes-AMG',
   },
   {
     id: 'colour-ppf', price: 16000,
-    image: 'mclarenSatin', imagePosition: '50% 50%',
-    imageAlt: 'Satin black McLaren, front wing and headlight',
+    image: 'gwagonGreyStudio', imagePosition: '50% 50%', // client, 2026-12-15
+    imageAlt: 'Grey Mercedes-AMG G-Class in the studio with an installer at the front',
   },
   {
     id: 'vinyl-wrap', price: 6500,
-    image: 'mclarenWrap', imagePosition: '50% 40%',
-    imageAlt: 'Orange McLaren being wrapped in the studio',
+    image: 'porscheLilacWrap', imagePosition: '50% 50%', // client, 2026-12-15
+    imageAlt: 'Lilac vinyl wrap being fitted over the rear bumper of a white Porsche',
   },
 ]);
 
@@ -155,7 +155,11 @@ export const faq = shared.faq(packages);
 export const callback = shared.callback(packages);
 // plain: on the page background with a road map (client, 2026-12-14).
 export const warranty = shared.warranty;
-export const whyChoose = shared.whyChoose(brand);
+// Two photo cards (cleared photos not used elsewhere on this page).
+export const whyChoose = shared.whyChoose(brand, {
+  1: { image: 'urusFront', pos: '50% 45%', alt: 'Two-tone Lamborghini Urus with clear film over the front' },
+  2: { image: 'mclarenWheel', pos: '50% 50%', alt: 'Satin black McLaren wheel with an orange brake caliper' },
+});
 export const location = { ...shared.location(brand), plain: true };
 export const otherServices = shared.otherServices;
 export const trustPill = shared.trustPill;
