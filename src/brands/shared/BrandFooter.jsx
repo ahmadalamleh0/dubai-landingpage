@@ -96,7 +96,7 @@ export default function BrandFooter({ brand, copy, contact, markClassName, nameC
           </ul>
         )}
         <a className={k.powered} href={copy.poweredBy.href} target="_blank" rel="noopener" onClick={() => track('powered_by_click', { location: 'footer' })}>
-          {copy.poweredBy.label}
+          {copy.poweredBy.label} <strong className={k.poweredName}>{copy.poweredBy.name}</strong>
         </a>
       </div>
     </footer>

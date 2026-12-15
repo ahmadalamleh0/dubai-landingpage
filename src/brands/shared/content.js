@@ -204,7 +204,7 @@ export function footer({ description, workHref, ceramicHref = '#ceramic', contac
     ],
     legal: [], // e.g. { label: 'Privacy Policy', href: '/privacy/' } once the page exists
     socials: [], // the brand's own accounts only, e.g. { label: 'Instagram', href, external: true }
-    poweredBy: { label: 'Powered by Wraptors Dubai', href: CONTACT.website },
+    poweredBy: { label: 'Powered by', name: 'Wraptors Dubai', href: CONTACT.website },
   };
 }
 

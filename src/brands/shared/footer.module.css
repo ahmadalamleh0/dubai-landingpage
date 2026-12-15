@@ -55,13 +55,15 @@
 .bottomLinks { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .bottomLink { color: var(--ft-faint); text-decoration: none; transition: color 0.2s ease; }
 .bottomLink:hover { color: var(--ft-ink); }
-/* Subtle credit, never louder than the brand. */
+/* The credit: "Powered by" quiet, "Wraptors Dubai" in full ink (client,
+   2026-12-15: make sure it shows). Still smaller than the brand. */
 .powered {
   margin-left: auto; color: var(--ft-faint); text-decoration: none;
-  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  font-size: 0.74rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
   transition: color 0.2s ease;
 }
-.powered:hover { color: var(--ft-ink); }
+.poweredName { color: var(--ft-ink); font-weight: 800; }
+.powered:hover .poweredName { text-decoration: underline; text-underline-offset: 0.3em; }
 
 /* ---------- tablet ---------- */
 @media (max-width: 1080px) {
