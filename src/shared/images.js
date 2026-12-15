@@ -49,4 +49,12 @@ export const IMG = {
   // only 640 wide at source. The "Wraptors" plate frame is blurred.
   amgGt: { name: 'amg-gt-studio', widths: [480, 640], w: 640, h: 853 },
   bmwM4Matte: { name: 'bmw-m4-matte', widths: [480, 640], w: 640, h: 853 },
+  // Brand One portfolio (client, 2026-12-15). studioNightStory is cropped
+  // from an Instagram story screenshot: status bar and the "Get a quote" /
+  // "Wraptors Dubai" stickers cut off. taycanRed is only 640 wide at source.
+  audiMatteGrey: { name: 'audi-matte-grey', widths: [480, 800, 1080], w: 1080, h: 2029 },
+  studioNightStory: { name: 'studio-night-story', widths: [480, 800, 936], w: 936, h: 1403 },
+  porscheGreen911: { name: 'porsche-green-911', widths: [480, 800, 1080], w: 1080, h: 1350 },
+  taycanRed: { name: 'taycan-red', widths: [480, 640], w: 640, h: 853 },
+  filmInstallSqueegee: { name: 'film-install-squeegee', widths: [480, 800, 1080], w: 1080, h: 2033 },
 };

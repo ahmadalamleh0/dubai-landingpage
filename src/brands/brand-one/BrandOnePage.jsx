@@ -188,9 +188,10 @@ export default function BrandOnePage() {
           <PhotoCarousel items={work.items} label={work.title} />
         </section>
 
-        <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} showCta={false} id="protect-from" />
-
+        {/* Why choose us straight after the photos (client, 2026-12-15). */}
         <WhyList copy={whyStats} />
+
+        <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} showCta={false} id="protect-from" />
 
         <HowCircles copy={howItWorks} kicker={howItWorks.kicker} statement={howItWorks.statement} lead={howItWorks.lead}>
           <WaLink location="how">

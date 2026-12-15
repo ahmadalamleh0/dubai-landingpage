@@ -116,11 +116,12 @@ export const work = {
   // Heading only (client, 2026-12-15).
   title: 'Our portfolio',
   items: [
-    { image: 'yellowF8', alt: 'Yellow Ferrari F8 in a studio lit with white strip lights', pos: '50% 60%' },
-    { image: 'porscheInstall', alt: 'Installer applying film to the front of a blue Porsche', pos: '50% 40%' },
-    { image: 'mclarenWheel', alt: 'Satin black McLaren wheel and orange brake caliper', pos: '50% 50%' },
-    { image: 'yellowInstall', alt: 'Hands fitting film around the headlight of a yellow car', pos: '50% 50%' },
-    { image: 'ferrariWheel', alt: 'Gold wheel on a white Ferrari', pos: '50% 50%' },
+    // Client's order, 2026-12-15.
+    { image: 'audiMatteGrey', alt: 'Matte grey Audi with red brake calipers parked outside a building', pos: '50% 42%' },
+    { image: 'studioNightStory', alt: 'Matte black Lamborghini Urus and a red and white Mercedes S-Class in a studio under neon signs', pos: '50% 60%' },
+    { image: 'porscheGreen911', alt: 'Bonnet and headlight of a dark green Porsche 911', pos: '50% 50%' },
+    { image: 'taycanRed', alt: 'Rear of a red Porsche Taycan Turbo S with a black roof', pos: '50% 50%' },
+    { image: 'filmInstallSqueegee', alt: 'Hands squeegeeing film onto a black car during installation', pos: '50% 45%' },
   ],
 };
 
