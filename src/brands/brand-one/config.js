@@ -60,8 +60,8 @@ export const theme = {
 export const packages = buildPackages([
   {
     id: 'clear-ppf', price: 10000,
-    image: 'bmwInstall', imagePosition: '50% 38%',
-    imageAlt: 'Installer squeegeeing film onto the bonnet of a grey BMW',
+    image: 'porsche996Red', imagePosition: '50% 50%', // client, 2026-12-15
+    imageAlt: 'Glossy red Porsche 911, bonnet and headlights',
   },
   {
     id: 'colour-ppf', price: 15000,
