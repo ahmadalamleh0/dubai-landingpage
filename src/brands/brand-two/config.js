@@ -162,7 +162,7 @@ export const warranty = shared.warranty;
 // Two photo cards (cleared photos not used elsewhere on this page).
 export const whyChoose = shared.whyChoose(brand, {
   1: { image: 'urusFront', pos: '50% 45%', alt: 'Two-tone Lamborghini Urus with clear film over the front' },
-  2: { image: 'mclarenWheel', pos: '50% 50%', alt: 'Satin black McLaren wheel with an orange brake caliper' },
+  2: { image: 'clearFilmStretch', pos: '50% 58%', alt: 'Installer stretching clear film around the headlight of a grey car' }, // client, 2026-12-15
 });
 export const location = { ...shared.location(brand), plain: true };
 export const otherServices = shared.otherServices;
