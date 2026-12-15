@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { enquiryText } from '../shared/BrandEnquiryForm.jsx';
-import { PhoneIcon, TrustPill, WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock, WarrantyBadge } from '../shared/brandKit.jsx';
+import { PhoneIcon, TrustPill, WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock, WarrantyBadge, usePackageRow } from '../shared/brandKit.jsx';
 import { CURRENCY, PRICE_NOTE, formatPrice, priceText } from '../shared/services.js';
 import PackageBuilder from '../shared/PackageBuilder.jsx';
 import PaintLayers from '../shared/PaintLayers.jsx';
@@ -42,41 +42,6 @@ function WaLink({ className, location, text, children }) {
       {children}
     </a>
   );
-}
-
-// Phones/tablets: the package cards sit in a swipe row, one card and a peek
-// of the next (client, 2026-12-15); the toggle above jumps to a card and
-// follows the swipe. Desktop shows all three, so the toggle is hidden there.
-function usePackageRow(count) {
-  const rowRef = useRef(null);
-  const [active, setActive] = useState(0);
-  useEffect(() => {
-    const el = rowRef.current;
-    if (!el) return undefined;
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const cards = [...el.children];
-        const left = el.scrollLeft + parseFloat(getComputedStyle(el).paddingLeft || 0);
-        let best = 0;
-        cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - left) < Math.abs(cards[best].offsetLeft - left)) best = i; });
-        if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) best = count - 1;
-        setActive(best);
-      });
-    };
-    el.addEventListener('scroll', onScroll, { passive: true });
-    return () => { el.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); };
-  }, [count]);
-  const show = (i) => {
-    const el = rowRef.current;
-    const card = el?.children[i];
-    if (!card) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollTo({ left: card.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft || 0), behavior: reduced ? 'instant' : 'smooth' });
-    setActive(i);
-  };
-  return { rowRef, active, show };
 }
 
 export default function BrandTwoPage() {

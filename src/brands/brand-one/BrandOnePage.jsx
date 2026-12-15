@@ -3,7 +3,7 @@ import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { enquiryText } from '../shared/BrandEnquiryForm.jsx';
-import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock, WarrantyTag } from '../shared/brandKit.jsx';
+import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock, WarrantyTag, usePackageRow } from '../shared/brandKit.jsx';
 import { CURRENCY, PRICE_NOTE, formatPrice } from '../shared/services.js';
 import HowCircles from './HowCircles.jsx';
 import Faq from '../shared/Faq.jsx';
@@ -57,8 +57,7 @@ export default function BrandOnePage() {
   const callbackRef = useRef(null);
   const buildRef = useRef(null);
   const [callTopic, setCallTopic] = useState(null);
-  const [shownPkg, setShownPkg] = useState(0); // phones: the package on show
-  const pkgTouch = useRef(null);
+  const pkgRow = usePackageRow(packages.length); // phones/tablets: the card in view
   const dockHidden = useDock(heroRef, buildRef, callbackRef);
 
   const toEnquiry = (e, location) => {
@@ -140,64 +139,48 @@ export default function BrandOnePage() {
             <p className={s.kicker}>{packagesSection.kicker}</p>
             <h2 id="packages-title" className={s.h2}>{packagesSection.title}</h2>
           </div>
-          {/* Side-by-side comparison; on phones a name + price selector
-              shows one package at a time (client brief, 2026-12-15). */}
+          {/* Photo cards (client, 2026-12-15): the photo is the card, the
+              warranty sits top left, name, price and button on the fade at the
+              bottom. Phones/tablets: a swipe row with the next card peeking,
+              and a name + price toggle above it. */}
           <div className={s.pkgPicker} role="group" aria-label={packagesSection.pickerLabel}>
             {packages.map((p, i) => (
               <button
                 key={p.id}
                 type="button"
                 className={s.pkgTab}
-                aria-pressed={i === shownPkg}
-                onClick={() => { setShownPkg(i); track('package_toggle', { package: p.id }); }}
+                aria-pressed={i === pkgRow.active}
+                aria-controls={`pkg-${p.id}`}
+                onClick={() => { pkgRow.show(i); track('package_toggle', { package: p.id }); }}
               >
                 <span className={s.pkgTabName}>{p.name}</span>
                 <span className={s.pkgTabPrice}>{CURRENCY} {formatPrice(p.price)}</span>
               </button>
             ))}
           </div>
-          <ol
-            className={s.pkgTable}
-            onTouchStart={(e) => { pkgTouch.current = e.touches[0].clientX; }}
-            onTouchEnd={(e) => {
-              if (pkgTouch.current == null) return;
-              const dx = e.changedTouches[0].clientX - pkgTouch.current;
-              pkgTouch.current = null;
-              if (Math.abs(dx) > 50) setShownPkg((i) => Math.max(0, Math.min(packages.length - 1, i + (dx < 0 ? 1 : -1))));
-            }}
-          >
+          <ol className={s.pkgRow} ref={pkgRow.rowRef}>
             {packages.map((p, i) => (
-              <li key={p.id} className={s.pkg} data-shown={i === shownPkg || undefined} data-selected={pkgId === p.id || undefined}>
-                <div className={s.pkgMedia}>
-                  <Picture {...IMG[p.image]} className={s.cover} style={{ objectPosition: p.imagePosition }} sizes="(min-width: 700px) 30vw, 100vw" alt={p.imageAlt} />
-                </div>
-                <div className={s.pkgHead}>
-                  <span className={s.pkgIndex} aria-hidden="true">{pad(i)}</span>
-                  <h3 className={s.pkgName}>{p.name}</h3>
-                </div>
-                <div className={s.pkgCell}>
-                  <p className={s.pkgLabel}>{packagesSection.rows.work}</p>
-                  <p className={s.pkgSummary}>{p.summary}</p>
-                </div>
-                <div className={s.pkgCell}>
-                  <p className={s.pkgLabel}>{packagesSection.rows.warranty}</p>
+              <li key={p.id} id={`pkg-${p.id}`} className={s.pkg} data-selected={pkgId === p.id || undefined}>
+                <Picture {...IMG[p.image]} className={s.pkgImg} style={{ objectPosition: p.imagePosition }} sizes="(min-width: 1000px) 33vw, 86vw" alt={p.imageAlt} />
+                <div className={s.pkgTop}>
                   {warranty.covers(p.id)
-                    ? <WarrantyTag years={warranty.years} lines={warranty.tag.card} tone="line" className={s.pkgWarranty} />
+                    ? <WarrantyTag years={warranty.years} lines={warranty.tag.card} tone="solid" />
                     : <p className={s.pkgPending}>{packagesSection.rows.warrantyByQuote}</p>}
+                  <span className={s.pkgIndex} aria-hidden="true">{pad(i)}</span>
                 </div>
-                <div className={s.pkgCell}>
-                  <p className={s.pkgLabel}>{packagesSection.rows.included}</p>
+                <div className={s.pkgBottom}>
+                  <h3 className={s.pkgName}>{p.name}</h3>
+                  <p className={s.pkgSummary}>{p.summary}</p>
                   <ul className={s.pkgIncludes}>
                     {p.includes.map((x) => <li key={x}>{x}</li>)}
                   </ul>
+                  <div className={s.pkgFoot}>
+                    <Price p={p} className={s.pkgPrice} />
+                    <button type="button" className={`${s.btn} ${s.pkgCta}`} onClick={() => choose(p.id, 'package')} aria-label={`${packagesSection.cta}: ${p.name}`}>
+                      {packagesSection.cta}
+                    </button>
+                  </div>
                 </div>
-                <div className={`${s.pkgCell} ${s.pkgPriceCell}`}>
-                  <p className={s.pkgLabel}>{packagesSection.rows.price}</p>
-                  <Price p={p} className={s.pkgPrice} />
-                </div>
-                <button type="button" className={`${s.btn} ${s.pkgCta}`} onClick={() => choose(p.id, 'package')} aria-label={`${packagesSection.cta}: ${p.name}`}>
-                  {packagesSection.cta}
-                </button>
               </li>
             ))}
           </ol>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import k from './blocks.module.css';
 
 // Small pieces both brand pages use. Each page styles them with its own
@@ -119,4 +119,38 @@ export function WarrantyTag({ years, lines, tone = 'solid', className = '' }) {
       </span>
     </p>
   );
+}
+
+// Package swipe row (phones/tablets, both brands, 2026-12-15): one card and
+// a peek of the next; a toggle above jumps to a card and follows the swipe.
+export function usePackageRow(count) {
+  const rowRef = useRef(null);
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!el) return undefined;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const cards = [...el.children];
+        const left = el.scrollLeft + parseFloat(getComputedStyle(el).paddingLeft || 0);
+        let best = 0;
+        cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - left) < Math.abs(cards[best].offsetLeft - left)) best = i; });
+        if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) best = count - 1;
+        setActive(best);
+      });
+    };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => { el.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); };
+  }, [count]);
+  const show = (i) => {
+    const el = rowRef.current;
+    const card = el?.children[i];
+    if (!card) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollTo({ left: card.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft || 0), behavior: reduced ? 'instant' : 'smooth' });
+    setActive(i);
+  };
+  return { rowRef, active, show };
 }

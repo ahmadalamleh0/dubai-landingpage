@@ -144,56 +144,63 @@
   .actions > * { flex: 1; padding: 0 0.8rem; font-size: 0.68rem; letter-spacing: 0.16em; }
 }
 
-/* ---------- packages: side-by-side comparison (client brief, 2026-12-15) ----------
-   Three columns on a shared row grid (subgrid), so name, description,
-   warranty, inclusions, price and button line up across packages. Phones:
-   a name + price selector above one package at a time. */
+/* ---------- packages: photo cards (client, 2026-12-15) ----------
+   The photo fills a tall card; warranty top left, number top right; name,
+   summary, inclusion, price and button on a dark fade at the bottom.
+   Desktop: three side by side. Below 1000px: a swipe row with the next card
+   peeking, and a name + price toggle above it. */
 .packages { max-width: var(--max); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7rem) var(--gutter) 0; }
 .pkgPicker { display: none; }
-.pkgTable {
-  --col-pad: clamp(1rem, 2vw, 1.75rem);
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(7, auto);
-  margin-inline: calc(-1 * var(--col-pad));
-}
+.pkgRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.5rem); }
 .pkg {
-  position: relative; grid-row: span 7; display: grid; grid-template-rows: subgrid; row-gap: 0;
-  padding: 0 var(--col-pad) var(--col-pad); border-left: 1px solid var(--line);
+  position: relative; isolation: isolate; aspect-ratio: 3 / 4; min-height: 32rem; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 2px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
-.pkg:first-child { border-left-color: transparent; }
-/* Selected in the builder: an accent rule over the column. */
-.pkg::before {
-  content: ''; position: absolute; inset: 0 var(--col-pad) auto; height: 2px; z-index: 1;
-  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+.pkg[data-selected] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.pkgImg {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.pkg[data-selected]::before { transform: scaleX(1); }
-.pkgMedia { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface); }
-.cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-.pkg:hover .cover { transform: scale(1.03); }
-.pkgHead { display: flex; align-items: baseline; gap: 0.8rem; padding: 1.4rem 0 1.1rem; }
-.pkgIndex { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.15rem; letter-spacing: 0.06em; color: var(--accent); }
-.pkgName { font-weight: 700; font-size: clamp(1.35rem, 2vw, 1.7rem); letter-spacing: -0.025em; line-height: 1.1; }
-.pkgCell { padding: 0.95rem 0; border-top: 1px solid var(--line); }
-.pkgLabel { margin-bottom: 0.45rem; color: var(--muted); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; }
-.pkgSummary { color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
-.pkgWarranty { margin: 0; }
-.pkgPending { font-weight: 600; font-size: 0.95rem; }
-.pkgIncludes li { display: flex; gap: 0.6rem; font-weight: 600; font-size: 0.95rem; }
+/* Fade: light at the top for the tag, deep at the bottom for the price. */
+.pkg::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.45) 0%, rgb(0 0 0 / 0) 22%),
+    linear-gradient(0deg, rgb(8 8 8 / 0.96) 0%, rgb(8 8 8 / 0.86) 30%, rgb(8 8 8 / 0.35) 55%, rgb(8 8 8 / 0) 72%);
+}
+@media (hover: hover) { .pkg:hover .pkgImg { transform: scale(1.04); } }
+.pkgTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1rem; }
+.pkgIndex {
+  font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.6rem; line-height: 1; letter-spacing: 0.04em;
+  color: rgb(255 255 255 / 0.85); text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
+}
+.pkgPending {
+  padding: 0.5rem 0.75rem; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 2px;
+  background: rgb(10 10 10 / 0.45); backdrop-filter: blur(8px);
+  font-size: 0.62rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.35; max-width: 13rem;
+}
+.pkgBottom { padding: 0 clamp(1rem, 1.8vw, 1.4rem) clamp(1rem, 1.8vw, 1.4rem); }
+.pkgName { font-weight: 700; font-size: clamp(1.5rem, 2.2vw, 1.85rem); letter-spacing: -0.025em; line-height: 1.05; }
+.pkgSummary {
+  margin-top: 0.45rem; color: #cfcdc8; font-size: 0.9rem; line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.pkgIncludes { margin-top: 0.7rem; }
+.pkgIncludes li { display: flex; gap: 0.55rem; font-weight: 700; font-size: 0.88rem; }
 .pkgIncludes li::before { content: '+'; color: var(--accent); font-weight: 800; }
-.pkgPriceCell { padding-bottom: 1.25rem; }
+.pkgFoot { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid rgb(255 255 255 / 0.16); display: grid; gap: 0.85rem; }
 .pkgPrice { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.45rem; }
-.pkgPrice .num { font-size: clamp(2.6rem, 3.6vw, 3.4rem); }
-.pkgCta { width: 100%; align-self: end; }
+.pkgPrice .num { font-size: clamp(3rem, 4vw, 3.6rem); }
+.pkgPrice .cur, .pkgPrice .vat { color: #d6d5d1; }
+.pkgCta { width: 100%; }
 
+/* Phones and tablets: swipe row, the next card peeking. */
 @media (max-width: 999px) {
-  .pkgPrice .num { font-size: 2.5rem; }
-  .pkgCta { padding: 0 0.8rem; letter-spacing: 0.14em; font-size: 0.7rem; }
-}
-
-/* Phones: selector + one package. Every name and price stays in view. */
-@media (max-width: 699px) {
   .pkgPicker {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-bottom: 1.25rem; border: 1px solid var(--line); border-radius: 2px;
+    margin-bottom: 1rem; border: 1px solid var(--line); border-radius: 2px;
   }
   .pkgTab {
     display: grid; gap: 0.2rem; justify-items: start; padding: 0.7rem 0.75rem; min-height: 3.6rem;
@@ -205,20 +212,17 @@
   .pkgTab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .pkgTabName { font-size: 0.8rem; font-weight: 700; line-height: 1.2; }
   .pkgTabPrice { font-size: 0.72rem; font-variant-numeric: tabular-nums; }
-  .pkgTable { display: block; margin: 0; touch-action: pan-y; }
-  .pkg { display: none; padding: 0; border: 0; }
-  .pkg[data-shown] { display: grid; grid-template-rows: none; animation: pkgIn 0.35s ease; }
-  .pkg::before { inset: 0 0 auto; }
-  .pkgMedia { aspect-ratio: 2 / 1; }
-  .pkgHead { padding: 1.1rem 0 0.8rem; }
-  .pkgCell { padding: 0.8rem 0; }
-  .pkgCta { margin-top: 0.25rem; }
+  .pkgRow {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(84%, 24rem); gap: 0.85rem;
+    margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 0.25rem; scroll-padding-inline: var(--gutter);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .pkgRow::-webkit-scrollbar { display: none; }
+  .pkg { scroll-snap-align: start; min-height: 0; }
+  .pkg:last-child { scroll-snap-align: end; }
 }
-@keyframes pkgIn { from { opacity: 0; transform: translateY(6px); } }
-@media (prefers-reduced-motion: reduce) {
-  .pkg[data-shown] { animation: none; }
-  .cover, .pkg::before { transition: none; }
-}
+@media (max-width: 420px) { .pkg { aspect-ratio: 4 / 5.6; } }
+@media (prefers-reduced-motion: reduce) { .pkgImg, .pkg, .pkgTab { transition: none; } }
 
 /* ---------- work ---------- */
 .work { max-width: var(--max); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7rem) var(--gutter) 0; }
