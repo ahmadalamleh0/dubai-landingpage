@@ -17,8 +17,14 @@ import { build } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const root = resolve(import.meta.dirname, '..');
-const outDir = resolve(root, 'dist-ssr');
-const page = resolve(root, 'dist/quote/index.html');
+// The quote-only build (scripts/build-quote.mjs) runs this script with
+// QUOTE_PAGE (its own output file) and QUOTE_BASE ('/quote/', the Vite base
+// its client bundle was built with, so the server-rendered image paths
+// match). Unset: the combined build, exactly as before.
+const quoteOnly = Boolean(process.env.QUOTE_PAGE);
+const outDir = resolve(root, quoteOnly ? 'dist-ssr-quote' : 'dist-ssr');
+const page = resolve(root, process.env.QUOTE_PAGE || 'dist/quote/index.html');
+const base = process.env.QUOTE_BASE || '/';
 const MARK = '<div id="root"></div>';
 const NOINDEX = '<meta name="robots" content="noindex, nofollow" />';
 
@@ -31,6 +37,7 @@ await build({
   root,
   configFile: false,
   logLevel: 'warn',
+  base,
   plugins: [react()],
   build: {
     ssr: true,

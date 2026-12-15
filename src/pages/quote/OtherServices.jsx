@@ -1,4 +1,5 @@
 import { track } from '../../shared/tracking.js';
+import { publicUrl } from '../../shared/publicUrl.js';
 import f from './FilmFinishes.module.css';
 import s from './OtherServices.module.css';
 
@@ -21,7 +22,7 @@ export default function OtherServices({ config }) {
               rel="noopener noreferrer"
               onClick={() => track('service_click', { service: svc.id })}
             >
-              <img className={f.photo} src={svc.image} alt="" loading="lazy" decoding="async" width="480" height="600" />
+              <img className={f.photo} src={publicUrl(svc.image)} alt="" loading="lazy" decoding="async" width="480" height="600" />
               <span className={f.label}>
                 {svc.nameAr && <span className={f.nameAr} lang="ar" dir="rtl">{svc.nameAr}</span>}
                 <span className={f.name}>{svc.name}</span>

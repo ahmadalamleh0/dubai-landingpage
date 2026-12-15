@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { track } from '../../shared/tracking.js';
+import { publicUrl } from '../../shared/publicUrl.js';
 import styles from './VisitUs.module.css';
 
 // "Visit Us" location section, copied from the Wraptors Dubai site
 // (Wraptors Demo: src/components/VisitUs.jsx). Same address, map and
 // behaviour; the links are tracked here. Copy lives in content.js `visitUs`.
-const satellite = '/img/dubai-satellite.webp';
+const satellite = publicUrl('/img/dubai-satellite.webp');
 
 // How long the satellite image zooms toward the pin before the live map
 // fades in over it. Matches the transform transition in the CSS.

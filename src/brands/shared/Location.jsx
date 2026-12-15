@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import AreasServed from '../../pages/quote/AreasServed.jsx';
+import AreasServed from '../../shared/AreasServed.jsx';
 import { track } from '../../shared/tracking.js';
 import k from './blocks.module.css';
 

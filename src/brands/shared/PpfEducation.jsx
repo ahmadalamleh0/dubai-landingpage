@@ -2,7 +2,7 @@ import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { enquiryText } from './BrandEnquiryForm.jsx';
-import ExposureGuard from '../../pages/quote/ExposureGuard.jsx';
+import ExposureGuard from '../../shared/ExposureGuard.jsx';
 import { WhatsAppIcon } from './brandKit.jsx';
 import k from './blocks.module.css';
 

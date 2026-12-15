@@ -69,6 +69,25 @@ With `SITE_URL` set, `scripts/prerender.mjs` makes `/quote/` `index, follow` and
 
 If `/quote/` is served under another site's domain (e.g. as a path on wraptorsdubai.com), that site's own robots.txt and sitemap apply instead: add the `/quote/` URL to that sitemap rather than deploying this one.
 
+### Quote-only build (for its own Netlify project)
+
+```sh
+npm run build:quote        # → dist-quote/
+```
+
+`scripts/build-quote.mjs` builds `/quote/` alone, with Vite `base: '/quote/'`, so the page and everything it loads (JS/CSS, and only the photos, fonts and icons it uses) live under `dist-quote/quote/`. wraptorsdubai.com (the `Wraptors-Demo` repo) is meant to proxy `/quote/*` to this project, so the main site keeps the domain root. Also written: `404.html`, `_headers`, and `robots.txt` (`Disallow: /`, which only covers this project's own `*.netlify.app` address). The build is always `noindex` for now: it ignores `SITE_URL`. It fails if the output refers to a missing file, to any path outside `/quote/`, or to the hub, `/value/`, `/campaign/` or a brand.
+
+Paths built in JavaScript go through `publicUrl()` (`src/shared/publicUrl.js`), which adds Vite's base; HTML and CSS paths are rewritten by Vite itself. In every other build the base is `/` and nothing changes.
+
+| Netlify setting | Quote project |
+| --- | --- |
+| Repository / branch | this repo, `main` |
+| Base directory | unset (repo root) |
+| Build command | `npm run build:quote` |
+| Publish directory | `dist-quote` |
+| Env | `NODE_VERSION=22` |
+| Domain | none: reached through wraptorsdubai.com/quote/ |
+
 ## Before going live
 
 - Set `SITE_URL` (above) on the host if `/quote/` should be indexed.
@@ -141,30 +160,34 @@ inside the combined landing build) is `noindex, nofollow` with
 `robots.txt: Disallow: /` and no analytics. Even in the public build, the
 tags load only when the page is opened on `site.url`'s hostname or its `www`
 twin (`analyticsScript()` in `head.js`), so the production deploy's
-`*.pages.dev` alias sends no hits. The standalone output also ships `_headers`
-(`X-Robots-Tag: noindex` on any `*.pages.dev` address; `nosniff`,
-`X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy` on
-everything) and a branded `404.html`.
+`*.netlify.app` address sends no hits. The standalone output also ships
+`_headers` (`nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`,
+`Permissions-Policy`, long caching for `/assets/*`), a branded `404.html`,
+and, in the public build once `site.netlifyHost` is set, a `_redirects` rule
+that 301s the `*.netlify.app` address to `site.url`. Netlify marks deploy
+previews `noindex` itself.
 
 Every environment variable the project reads is listed in `.env.example`
 (none are secrets; IDs that are public by nature stay in `config.js`).
 
-### Deploying on Cloudflare Pages (not done yet)
+### Deploying on Netlify (not done yet)
 
-One Pages project per brand, both connected to this repo:
+One Netlify project per brand, both connected to this repo (`main`), base
+directory unset:
 
 | Setting | Brand One | Brand Two |
 | --- | --- | --- |
 | Build command | `npm run build:brand` | `npm run build:brand` |
-| Output directory | `dist-brands/brand-one` | `dist-brands/brand-two` |
+| Publish directory | `dist-brands/brand-one` | `dist-brands/brand-two` |
 | Env (all environments) | `BRAND=brand-one`, `NODE_VERSION=22` | `BRAND=brand-two`, `NODE_VERSION=22` |
 | Env (production only) | `BRAND_PUBLIC=1` | `BRAND_PUBLIC=1` |
 | Custom domain | the brand's domain = `site.url` | the brand's domain = `site.url` |
 
-Order: fill `site.url`, `analytics.ga4Id` and `analytics.metaPixelId` in that brand's `config.js`,
-commit, create the project with the settings above, add the custom domain,
-then check `view-source:` shows `index, follow` and the canonical on the
-domain while the `*.pages.dev` address still sends `X-Robots-Tag: noindex`.
+Order: create the project with the settings above, add the custom domain,
+then fill `site.url`, `site.netlifyHost` (`<project>.netlify.app`),
+`analytics.ga4Id` and `analytics.metaPixelId` in that brand's `config.js`
+and commit. Check `view-source:` shows `index, follow` and the canonical on
+the domain, and that the `*.netlify.app` address 301s to the domain.
 The existing landing deploy (`npm run build`, `dist/`) is unaffected.
 
 ### Analytics: what counts as what
@@ -190,7 +213,7 @@ sent: it says "Almost done / Press send in WhatsApp".
 
 ### Known limits
 
-- `VITE_LEAD_ENDPOINT` is one variable for the whole repo. Each Cloudflare
+- `VITE_LEAD_ENDPOINT` is one variable for the whole repo. Each Netlify
   project sets its own env vars, so each brand can point at its own endpoint;
   the payload carries `page_id` either way.
 - The combined landing build also contains `/brand-one/` and `/brand-two/`

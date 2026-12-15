@@ -300,7 +300,7 @@ export function ppfEducation(brand, photo) {
     // "What are you protecting your paint from?": the same section and
     // wording as /quote/ (client, 2026-12-14; it replaced the brief's three
     // numbered "Why protect your paint?" points). Icons by id, drawn in
-    // src/pages/quote/ExposureGuard.jsx. "Helps", never "prevents".
+    // src/shared/ExposureGuard.jsx. "Helps", never "prevents".
     exposure: {
       eyebrow: null,
       title: 'What Are You Protecting Your Paint From?',
@@ -346,7 +346,7 @@ export function brandIntro(brand) {
 }
 
 // Three PPF properties, the /quote/ feature strip's wording and icons
-// (icons by id in pages/quote/FeatureStrip.jsx) in the brands' own layout.
+// (icons by id in shared/featureIcons.jsx) in the brands' own layout.
 export const features = {
   label: 'Why paint protection film',
   items: [

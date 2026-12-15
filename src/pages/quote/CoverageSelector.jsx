@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import CoverageCar from './CoverageCar.jsx';
+import { publicUrl } from '../../shared/publicUrl.js';
 import { desktopViews, mobileView } from './vehicleArt.js';
 import s from './CoverageSelector.module.css';
 
@@ -80,8 +81,8 @@ export default function CoverageSelector({ config, cov, onQuote, children }) {
                 <img
                   key={p.id}
                   className={`${s.pkgPhoto} ${shownPkg === p.id ? s.pkgPhotoOn : ''}`}
-                  src={`/img/${p.image}-900.webp`}
-                  srcSet={`/img/${p.image}-600.webp 600w, /img/${p.image}-900.webp 900w`}
+                  src={publicUrl(`/img/${p.image}-900.webp`)}
+                  srcSet={`${publicUrl(`/img/${p.image}-600.webp`)} 600w, ${publicUrl(`/img/${p.image}-900.webp`)} 900w`}
                   sizes="(max-width: 1240px) 100vw, 1240px"
                   width="900"
                   height="330"

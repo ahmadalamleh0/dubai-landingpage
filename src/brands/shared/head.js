@@ -6,7 +6,7 @@
 //   BRAND=<id> and BRAND_PUBLIC=1 and config `site.url` is set.
 // Only then: index, follow + canonical + og:url/og:image + JSON-LD, and
 // the brand's GA4 / Meta Pixel (on its own hostname only).
-// Everything else (dev, the combined landing build, Cloudflare previews,
+// Everything else (dev, the combined landing build, Netlify deploy previews,
 // a production build without a domain) is noindex with no analytics.
 import { CURRENCY } from './services.js';
 
@@ -14,12 +14,14 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 const GA4_RE = /^G-[A-Z0-9]{4,}$/;
 const URL_RE = /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i;
 const PIXEL_RE = /^\d{10,20}$/;
+const NETLIFY_HOST_RE = /^[a-z0-9-]+\.netlify\.app$/;
 
 // Checks a brand config and throws on anything that would publish wrong
 // details. Called for every build of every brand.
 export function checkBrandConfig(cfg) {
   const problems = [];
   if (cfg.site.url !== null && !URL_RE.test(cfg.site.url)) problems.push(`site.url must be null or an https origin with no path (got "${cfg.site.url}")`);
+  if (cfg.site.netlifyHost != null && !NETLIFY_HOST_RE.test(cfg.site.netlifyHost)) problems.push(`site.netlifyHost must be null or '<project>.netlify.app' (got "${cfg.site.netlifyHost}")`);
   if (cfg.analytics.ga4Id !== null && !GA4_RE.test(cfg.analytics.ga4Id)) problems.push(`analytics.ga4Id must be null or a GA4 id like G-XXXXXXX (got "${cfg.analytics.ga4Id}")`);
   if (cfg.analytics.metaPixelId != null && !PIXEL_RE.test(cfg.analytics.metaPixelId)) problems.push(`analytics.metaPixelId must be null or the numeric Pixel id as a string (got "${cfg.analytics.metaPixelId}")`);
   if (!/^\d{8,15}$/.test(cfg.brand.whatsapp)) problems.push('brand.whatsapp must be digits only, with the country code');
@@ -59,7 +61,7 @@ export function structuredData(cfg) {
 }
 
 // The brand's own production hostnames: site.url's host plus its www / bare
-// twin. Tags load only there, so the *.pages.dev alias of the production
+// twin. Tags load only there, so the *.netlify.app address of the production
 // deploy (same files) never sends page views or events.
 export function brandHosts(cfg) {
   if (!cfg.site.url) return [];

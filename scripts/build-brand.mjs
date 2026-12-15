@@ -13,8 +13,11 @@
 //     site.url's hostname only).
 //   otherwise (previews, no domain yet)     → noindex, robots.txt Disallow,
 //     no sitemap, no analytics.
-// Every build also sends X-Robots-Tag: noindex on *.pages.dev addresses, so a
-// Cloudflare preview URL can never be indexed.
+// Hosting: one Netlify project per brand (publish dist-brands/<id>). Netlify
+// marks deploy previews noindex itself. The production *.netlify.app address
+// serves the same files as the domain, so the public build writes a
+// _redirects rule that 301s it to site.url once config site.netlifyHost is
+// set (analytics never load there either: see head.js brandHosts).
 import { cp, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
@@ -90,8 +93,7 @@ if (pub) {
 } else {
   await writeFile(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 }
-// A real 404 page: without one, Cloudflare Pages would answer every unknown
-// path with the home page (duplicate URLs).
+// A real 404 page (Netlify serves 404.html for any unknown path).
 const bg = cfg.theme.bg ?? cfg.theme.paper;
 const fg = cfg.theme.text ?? cfg.theme.ink;
 await writeFile(join(out, '404.html'), `<!doctype html>
@@ -114,13 +116,14 @@ await writeFile(join(out, '_headers'), `/*
 
 /
   Cache-Control: no-cache
-
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-
-https://:version.:project.pages.dev/*
-  X-Robots-Tag: noindex
 `);
+// The production netlify.app address → the brand's domain (Netlify
+// domain-level redirect; ! so it applies even though the files exist).
+// Only in the public build, and only once both addresses are known.
+const netlifyHost = cfg.site.netlifyHost;
+if (pub && netlifyHost) {
+  await writeFile(join(out, '_redirects'), `https://${netlifyHost}/*  ${cfg.site.url}/:splat  301!\nhttp://${netlifyHost}/*  ${cfg.site.url}/:splat  301!\n`);
+}
 
 // 6. Checks: nothing from the other brand or the Wraptors site, every
 // referenced file present.
@@ -151,4 +154,5 @@ if (problems.length) {
 }
 const onOff = (v) => (pub && v ? 'on' : 'off');
 log(`${pub ? 'PUBLIC: index, follow at ' + cfg.site.url : 'noindex (preview or no domain yet)'}; GA4 ${onOff(cfg.analytics.ga4Id)}; Meta Pixel ${onOff(cfg.analytics.metaPixelId)}`);
+if (pub) log(netlifyHost ? `_redirects: ${netlifyHost} → ${cfg.site.url}` : 'WARNING: site.netlifyHost not set, so the *.netlify.app address is not redirected to the domain');
 log(`${files.length} files in ${relative(root, out)}/`);

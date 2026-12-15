@@ -8,7 +8,7 @@ import { areasServed, brand, coverage, exposure, faq, features, films, finalCta,
 import PhotoStrip from './PhotoStrip.jsx';
 import NeonLogo from './NeonLogo.jsx';
 import FeatureStrip from './FeatureStrip.jsx';
-import ExposureGuard from './ExposureGuard.jsx';
+import ExposureGuard from '../../shared/ExposureGuard.jsx';
 import CoverageExplorer from './CoverageExplorer.jsx';
 import ClientReviews from './ClientReviews.jsx';
 import FilmFinishes from './FilmFinishes.jsx';
@@ -16,7 +16,7 @@ import WraptorsMethod from './WraptorsMethod.jsx';
 import OtherServices from './OtherServices.jsx';
 import OfferSection from './OfferSection.jsx';
 import VisitUs from './VisitUs.jsx';
-import AreasServed from './AreasServed.jsx';
+import AreasServed from '../../shared/AreasServed.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import CoverageSelector from './CoverageSelector.jsx';
 import { useCoveragePlan } from './useCoveragePlan.js';

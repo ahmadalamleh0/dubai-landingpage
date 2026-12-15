@@ -34,12 +34,16 @@ export const brand = {
 // (BRAND=brand-two BRAND_PUBLIC=1, see README "Brand pages").
 export const site = {
   url: null, // e.g. 'https://<domain>' — https origin, no trailing slash
+  // This brand's Netlify project address, e.g. '<project>.netlify.app'.
+  // PENDING until the project exists. With url and this set, the public
+  // build 301s the netlify.app address to the domain (no duplicate site).
+  netlifyHost: null,
 };
 
 // Analytics: this brand's OWN GA4 property and Meta Pixel (never the
 // Wraptors Dubai or the other brand's IDs). PLACEHOLDER. Both load only in the
 // brand's public production build (same rule as indexing) and only on
-// site.url's hostname (+ www), so previews and *.pages.dev never send hits.
+// site.url's hostname (+ www), so previews and *.netlify.app never send hits.
 export const analytics = {
   ga4Id: null, // e.g. 'G-XXXXXXXXXX'
   metaPixelId: null, // e.g. '123456789012345' (digits only)

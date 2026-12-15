@@ -1,4 +1,5 @@
 import { track } from '../../shared/tracking.js';
+import { publicUrl } from '../../shared/publicUrl.js';
 import k from './blocks.module.css';
 
 // "Explore other services", the same section as /quote/ in the brand's own
@@ -18,7 +19,7 @@ export default function OtherServices({ copy }) {
               rel="noopener noreferrer"
               onClick={() => track('service_click', { service: svc.id })}
             >
-              <img src={svc.image} alt="" loading="lazy" decoding="async" width="480" height="600" />
+              <img src={publicUrl(svc.image)} alt="" loading="lazy" decoding="async" width="480" height="600" />
               <span className={k.serviceName}>{svc.name}</span>
               <span className={k.serviceArrow} aria-hidden="true">↗</span>
               <span className="sr-only"> (opens in a new tab)</span>

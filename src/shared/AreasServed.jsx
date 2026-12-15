@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { track } from '../../shared/tracking.js';
+import { track } from './tracking.js';
 import s from './AreasServed.module.css';
 
 // "PPF Installation Across Dubai" — the main site's listed service areas as a

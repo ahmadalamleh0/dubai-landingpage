@@ -650,7 +650,7 @@
 }
 .eduH3 { margin: 0; font-weight: var(--bk-title, 700); font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.1; letter-spacing: -0.025em; color: var(--bk-ink); }
 /* "What are you protecting your paint from?": the /quote/ component
-   (pages/quote/ExposureGuard), given this page's colours: the film line in
+   (shared/ExposureGuard), given this page's colours: the film line in
    the brand accent, cards on the brand surface. */
 .eduExposure {
   padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--bk-line);

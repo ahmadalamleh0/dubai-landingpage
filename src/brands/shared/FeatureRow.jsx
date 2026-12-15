@@ -1,4 +1,4 @@
-import { ICONS } from '../../pages/quote/FeatureStrip.jsx';
+import { ICONS } from '../../shared/featureIcons.jsx';
 import k from './blocks.module.css';
 
 // Three PPF properties as an open row: icon in an accent ring with the
