@@ -88,7 +88,7 @@ export const seo = {
 // Hero copy: client brief 2026-12-14. The eyebrow is the page H1.
 export const hero = {
   h1: 'Paint protection film & wraps in Dubai',
-  title: 'Three packages. Everything you need to protect your paint.',
+  title: 'Everything you need to protect your paint.',
   lead: 'Explore our clear PPF and vinyl wrap packages, with coverage options and pricing laid out upfront.',
   ceramicNote: 'Complimentary ceramic coating with every package.',
   heroCta: 'Explore packages', // hero button: scrolls to #packages
