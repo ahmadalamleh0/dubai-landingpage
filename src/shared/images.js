@@ -63,4 +63,6 @@ export const IMG = {
   // Brand Two "Hold your date" (client, 2026-12-15): iStock 181866332, the
   // 612 px preview. CONFIRM licence before launch.
   calendarRed: { name: 'calendar-red', widths: [480, 612], w: 612, h: 612 },
+  // Brand Two portfolio 4th (client, 2026-12-15); only 640 wide at source.
+  blueBumperSqueegee: { name: 'blue-bumper-squeegee', widths: [480, 640], w: 640, h: 853 },
 };

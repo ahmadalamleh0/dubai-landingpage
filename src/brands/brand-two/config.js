@@ -114,7 +114,7 @@ export const portfolio = {
     { image: 'sclassFoam', alt: 'Silver Mercedes S-Class covered in snow foam in the studio', pos: '50% 60%' }, // client, 2026-12-15 (1st photo)
     { image: 'urusMatteRear', alt: 'Matte black Lamborghini Urus from the rear, next to a silver Mercedes S-Class in the studio', pos: '50% 70%' }, // client, 2026-12-15 (2nd photo; story sticker and status bar cropped out)
     { image: 'yellowHood', alt: 'Bonnet and headlight of a yellow Ferrari', pos: '50% 50%' },
-    { image: 'urusPurple', alt: 'Purple Lamborghini Urus under the studio strip lights', pos: '50% 50%' }, // client, 2026-12-15 (4th photo)
+    { image: 'blueBumperSqueegee', alt: 'Installer squeegeeing clear film onto the front bumper of a blue car', pos: '50% 50%' }, // client, 2026-12-15 (4th photo, replaced the purple Urus)
     { image: 'redViperPpf', alt: 'Installer smoothing clear film over the bonnet of a red Dodge Viper', pos: '50% 45%' }, // client, 2026-12-15 (5th photo, replaced the lilac Porsche)
     { image: 'gwagon', alt: 'Mercedes G-Class covered in foam during preparation', pos: '50% 50%' },
   ],
