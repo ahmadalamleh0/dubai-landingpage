@@ -16,10 +16,11 @@ import PpfIntro from '../shared/PpfIntro.jsx';
 import PpfEducation from '../shared/PpfEducation.jsx';
 import OfferBar from '../shared/OfferBar.jsx';
 import PhotoCarousel from '../shared/PhotoCarousel.jsx';
+import WhyChoose from '../shared/WhyChoose.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, faq, footer, hero, howItWorks, location, nav, offerBar, otherServices, ppfIntro, ppfEducation, trustPill,
+  brand, builder, callback, faq, footer, hero, howItWorks, location, nav, offerBar, otherServices, ppfIntro, ppfEducation, whyChoose, trustPill,
   packages, packagesSection, paintLayers, portfolio, priceBadge, theme,
 } from './config.js';
 import k from '../shared/blocks.module.css';
@@ -141,6 +142,8 @@ export default function BrandTwoPage() {
             ))}
           </ul>
         </section>
+
+        <WhyChoose copy={whyChoose} />
 
         <HowItWorks copy={howItWorks} />
 

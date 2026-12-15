@@ -15,10 +15,11 @@ import BrandIntro from '../shared/BrandIntro.jsx';
 import FeatureRow from '../shared/FeatureRow.jsx';
 import PpfEducation from '../shared/PpfEducation.jsx';
 import PhotoCarousel from '../shared/PhotoCarousel.jsx';
+import WhyChoose from '../shared/WhyChoose.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfEducation, packages, packagesSection, theme, work,
+  brand, builder, callback, ceramic, enquiry, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfEducation, whyChoose, packages, packagesSection, theme, work,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
@@ -151,6 +152,8 @@ export default function BrandOnePage() {
             ))}
           </ol>
         </section>
+
+        <WhyChoose copy={whyChoose} />
 
         <section id="ceramic" className={s.ceramic} aria-labelledby="ceramic-title">
           <div className={s.ceramicText}>

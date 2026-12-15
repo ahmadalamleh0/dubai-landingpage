@@ -111,6 +111,27 @@ export const paintLayers = {
   ],
 };
 
+// "Why choose <brand>?" carousel (client brief 2026-12-15, written for
+// Wraptors Dubai; adapted per brand, since brand pages never name Wraptors).
+// Card 04 describes the packages these pages actually sell (no panel-only
+// coverage is offered here). No figures, certifications, film makers or
+// facility specs: none are confirmed.
+export function whyChoose(brand) {
+  return {
+    eyebrow: `Why ${brand.name}`,
+    title: `Why choose ${brand.name}?`,
+    lead: `From premium paint protection film to expert installation, ${brand.name} combines quality materials, attention to detail and professional automotive care to keep your vehicle looking its best.`,
+    label: `Reasons to choose ${brand.name}`,
+    items: [
+      { icon: 'shield', title: 'Experience you can trust', text: `With experience in automotive protection and customisation, ${brand.name} understands what it takes to protect and maintain premium vehicles. Every installation is approached with attention to detail and a focus on a quality finish.` },
+      { icon: 'hand', title: 'Professional installation', text: "Paint protection is only as good as its installation. Our team uses professional techniques and careful application so the film follows your vehicle's contours with a clean, precise finish." },
+      { icon: 'layers', title: 'Premium paint protection films', text: "Choose Clear or Colour PPF to protect your vehicle's original paint while keeping its appearance, in the finish that suits your car and your style." },
+      { icon: 'car', title: 'Options for every vehicle', text: 'Clear PPF, Colour PPF or a full vinyl wrap, for coupes, sedans, hatchbacks, SUVs and pickups. Build your package to see the starting price for your car.' },
+      { icon: 'pin', title: 'Dedicated automotive facility', text: 'Our studio in Al Quoz, Dubai is a dedicated space for vehicle protection and customisation, with the focus on careful preparation, clean installation and the details that matter.' },
+    ],
+  };
+}
+
 export function location(brand) {
   return {
     areas: {
