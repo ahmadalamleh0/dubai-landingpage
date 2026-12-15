@@ -165,7 +165,7 @@
 }
 
 /* ---------- portfolio: photo carousel (shared/PhotoCarousel.jsx) ---------- */
-.portfolio { max-width: var(--max); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7.5rem) var(--gutter) clamp(4.5rem, 9vw, 7.5rem); }
+.portfolio { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); } /* sits under the exposure section, whose bottom padding and the next section's top padding space it */
 
 /* ---------- package builder ---------- */
 /* The builder fills one screen; its top padding clears the fixed header. */

@@ -13,7 +13,7 @@ import CallbackForm from '../shared/CallbackForm.jsx';
 import Location from '../shared/Location.jsx';
 import OtherServices from '../shared/OtherServices.jsx';
 import PpfIntro from '../shared/PpfIntro.jsx';
-import PpfEducation, { EduCta } from '../shared/PpfEducation.jsx';
+import PpfEducation from '../shared/PpfEducation.jsx';
 import OfferBar from '../shared/OfferBar.jsx';
 import PhotoCarousel from '../shared/PhotoCarousel.jsx';
 import WhyChoose from '../shared/WhyChoose.jsx';
@@ -116,10 +116,6 @@ export default function BrandTwoPage() {
           />
         </section>
 
-        {/* Packages straight under the exposure grid; its WhatsApp prompt
-            follows them (client, 2026-12-15). */}
-        <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} showCta={false} />
-
         <section id="packages" className={s.packages} aria-labelledby="packages-title">
           <div className={s.head}>
             <p className={s.kicker}>{packagesSection.kicker}</p>
@@ -150,16 +146,17 @@ export default function BrandTwoPage() {
           </ul>
         </section>
 
-        <EduCta brand={brand} copy={ppfEducation} />
-
-        <WhyChoose copy={whyChoose} />
-
-        <HowItWorks copy={howItWorks} />
+        {/* Packages → exposure grid + WhatsApp prompt → photos (client, 2026-12-15). */}
+        <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} />
 
         {/* Photos only, no heading (client, 2026-12-14); the label names it for screen readers. */}
         <section id="portfolio" className={s.portfolio} aria-label={portfolio.label}>
           <PhotoCarousel items={portfolio.items} label={portfolio.label} />
         </section>
+
+        <WhyChoose copy={whyChoose} />
+
+        <HowItWorks copy={howItWorks} />
 
         <Faq copy={faq} />
 
