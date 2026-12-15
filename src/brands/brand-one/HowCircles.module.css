@@ -1,7 +1,8 @@
-/* Brand One "How it works": a winding road with the steps on it (client
-   reference layout, 2026-12-15). Page variables: --wrap, --text, --muted,
-   --line, --accent. Desktop positions come from HowCircles.jsx (% of the
-   1200 x 560 road map); type inside the map scales with it (cqw). */
+/* Brand One "How it works": the client's reference (2026-12-15, "How we
+   work?"): four circles in a zig-zag, high and low in turn, joined by
+   dashed arrows, each step's number, title and text beside its circle.
+   Phones: two rows of two, same zig-zag. Page variables: --wrap, --text,
+   --muted, --line, --accent. */
 .how { padding: clamp(4.5rem, 9vw, 7.5rem) var(--wrap); overflow: hidden; }
 
 /* ---- heading row ---- */
@@ -28,52 +29,48 @@
 .cta a:hover { text-decoration-color: var(--accent); }
 .cta a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* ---- the road map (desktop) ---- */
-.map { position: relative; container-type: inline-size; aspect-ratio: 1200 / 560; }
-.road { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.road path { fill: none; stroke: var(--accent); stroke-width: 54; stroke-linecap: round; stroke-linejoin: round; opacity: 0.92; }
-.steps { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
-.step { display: contents; }
-.badge {
-  position: absolute; left: var(--nx); top: var(--ny); translate: -50% -50%; z-index: 2;
-  width: 11.5cqw; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
-  background: #0a0a0a; border: 0.35cqw solid var(--text); box-shadow: 0 0 0 0.5cqw #0a0a0a;
+/* ---- the zig-zag ----
+   Each step spans two grid rows (subgrid): a high step puts its circle in
+   row 1 and its text in row 2; a low step the other way round, so texts
+   sit level with the neighbouring circles. */
+.steps {
+  position: relative; margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2.5rem); row-gap: 1.25rem;
 }
-.badge svg { width: 48%; height: 48%; fill: none; stroke: var(--text); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.box {
-  position: absolute; left: var(--bx); top: var(--by); z-index: 3; width: 23cqw;
-  padding: 1.25cqw 1.5cqw 1.4cqw; border-radius: 0.5cqw;
-  background: var(--text); color: #121212; border: 0.2cqw solid #0a0a0a; box-shadow: 0.45cqw 0.45cqw 0 #0a0a0a;
+.step { grid-row: span 2; display: grid; grid-template-rows: subgrid; position: relative; z-index: 1; }
+.circleWrap { grid-row: 1; align-self: end; }
+.copy { grid-row: 2; align-self: start; max-width: 17rem; }
+.low .circleWrap { grid-row: 2; align-self: start; }
+.low .copy { grid-row: 1; align-self: end; }
+/* Keep low steps' text clear of the arrow rising to the next circle. */
+@media (min-width: 700px) { .low .copy { max-width: min(14rem, 82%); } }
+.circle {
+  display: grid; place-items: center; width: clamp(4.75rem, 7vw, 6.25rem); aspect-ratio: 1; border-radius: 50%;
+  background: var(--accent); color: #0b0b0b;
+  box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--accent) 30%, #0a0a0a), 0 0.75rem 2rem rgb(0 0 0 / 0.45);
 }
-.num { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.35cqw; letter-spacing: 0.1em; color: #b8401a; line-height: 1; }
-.stepTitle { margin-top: 0.4cqw; font-size: 1.55cqw; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
-.text { margin-top: 0.4cqw; font-size: 1.12cqw; line-height: 1.5; color: #3a3a38; }
-.detail {
-  margin-top: 0.8cqw; padding-top: 0.8cqw; border-top: 1px solid rgb(0 0 0 / 0.14);
-  display: flex; align-items: center; gap: 0.8cqw; font-size: 1.1cqw; font-weight: 800;
-}
+.circle svg { width: 44%; height: 44%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.num { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.5rem; line-height: 1; letter-spacing: 0.04em; color: var(--accent); }
+.stepTitle { margin-top: 0.3rem; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+.text { margin-top: 0.4rem; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+.detail { margin-top: 0.6rem; display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; font-weight: 700; }
 
-/* ---- tablet and phone: the same road map, swiped sideways ----
-   Below 1000px the map keeps a fixed 800px width (so the captions stay
-   readable) inside a full-bleed horizontal scroller. */
-.scroller { position: relative; }
-.hint { display: none; }
+/* Dashed arrows, drawn by HowCircles.jsx between the circles. */
+.links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.links path { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 6; }
+.links .arrowHead { fill: var(--muted); stroke: none; }
+
 @media (max-width: 999px) {
   .head { grid-template-columns: 1fr; align-items: start; }
-  .scroller {
-    margin-inline: calc(50% - 50vw); padding: 0.5rem var(--gutter) 1rem;
-    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  }
-  .scroller::-webkit-scrollbar { display: none; }
-  .scroller:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .map { width: 800px; }
-  .box { width: 25cqw; padding: 1.4cqw 1.6cqw 1.5cqw; }
-  .num { font-size: 11px; }
-  .stepTitle { font-size: 13.5px; }
-  .text { font-size: 10.5px; line-height: 1.4; }
-  .detail { font-size: 10.5px; }
-  .hint {
-    display: block; margin-top: 0.75rem; color: var(--muted);
-    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
-  }
+}
+/* Phones: two rows of two, the same high/low pattern. */
+@media (max-width: 699px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem; column-gap: 1.25rem; }
+  .step:nth-child(3) { margin-top: 1.5rem; }
+  .step:nth-child(3), .step:nth-child(4) { grid-row: span 2; }
+  .circle { width: 4.4rem; box-shadow: 0 0 0 0.3rem color-mix(in srgb, var(--accent) 30%, #0a0a0a); }
+  .num { font-size: 1.25rem; }
+  .stepTitle { font-size: 1rem; }
+  .text { font-size: 0.84rem; line-height: 1.5; }
+  .detail { font-size: 0.78rem; }
 }

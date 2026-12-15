@@ -1,36 +1,11 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import { WarrantySeal } from '../shared/HowItWorks.jsx';
 import c from './HowCircles.module.css';
 
-// Brand One "How it works": the client's reference layout (2026-12-15), a
-// winding road with the four steps on it as round icon badges, each with a
-// caption box, all in view at once. Tablet and phone: the same road map at
-// a readable fixed width, steps side by side, swiped sideways (client,
-// 2026-12-15: "put them beside each other", not stacked).
-// Brand Two keeps the shared HowItWorks.
-
-// Road through these points (viewBox 1200 x 560), smoothed below.
-const W = 1200;
-const H = 560;
-const ROAD = [[-700, 470], [-60, 380], [150, 170], [300, 250], [310, 390], [400, 470], [520, 400], [580, 230], [650, 140], [760, 300], [880, 440], [1000, 430], [1060, 300], [1110, 170], [1260, 170], [1900, 175]];
-// Badge centres (on the road) and caption boxes (left, top) per step.
-const NODES = [[150, 170], [400, 470], [760, 300], [1110, 170]];
-const BOXES = [[235, 70], [480, 380], [610, 40], [880, 270]];
-
-// Catmull-Rom → cubic Bézier, so the road bends smoothly through each point.
-function smooth(points) {
-  let d = `M${points[0][0]},${points[0][1]}`;
-  for (let i = 0; i < points.length - 1; i += 1) {
-    const p0 = points[i - 1] || points[i];
-    const p1 = points[i];
-    const p2 = points[i + 1];
-    const p3 = points[i + 2] || p2;
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
-    d += ` C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${p2[0]},${p2[1]}`;
-  }
-  return d;
-}
-const ROAD_D = smooth(ROAD);
+// Brand One "How it works": the client's reference layout (2026-12-15,
+// "How we work?"): four circles in a zig-zag, high and low in turn, joined
+// by dashed arrows; each step's number, title and text beside its circle.
+// Phones: two rows of two. Brand Two keeps the shared HowItWorks.
 
 // Simple line icons, one per step: call, date, drop off, keys.
 const ICONS = [
@@ -40,9 +15,40 @@ const ICONS = [
   <g key="keys"><circle cx="8" cy="15.5" r="4" /><path d="M10.9 12.6 20 3.5M16.5 7l3 3M14.2 9.3l2 2" /></g>,
 ];
 
-const pct = (v, of) => `${(v / of) * 100}%`;
+// Dashed curve from one circle to the next, ending in a small arrowhead.
+// Same row: side to side. Next row: from under this circle to above the next.
+function link(a, b, gap = 10) {
+  const ra = a.width / 2; const rb = b.width / 2;
+  const ax = a.x + ra; const ay = a.y + ra; const bx = b.x + rb; const by = b.y + rb;
+  if (bx > ax) {
+    const x1 = ax + ra + gap; const x2 = bx - rb - gap; const dx = (x2 - x1) / 2;
+    return { d: `M${x1},${ay} C${x1 + dx},${ay} ${x2 - dx},${by} ${x2},${by}`, tip: [x2, by], angle: 0 };
+  }
+  const y1 = ay + ra + gap; const y2 = by - rb - gap; const dy = (y2 - y1) / 2;
+  return { d: `M${ax},${y1} C${ax},${y1 + dy} ${bx},${y2 - dy} ${bx},${y2}`, tip: [bx, y2], angle: 90 };
+}
 
 export default function HowCircles({ copy, kicker, statement, lead, children }) {
+  const listRef = useRef(null);
+  const [links, setLinks] = useState([]);
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return undefined;
+    const measure = () => {
+      const box = list.getBoundingClientRect();
+      const rects = [...list.querySelectorAll('[data-circle]')].map((el) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.left - box.left, y: r.top - box.top, width: r.width };
+      });
+      setLinks(rects.slice(0, -1).map((r, i) => link(r, rects[i + 1])));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(list);
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <section id="how" className={c.how} aria-labelledby="how-title">
       <div className={c.head}>
@@ -56,41 +62,36 @@ export default function HowCircles({ copy, kicker, statement, lead, children }) 
         </div>
       </div>
 
-      <div className={c.scroller} tabIndex={0} aria-label="How it works steps, scroll sideways">
-      <div className={c.map}>
-        <svg className={c.road} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path d={ROAD_D} />
+      <ol ref={listRef} className={c.steps}>
+        <svg className={c.links} aria-hidden="true" focusable="false">
+          {links.map((l) => (
+            <g key={l.d}>
+              <path d={l.d} />
+              <path className={c.arrowHead} d="M0,0 L-7,-4.5 L-7,4.5 Z" transform={`translate(${l.tip[0]} ${l.tip[1]}) rotate(${l.angle})`} />
+            </g>
+          ))}
         </svg>
-        <ol className={c.steps}>
-          {copy.items.map((st, i) => (
-            <li
-              key={st.title}
-              className={c.step}
-              style={{
-                '--nx': pct(NODES[i][0], W), '--ny': pct(NODES[i][1], H),
-                '--bx': pct(BOXES[i][0], W), '--by': pct(BOXES[i][1], H),
-              }}
-            >
-              <span className={c.badge} aria-hidden="true">
+        {copy.items.map((st, i) => (
+          <li key={st.title} className={`${c.step} ${i % 2 ? c.low : ''}`}>
+            <div className={c.circleWrap}>
+              <span className={c.circle} data-circle aria-hidden="true">
                 <svg viewBox="0 0 24 24">{ICONS[i]}</svg>
               </span>
-              <div className={c.box}>
-                <p className={c.num}>Step {i + 1}</p>
-                <h3 className={c.stepTitle}><span className="sr-only">Step {i + 1}: </span>{st.title}</h3>
-                <p className={c.text}>{st.text}</p>
-                {(st.detail || st.warranty) && (
-                  <p className={c.detail}>
-                    {st.warranty && <WarrantySeal years={copy.warranty.years} label={copy.warranty.sealLabel} />}
-                    <span>{st.warranty ? copy.warranty.text : st.detail}</span>
-                  </p>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-      </div>
-      <p className={c.hint} aria-hidden="true">Swipe to follow the road →</p>
+            </div>
+            <div className={c.copy}>
+              <p className={c.num} aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+              <h3 className={c.stepTitle}><span className="sr-only">Step {i + 1}: </span>{st.title}</h3>
+              <p className={c.text}>{st.text}</p>
+              {(st.detail || st.warranty) && (
+                <p className={c.detail}>
+                  {st.warranty && <WarrantySeal years={copy.warranty.years} label={copy.warranty.sealLabel} />}
+                  <span>{st.warranty ? copy.warranty.text : st.detail}</span>
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
