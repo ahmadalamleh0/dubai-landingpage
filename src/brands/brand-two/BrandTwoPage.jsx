@@ -158,13 +158,15 @@ export default function BrandTwoPage() {
 
         <HowItWorks copy={howItWorks} />
 
+        {/* Areas served + location card before Questions (client, 2026-12-15). */}
+        <Location copy={location} />
+
         <Faq copy={faq} />
 
         <div ref={callbackRef} className={s.callbackWrap}>
           <CallbackForm brand={brand} copy={callback} pageId={PAGE_ID} formId={CALLBACK_ID} topic={callTopic} />
         </div>
 
-        <Location copy={location} />
         <OtherServices copy={otherServices} />
       </main>
 
