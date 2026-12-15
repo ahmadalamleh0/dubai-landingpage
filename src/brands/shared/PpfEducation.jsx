@@ -16,11 +16,13 @@ import k from './blocks.module.css';
 // `copy.figure` swaps the intro for one full-width explainer graphic (Brand
 // One, client, 2026-12-15); the heading stays for screen readers and search,
 // and phones also get the callouts as text (they're too small in the image).
-export default function PpfEducation({ brand, copy, showIntro = true, showCta = true }) {
+// `showExposure={false}` + `id` let a page split the section in two (Brand One
+// puts its photos between the explainer and the threat grid, 2026-12-15).
+export default function PpfEducation({ brand, copy, showIntro = true, showExposure = true, showCta = true, id = 'understanding-ppf' }) {
   const photo = IMG[copy.photo.image];
   return (
     <section
-      id="understanding-ppf"
+      id={id}
       className={k.edu}
       {...(showIntro ? { 'aria-labelledby': 'edu-title' } : { 'aria-label': copy.eyebrow })}
     >
@@ -45,9 +47,9 @@ export default function PpfEducation({ brand, copy, showIntro = true, showCta = 
         </figure>
       </div>}
 
-      <div className={k.eduExposure}>
+      {showExposure && <div className={k.eduExposure}>
         <ExposureGuard config={copy.exposure} />
-      </div>
+      </div>}
 
       {showCta && <div className={k.eduCta}>
         <div>

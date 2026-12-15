@@ -121,7 +121,19 @@ export default function BrandOnePage() {
           <PackageBuilder brand={brand} packages={packages} selectedId={pkgId} onSelect={setPkgId} copy={builder} onBookCall={bookCall} />
         </section>
 
-        <PpfEducation brand={brand} copy={ppfEducation} />
+        {/* Explainer graphic, then the photos, then "What are you protecting
+            your paint from?" (client, 2026-12-15). */}
+        <PpfEducation brand={brand} copy={ppfEducation} showExposure={false} showCta={false} />
+
+        <section id="work" className={s.work} aria-labelledby="work-title">
+          <div className={s.head}>
+            <p className={s.kicker}>{work.kicker}</p>
+            <h2 id="work-title" className={s.h2}>{work.title}</h2>
+          </div>
+          <PhotoCarousel items={work.items} label={work.title} />
+        </section>
+
+        <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} showCta={false} id="protect-from" />
 
         <section id="packages" className={s.packages} aria-labelledby="packages-title">
           <div className={s.head}>
@@ -192,14 +204,6 @@ export default function BrandOnePage() {
         </section>
 
         <WhyChoose copy={whyChoose} />
-
-        <section id="work" className={s.work} aria-labelledby="work-title">
-          <div className={s.head}>
-            <p className={s.kicker}>{work.kicker}</p>
-            <h2 id="work-title" className={s.h2}>{work.title}</h2>
-          </div>
-          <PhotoCarousel items={work.items} label={work.title} />
-        </section>
 
         <HowCircles copy={howItWorks} kicker={howItWorks.kicker} statement={howItWorks.statement} lead={howItWorks.lead}>
           <WaLink location="how">

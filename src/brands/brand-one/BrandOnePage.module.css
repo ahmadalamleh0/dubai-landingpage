@@ -306,3 +306,6 @@
   display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
   background: var(--text); color: var(--accent); font-size: 0.95rem; text-decoration: none;
 }
+
+/* Explainer graphic → photos: one normal section gap, not two. */
+.page :global(#understanding-ppf) { padding-bottom: 0; }
