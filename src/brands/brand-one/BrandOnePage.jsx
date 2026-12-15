@@ -19,7 +19,7 @@ import WhyList from './WhyList.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfEducation, whyChoose, warranty, packages, packagesSection, theme, work,
+  brand, builder, callback, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfEducation, whyStats, warranty, packages, packagesSection, theme, work,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
@@ -190,7 +190,7 @@ export default function BrandOnePage() {
 
         <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} showCta={false} id="protect-from" />
 
-        <WhyList copy={whyChoose} />
+        <WhyList copy={whyStats} />
 
         <HowCircles copy={howItWorks} kicker={howItWorks.kicker} statement={howItWorks.statement} lead={howItWorks.lead}>
           <WaLink location="how">

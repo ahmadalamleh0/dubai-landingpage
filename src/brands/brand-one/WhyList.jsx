@@ -1,37 +1,36 @@
-import Picture, { IMG } from '../../shared/Picture.jsx';
 import w from './WhyList.module.css';
 
-// Brand One "Why choose us?" (client, 2026-12-15: not the same as Brand
-// Two's carousel). An editorial index: heading, lead and one photo on the
-// left (sticky on desktop); the five reasons as numbered rows on the right.
-// Same copy as Brand Two (shared/content.js whyChoose).
-const pad = (i) => String(i + 1).padStart(2, '0');
+// Brand One "Why choose us?" as stat tiles (client reference, 2026-12-15):
+// quick facts instead of paragraphs. Brand Two keeps the shared carousel.
+// Figures come from config.js whyStats.
+function Tile({ stat, className }) {
+  return (
+    <li className={`${w.tile} ${className}`}>
+      <strong className={w.value}>{stat.value}</strong>
+      <span className={w.label}>{stat.label}</span>
+    </li>
+  );
+}
 
 export default function WhyList({ copy }) {
-  const photo = copy.items.find((it) => it.photo)?.photo;
+  const [a, b, c] = copy.title;
   return (
     <section id="why" className={w.why} aria-labelledby="why-title">
-      <div className={w.side}>
-        <h2 id="why-title" className={w.title}>{copy.title}</h2>
-        <p className={w.lead}>{copy.lead}</p>
-        {photo && (
-          <figure className={w.media}>
-            <Picture {...IMG[photo.image]} className={w.img} style={{ objectPosition: photo.pos }} sizes="(min-width: 1000px) 34vw, 100vw" alt={photo.alt} />
-          </figure>
-        )}
-      </div>
-      <ol className={w.list} aria-label={copy.label}>
-        {copy.items.map((it, i) => (
-          <li key={it.title} className={w.row}>
-            <span className={w.num} aria-hidden="true">{pad(i)}</span>
-            <div>
-              <h3 className={w.rowTitle}>{it.title}</h3>
-              <p className={w.text}>{it.text}</p>
-              {it.place && <p className={w.place}>{it.place}</p>}
-            </div>
-          </li>
-        ))}
-      </ol>
+      <h2 id="why-title" className={w.title}>
+        <span>{a}</span> <span>{b}</span>{' '}
+        <span className={w.last}>
+          <span className={w.arrow} aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
+          <span className={w.outline}>{c}</span>
+        </span>
+      </h2>
+      <ul className={w.grid}>
+        <Tile stat={copy.wide} className={w.wide} />
+        <Tile stat={copy.feature} className={w.feature} />
+        <Tile stat={copy.small[0]} className={w.s1} />
+        <Tile stat={copy.small[1]} className={w.s2} />
+      </ul>
     </section>
   );
 }

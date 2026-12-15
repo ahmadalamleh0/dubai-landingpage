@@ -150,11 +150,18 @@ export const builder = {
   bodyImages: Object.fromEntries(['coupe', 'sedan', 'hatchback', 'suv', 'pickup'].map((id) => [id, `/brands/brand-one/body-${id}.webp`])),
 };
 export const warranty = shared.warranty;
-// Two photo cards (cleared photos not used elsewhere on this page).
-export const whyChoose = shared.whyChoose(brand, {
-  0: { image: 'urusGrey', pos: '50% 62%', alt: 'Matte grey Lamborghini Urus under studio bar lights' },
-  2: { image: 'huracanStreet', pos: '50% 55%', alt: 'Matte black Lamborghini Huracán beside a concrete wall' },
-});
+// Brand One shows these as stat tiles (client reference, 2026-12-15): no
+// paragraphs. 10,000+ projects is the client's own figure (2026-12-15);
+// the rest are facts already on the page (warranty, packages, ceramic).
+export const whyStats = {
+  title: ['Why', 'choose', 'us'],
+  feature: { value: '10,000+', label: 'Projects done' },
+  wide: { value: `${shared.WARRANTY_YEARS}-year`, label: 'Warranty on Clear and Colour PPF' },
+  small: [
+    { value: '3', label: 'Finishes: Clear PPF, Colour PPF and Vinyl Wrap' },
+    { value: 'Free', label: 'Ceramic coating with every package' },
+  ],
+};
 export const location = shared.location(brand);
 export const otherServices = shared.otherServices;
 export const brandIntro = shared.brandIntro(brand);
