@@ -151,15 +151,15 @@ export const builder = {
 };
 export const warranty = shared.warranty;
 // Brand One shows these as stat tiles (client reference, 2026-12-15): no
-// paragraphs. 10,000+ projects is the client's own figure (2026-12-15);
-// the rest are facts already on the page (warranty, packages, ceramic).
+// paragraphs. 10,000+ projects, 10+ years and 16+ locations are the
+// client's own figures (2026-12-15); the warranty is already on the page.
 export const whyStats = {
   title: ['Why', 'choose', 'us'],
   feature: { value: '10,000+', label: 'Projects done' },
   wide: { value: `${shared.WARRANTY_YEARS}-year`, label: 'Warranty on Clear and Colour PPF' },
   small: [
-    { value: '3', label: 'Finishes: Clear PPF, Colour PPF and Vinyl Wrap' },
-    { value: 'Free', label: 'Ceramic coating with every package' },
+    { value: '10+', label: 'Years of experience in car customisation' },
+    { value: '16+', label: 'Locations' },
   ],
 };
 export const location = shared.location(brand);
