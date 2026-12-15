@@ -60,4 +60,7 @@ export const IMG = {
   slsStudioRear: { name: 'sls-studio-rear', widths: [480, 800, 1080], w: 1080, h: 1440 },
   teamSteamBooth: { name: 'team-steam-booth', widths: [480, 800, 1080], w: 1080, h: 1440 },
   mclarenBluePolish: { name: 'mclaren-blue-polish', widths: [480, 800, 1080], w: 1080, h: 1440 },
+  // Brand Two "Hold your date" (client, 2026-12-15): iStock 181866332, the
+  // 612 px preview. CONFIRM licence before launch.
+  calendarRed: { name: 'calendar-red', widths: [480, 612], w: 612, h: 612 },
 };

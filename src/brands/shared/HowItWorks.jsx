@@ -21,6 +21,11 @@ export default function HowItWorks({ copy }) {
           <li key={st.title} className={k.howItem}>
             <div className={k.howMedia}>
               <Picture {...IMG[st.image]} className={k.howImg} style={{ objectPosition: st.pos }} sizes="(min-width: 1000px) 24vw, (min-width: 640px) 46vw, 92vw" alt={st.alt} />
+              {st.mark && (
+                <svg className={k.howMark} viewBox={st.mark.viewBox} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                  <path d={st.mark.d} pathLength="1" />
+                </svg>
+              )}
               <span className={k.howNum} aria-hidden="true">{i + 1}</span>
             </div>
             <h3 className={k.howTitle}><span className="sr-only">Step {i + 1}: </span>{st.title}</h3>

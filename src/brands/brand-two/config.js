@@ -149,7 +149,13 @@ export const priceBadge = { small: 'Free', big: 'Ceramic coating' };
 export const paintLayers = shared.paintLayers;
 export const howItWorks = shared.howItWorks([
   { image: 'mercedesClearFilm', pos: '50% 40%', alt: 'Installer smoothing clear film over the bonnet of a black Mercedes-AMG' }, // client, 2026-12-15 (moved from the photos)
-  { image: 'porscheInstall', pos: '50% 40%', alt: 'Installer working on the front of a blue Porsche' },
+  // Calendar with a ring drawing itself around the 17th (client, 2026-12-15).
+  // mark: a path in the image's own 612 x 612 pixels; the photo is square
+  // in a square frame, so it lines up at every size.
+  {
+    image: 'calendarRed', pos: '50% 50%', alt: 'Wall calendar with a date circled',
+    mark: { viewBox: '0 0 612 612', d: 'M398 333 C391 313 352 311 337 326 C322 341 329 375 352 385 C377 395 405 380 405 355 C405 336 389 324 364 323' },
+  },
   { image: 'yellowInstall', pos: '50% 50%', alt: 'Hands fitting film around the headlight of a yellow car' },
   { image: 'urusGrey', pos: '50% 50%', alt: 'Grey Lamborghini Urus under the studio lights' },
 ]);

@@ -141,3 +141,4 @@ service pages. They use copies in `public/brands/shared/svc-*-480.webp`;
 | `sls-studio-rear` (new) | One | Portfolio photo 2 | `Downloads/952788543_…_n.jpg` | Wraptors neon sign in the background and a Dubai number plate: client's explicit pick, 2026-12-15. CONFIRM usage rights |
 | `team-steam-booth` (new) | One | Portfolio photo 3 | `Downloads/957870936_…_n.jpg` | WRAPTORS DUBAI neon sign and printed team shirts: client's explicit pick, 2026-12-15. CONFIRM usage rights |
 | `mclaren-blue-polish` (new) | One | Portfolio photo 4 | `Downloads/943371510_…_n.jpg` | Shirt print partly visible; no clear logos. Client's pick, 2026-12-15. CONFIRM usage rights |
+| `calendar-red` (new) | Two | How it works step 2, Hold your date (replaced `porsche-install` there) | `Downloads/istockphoto-181866332-612x612.jpg` | Stock illustration, no branding. iStock 612 px preview: needs an iStock licence before launch. Client's pick, 2026-12-15 |
