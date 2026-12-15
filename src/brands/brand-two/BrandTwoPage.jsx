@@ -111,7 +111,7 @@ export default function BrandTwoPage() {
           />
         </section>
 
-        <PpfEducation brand={brand} copy={ppfEducation} />
+        <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} />
 
         <section id="packages" className={s.packages} aria-labelledby="packages-title">
           <div className={s.head}>

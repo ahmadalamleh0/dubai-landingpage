@@ -11,11 +11,16 @@ import k from './blocks.module.css';
 // threat grid, recoloured for the brand via .eduExposure), then a quiet
 // WhatsApp prompt using the page's usual enquiry message. Copy: content.js
 // `ppfEducation`.
-export default function PpfEducation({ brand, copy }) {
+// `showIntro={false}` drops the "What is PPF?" copy + photo (Brand Two).
+export default function PpfEducation({ brand, copy, showIntro = true }) {
   const photo = IMG[copy.photo.image];
   return (
-    <section id="understanding-ppf" className={k.edu} aria-labelledby="edu-title">
-      <div className={k.eduIntro}>
+    <section
+      id="understanding-ppf"
+      className={k.edu}
+      {...(showIntro ? { 'aria-labelledby': 'edu-title' } : { 'aria-label': copy.eyebrow })}
+    >
+      {showIntro && <div className={k.eduIntro}>
         <div className={k.eduText}>
           <p className={k.eduEyebrow}>{copy.eyebrow}</p>
           <h2 id="edu-title" className={k.blockTitle}>{copy.title}</h2>
@@ -24,7 +29,7 @@ export default function PpfEducation({ brand, copy }) {
         <figure className={k.eduMedia}>
           <Picture {...photo} className={k.eduImg} style={{ objectPosition: copy.photo.pos }} sizes="(min-width: 900px) 45vw, 100vw" alt={copy.photo.alt} />
         </figure>
-      </div>
+      </div>}
 
       <div className={k.eduExposure}>
         <ExposureGuard config={copy.exposure} />

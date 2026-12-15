@@ -580,6 +580,7 @@
   --eg-dash: var(--bk-muted); --eg-paint: color-mix(in srgb, var(--bk-ink) 30%, transparent);
   --eg-label: var(--bk-ink); --eg-desc: var(--bk-muted); --eg-legend: var(--bk-muted);
 }
+.eduExposure:first-child { padding-top: 0; border-top: 0; }
 .eduExposure h2 { color: var(--bk-ink); }
 .eduCta {
   display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; flex-wrap: wrap;
