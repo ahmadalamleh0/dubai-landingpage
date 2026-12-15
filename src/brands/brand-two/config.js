@@ -115,9 +115,8 @@ export const portfolio = {
     { image: 'urusMatteRear', alt: 'Matte black Lamborghini Urus from the rear, next to a silver Mercedes S-Class in the studio', pos: '50% 70%' }, // client, 2026-12-15 (2nd photo; story sticker and status bar cropped out)
     { image: 'yellowHood', alt: 'Bonnet and headlight of a yellow Ferrari', pos: '50% 50%' },
     { image: 'urusPurple', alt: 'Purple Lamborghini Urus under the studio strip lights', pos: '50% 50%' }, // client, 2026-12-15 (4th photo)
-    { image: 'porscheLilacWrap', alt: 'Lilac vinyl wrap being fitted over the rear bumper of a white Porsche', pos: '50% 50%' }, // client, 2026-12-15 (was the Vinyl Wrap card photo)
+    { image: 'redViperPpf', alt: 'Installer smoothing clear film over the bonnet of a red Dodge Viper', pos: '50% 45%' }, // client, 2026-12-15 (5th photo, replaced the lilac Porsche)
     { image: 'gwagon', alt: 'Mercedes G-Class covered in foam during preparation', pos: '50% 50%' },
-    { image: 'ferrariWheel', alt: 'Gold wheel on a white Ferrari', pos: '50% 50%' },
   ],
 };
 
