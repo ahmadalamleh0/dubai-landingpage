@@ -31,7 +31,12 @@ export default function PpfEducation({ brand, copy, showIntro = true, showExposu
         <Picture {...IMG[copy.figure.image]} className={k.eduFigureImg} sizes="(min-width: 1240px) 1240px, 100vw" alt={copy.figure.alt} />
         {copy.figure.notes && (
           <ul className={k.eduNotes}>
-            {copy.figure.notes.map((n) => <li key={n.title}><strong>{n.title}</strong> {n.text}</li>)}
+            {copy.figure.notes.map((n, i) => (
+              <li key={n.title} className={k.eduNote}>
+                <span className={k.eduNoteNum} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span><strong className={k.eduNoteTitle}>{n.title}</strong> <span className={k.eduNoteText}>{n.text}</span></span>
+              </li>
+            ))}
           </ul>
         )}
       </figure>}

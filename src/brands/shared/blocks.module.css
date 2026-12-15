@@ -623,8 +623,16 @@
 .eduFigureImg { display: block; width: 100%; height: auto; border-radius: var(--bk-visit-radius, 0); }
 .eduNotes { display: none; }
 @media (max-width: 699px) {
-  .eduNotes { display: grid; gap: 0.85rem; margin: 1.25rem 0 0; padding: 0; list-style: none; color: var(--bk-muted); font-size: 0.92rem; line-height: 1.55; }
-  .eduNotes strong { display: block; color: var(--bk-ink); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; }
+  /* Phones: the graphic's callouts as numbered rows in a framed panel. */
+  .eduNotes {
+    display: grid; margin: 1rem 0 0; padding: 0 1.1rem; list-style: none;
+    background: var(--bk-surface); border: 1px solid var(--bk-line); border-top: 2px solid var(--bk-accent); border-radius: 2px;
+  }
+  .eduNote { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: 0.75rem; padding: 1rem 0; }
+  .eduNote + .eduNote { border-top: 1px solid var(--bk-line); }
+  .eduNoteNum { font-family: var(--bk-num, inherit); font-size: 1.5rem; line-height: 1; color: var(--bk-accent); padding-top: 0.05rem; }
+  .eduNoteTitle { display: block; color: var(--bk-ink); font-size: 0.95rem; font-weight: 700; letter-spacing: -0.005em; }
+  .eduNoteText { display: block; margin-top: 0.25rem; color: var(--bk-muted); font-size: 0.88rem; line-height: 1.55; }
 }
 .eduH3 { margin: 0; font-weight: var(--bk-title, 700); font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.1; letter-spacing: -0.025em; color: var(--bk-ink); }
 /* "What are you protecting your paint from?": the /quote/ component

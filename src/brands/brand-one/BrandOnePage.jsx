@@ -183,7 +183,6 @@ export default function BrandOnePage() {
 
         <section id="work" className={s.work} aria-labelledby="work-title">
           <div className={s.head}>
-            <p className={s.kicker}>{work.kicker}</p>
             <h2 id="work-title" className={s.h2}>{work.title}</h2>
           </div>
           <PhotoCarousel items={work.items} label={work.title} />

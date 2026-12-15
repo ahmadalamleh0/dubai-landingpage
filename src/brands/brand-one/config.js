@@ -113,8 +113,8 @@ export const packagesSection = {
 };
 
 export const work = {
-  kicker: 'Work',
-  title: 'Real cars. Real installations.',
+  // Heading only (client, 2026-12-15).
+  title: 'Our portfolio',
   items: [
     { image: 'yellowF8', alt: 'Yellow Ferrari F8 in a studio lit with white strip lights', pos: '50% 60%' },
     { image: 'porscheInstall', alt: 'Installer applying film to the front of a blue Porsche', pos: '50% 40%' },
