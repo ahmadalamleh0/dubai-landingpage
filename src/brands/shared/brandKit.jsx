@@ -106,3 +106,17 @@ export function WarrantyBadge({ text, tone = 'glass', className = '' }) {
     </p>
   );
 }
+
+// Brand One's warranty mark (client, 2026-12-15: different from Brand
+// Two's pill): a squared spec tag, the years in the condensed number font
+// beside two stacked words. tone "solid" on the hero, "line" on cards.
+export function WarrantyTag({ years, lines, tone = 'solid', className = '' }) {
+  return (
+    <p className={`${k.warrantyTag} ${className}`} data-tone={tone}>
+      <span className={k.warrantyTagNum}>{years}</span>{' '}
+      <span className={k.warrantyTagText}>
+        {lines.map((l, i) => <span key={l}>{i ? ' ' : ''}{l}</span>)}
+      </span>
+    </p>
+  );
+}

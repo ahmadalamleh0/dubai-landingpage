@@ -26,6 +26,8 @@ export const warranty = {
   badge: `${WARRANTY_YEARS}-year PPF warranty`,
   card: `${WARRANTY_YEARS}-year warranty`,
   offer: `${WARRANTY_YEARS}-year warranty on Clear PPF and Colour PPF`,
+  // Brand One's tag: big number + two stacked words (WarrantyTag).
+  tag: { hero: ['Year', 'PPF warranty'], card: ['Year', 'Warranty'] },
   covers: (pkgId) => WARRANTY_PACKAGES.includes(pkgId),
 };
 
