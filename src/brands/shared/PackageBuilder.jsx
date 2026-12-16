@@ -20,7 +20,6 @@ import k from './blocks.module.css';
 // until Wraptors confirms them).
 
 // How each package's car is drawn on its card.
-const ART_TONE = { 'clear-ppf': 'clear', 'colour-ppf': 'colour', 'vinyl-wrap': 'wrap' };
 
 // The car for a body style: the cut-out photo when there is one (tinted in
 // the package colour with a mask of the photo itself), else the drawing.
@@ -99,7 +98,6 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
   ].filter(Boolean).join('\n');
 
   const price = pkg || lowest;
-  const tone = pkg ? ART_TONE[pkg.id] : 'clear';
 
   return (
     <div className={k.builder} ref={rootRef} data-last={step === last || undefined}>
@@ -115,7 +113,8 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
       </div>
 
       <figure className={k.preview}>
-        <Car body={body} tone={tone} tint={step >= 2 ? tint : 'none'} className={k.previewArt} />
+        {/* The preview keeps the car's own colour whatever the film (client, 2026-12-15). */}
+        <Car body={body} tone="clear" tint={step >= 2 ? tint : 'none'} className={k.previewArt} />
         <figcaption className={k.previewCaption}>
           {step === 0 || !vehicle ? `${copy.previewCaption} ${carLabel(body)}` : `${vehicle}, ${carLabel(body)}`}
         </figcaption>
@@ -177,7 +176,7 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
           <fieldset className={k.tiles}>
             <legend className="sr-only">{copy.packageTitle}</legend>
             {packages.map((p) => (
-              <label key={p.id} className={k.tile} data-selected={p.id === selectedId || undefined}>
+              <label key={p.id} className={`${k.tile} ${k.tileText}`} data-selected={p.id === selectedId || undefined}>
                 <input
                   type="radio"
                   className={k.hiddenInput}
@@ -186,9 +185,8 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
                   checked={p.id === selectedId}
                   onChange={() => { setStepError(''); onSelect(p.id); track('package_select', { package: p.id, location: 'builder' }); }}
                 />
-                <Car body={body} tone={ART_TONE[p.id]} className={k.tileArt} />
+                {/* Film name only: no coloured car, no price (client, 2026-12-15). */}
                 <span className={k.tileName}>{p.name}</span>
-                <span className={k.tilePrice}>{CURRENCY} {formatPrice(p.price)} <small>{PRICE_NOTE}</small></span>
               </label>
             ))}
             <div className={k.promo}>

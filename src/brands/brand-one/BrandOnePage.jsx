@@ -1,25 +1,25 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { enquiryText } from '../shared/BrandEnquiryForm.jsx';
 import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock, WarrantyTag, usePackageRow } from '../shared/brandKit.jsx';
 import { CURRENCY, PRICE_NOTE, formatPrice } from '../shared/services.js';
-import HowCircles from './HowCircles.jsx';
+import HowItWorks from '../shared/HowItWorks.jsx';
 import Faq from '../shared/Faq.jsx';
 import PackageBuilder from '../shared/PackageBuilder.jsx';
 import CallbackForm from '../shared/CallbackForm.jsx';
 import Location from '../shared/Location.jsx';
 import OtherServices from '../shared/OtherServices.jsx';
-import BrandIntro from '../shared/BrandIntro.jsx';
 import FeatureRow from '../shared/FeatureRow.jsx';
 import PpfEducation from '../shared/PpfEducation.jsx';
 import PhotoCarousel from '../shared/PhotoCarousel.jsx';
 import WhyList from './WhyList.jsx';
+import DetailCraft from './DetailCraft.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
 import { footerContact } from '../shared/content.js';
 import {
-  brand, builder, callback, faq, footer, hero, howItWorks, location, nav, brandIntro, features, otherServices, ppfEducation, whyStats, warranty, packages, packagesSection, theme, work,
+  brand, builder, callback, faq, footer, hero, howItWorks, location, nav, detailCraft, features, otherServices, ppfEducation, whyStats, warranty, packages, packagesSection, theme, work,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
@@ -59,6 +59,17 @@ export default function BrandOnePage() {
   const [callTopic, setCallTopic] = useState(null);
   const pkgRow = usePackageRow(packages.length); // phones/tablets: the card in view
   const dockHidden = useDock(heroRef, buildRef, callbackRef);
+  // No menu over the hero (client, 2026-12-15): the photo gets the whole
+  // first screen; the bar slides in once less than 96px of the hero is left
+  // on screen. Hidden from the first paint (pre-rendered HTML too).
+  const [overHero, setOverHero] = useState(true);
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || !('IntersectionObserver' in window)) { setOverHero(false); return undefined; }
+    const io = new IntersectionObserver(([e]) => setOverHero(e.isIntersecting), { rootMargin: '-96px 0px 0px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const toEnquiry = (e, location) => {
     e?.preventDefault();
@@ -75,7 +86,7 @@ export default function BrandOnePage() {
 
   return (
     <div className={s.page} style={themeStyle(theme)}>
-      <header className={s.header}>
+      <header className={`${s.header} ${overHero ? s.headerAway : ''}`}>
         <a href="#top" className={s.logoLink} aria-label={`${brand.name}, back to top`}>
           <Wordmark brand={brand} className={s.wordmark} markClassName={s.mark} nameClassName={s.wordmarkName} />
         </a>
@@ -99,23 +110,32 @@ export default function BrandOnePage() {
             <Picture {...IMG[hero.image]} priority className={s.heroImg} sizes="100vw" alt={hero.imageAlt} />
           </div>
           <div className={s.heroText}>
-            <h1 id="hero-title" className={s.eyebrow}>{hero.h1}</h1>
-            <p className={s.heroTitle}>{hero.title}</p>
+            {/* Location left, warranty right, on one row (client, 2026-12-15). */}
+            <div className={s.heroTop}>
+              <p className={s.heroPlace}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z" /><circle cx="12" cy="9.8" r="2.3" /></svg>
+                {hero.location}
+              </p>
+              <WarrantyTag years={warranty.years} lines={warranty.tag.hero} tone="clear" className={s.heroWarranty} />
+            </div>
+            <h1 id="hero-title" className={s.heroTitle}>{hero.h1} <span className={s.heroAccent}>{hero.h1Accent}</span></h1>
+            {/* Description sits right above the buttons (client, 2026-12-15). */}
             <p className={s.heroLead}>{hero.lead}</p>
-            <WarrantyTag years={warranty.years} lines={warranty.tag.hero} className={s.heroWarranty} />
-            <p className={s.heroNote}><span className={s.plus} aria-hidden="true">+</span>{hero.ceramicNote}</p>
             <div className={s.actions}>
               <a href="#packages" className={s.btn} onClick={(e) => { e.preventDefault(); track('cta_click', { location: 'hero' }); scrollToId('packages'); }}>{hero.heroCta}</a>
               <WaLink className={s.btnGhost} location="hero"><WhatsAppIcon size={18} /><span>{hero.whatsappCta}</span></WaLink>
             </div>
+            {/* Ceramic offer under the buttons (client, 2026-12-15). */}
+            <p className={s.heroNote}><span className={s.plus} aria-hidden="true">+</span>{hero.ceramicNote}</p>
           </div>
         </section>
 
-        <BrandIntro copy={brandIntro} />
+        {/* PPF craftsmanship straight after the hero (client brief,
+            2026-12-15), then the offers; the old intro statement is gone
+            (client, 2026-12-15). */}
+        <DetailCraft copy={detailCraft} />
 
-        <FeatureRow copy={features} />
-
-        {/* Offers first, then the builder (client, 2026-12-15). */}
+        {/* Offers, then the builder. */}
         <section id="packages" className={s.packages} aria-labelledby="packages-title">
           <div className={s.head}>
             <h2 id="packages-title" className={s.h2}>{packagesSection.title}</h2>
@@ -147,7 +167,7 @@ export default function BrandOnePage() {
                 <div className={s.pkgCard}>
                   <Picture {...IMG[p.image]} className={s.pkgImg} style={{ objectPosition: p.imagePosition }} sizes="(min-width: 1000px) 33vw, 86vw" alt={p.imageAlt} />
                   <div className={s.pkgTop}>
-                    {warranty.covers(p.id) ? <WarrantyTag years={warranty.years} lines={warranty.tag.card} tone="solid" /> : <span />}
+                    {warranty.covers(p.id) ? <WarrantyTag years={warranty.years} lines={warranty.tag.card} tone="clear" /> : <span />}
                     <span className={s.pkgIndex} aria-hidden="true">{pad(i)}</span>
                   </div>
                   <div className={s.pkgBottom}>
@@ -188,17 +208,16 @@ export default function BrandOnePage() {
           <PhotoCarousel items={work.items} label={work.title} />
         </section>
 
+        {/* Benefit strip (invisible, self-healing, resale) under the photos,
+            then why choose us (client, 2026-12-15). */}
+        <FeatureRow copy={features} />
+
         {/* Why choose us straight after the photos (client, 2026-12-15). */}
         <WhyList copy={whyStats} />
 
         <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} showCta={false} id="protect-from" />
 
-        <HowCircles copy={howItWorks} kicker={howItWorks.kicker} statement={howItWorks.statement} lead={howItWorks.lead}>
-          <WaLink location="how">
-            {howItWorks.cta}
-            <span className={s.howCtaIcon} aria-hidden="true">↗</span>
-          </WaLink>
-        </HowCircles>
+        <HowItWorks copy={howItWorks} />
 
         {/* Areas + "Make an appointment" card before the call-back (client, 2026-12-15). */}
         <Location copy={location} />

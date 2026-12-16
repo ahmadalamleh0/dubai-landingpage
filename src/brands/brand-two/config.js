@@ -96,6 +96,8 @@ export const seo = {
 // Hero copy: client brief 2026-12-14 (what we offer, what you get, what it
 // costs). The eyebrow is the page H1.
 export const hero = {
+  // Location marker above the kicker, same as Brand One (client, 2026-12-15).
+  location: 'Al Quoz, Dubai',
   h1: 'Premium PPF & vinyl wraps in Dubai',
   title: 'Keep your paint flawless. Make your car yours.',
   // {from} is replaced with the lowest package price (e.g. AED 6,500 + VAT).
@@ -160,8 +162,8 @@ export const howItWorks = shared.howItWorks([
     image: 'calendarRed', pos: '50% 50%', alt: 'Wall calendar with a date circled',
     mark: { viewBox: '0 0 612 612', d: 'M398 333 C391 313 352 311 337 326 C322 341 329 375 352 385 C377 395 405 380 405 355 C405 336 389 324 364 323' },
   },
-  { image: 'yellowInstall', pos: '50% 50%', alt: 'Hands fitting film around the headlight of a yellow car' },
-  { image: 'urusGrey', pos: '50% 50%', alt: 'Grey Lamborghini Urus under the studio lights' },
+  { image: 'gwagon', pos: '50% 50%', alt: 'Mercedes G-Class covered in foam during preparation' }, // client, 2026-12-15 (drop off: the 6th portfolio photo; was yellowInstall)
+  { image: 'yellowInstall', pos: '50% 50%', alt: 'Hands fitting film around the headlight of a yellow car' }, // client, 2026-12-15 (pick up: was the drop-off photo; urusGrey before)
 ]);
 export const faq = shared.faq(packages);
 export const callback = shared.callback(packages);

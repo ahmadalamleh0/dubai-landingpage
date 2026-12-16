@@ -203,7 +203,13 @@ export function footer({ description, workHref, ceramicHref = '#ceramic', contac
       ] },
     ],
     legal: [], // e.g. { label: 'Privacy Policy', href: '/privacy/' } once the page exists
-    socials: [], // the brand's own accounts only, e.g. { label: 'Instagram', href, external: true }
+    // Wraptors Dubai's accounts, the same ones its own site footer links to
+    // (Instagram and YouTube; it has no TikTok or Facebook link yet).
+    // Shown as icons at the end of the footer (client, 2026-12-15).
+    socials: [
+      { network: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/wraptors.dubai/' },
+      { network: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@TorontoWraptors' },
+    ],
     poweredBy: { label: 'Powered by', name: 'Wraptors Dubai', href: CONTACT.website },
   };
 }
@@ -341,7 +347,7 @@ export function brandIntro(brand) {
   return {
     label: `About ${brand.name}`,
     statement: `Looking to protect your car’s paint with premium Paint Protection Film backed by a ${WARRANTY_YEARS}\u2011year warranty? Or give your vehicle a completely new look with our range of colour PPF and car wraps?`,
-    text: `At ${brand.name}, we offer professional paint protection and vehicle customisation, combining the latest film technology with expert installation to keep your vehicle looking its best.`,
+    text: `We offer professional paint protection and vehicle customisation, combining the latest film technology with expert installation to keep your vehicle looking its best.`,
   };
 }
 

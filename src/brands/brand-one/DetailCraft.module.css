@@ -1,0 +1,12 @@
+/* Brand One PPF craftsmanship section (client brief, 2026-12-15). Matches
+   the rest of the page: page background, the shared section spacing and
+   the h2 type of the other sections. Centred: the statement, then the copy
+   under it (client, 2026-12-15). Page variables: --max, --gutter, --muted. */
+.craft { max-width: var(--max); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7rem) var(--gutter) 0; }
+.inner { display: grid; justify-items: center; gap: clamp(1.25rem, 2.5vw, 1.75rem); text-align: center; }
+.title {
+  max-width: 14ch;
+  font-weight: 700; font-size: clamp(1.8rem, 3.4vw, 2.85rem); line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance;
+}
+.text { max-width: 52ch; margin-inline: auto; color: var(--muted); line-height: 1.65; }
+.text + .text { margin-top: 0.9rem; }

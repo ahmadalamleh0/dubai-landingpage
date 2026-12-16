@@ -7,11 +7,29 @@ import k from './footer.module.css';
 // Corporate footer for both brands: brand intro, link columns, contact,
 // bottom bar with copyright and the "Powered by Wraptors Dubai" credit.
 // Only real destinations: on-page sections, WhatsApp, phone, email, maps.
-// Columns with no links are dropped; legal/socials show only when supplied.
+// Columns with no links are dropped; legal links show only when supplied.
+// socials: Wraptors Dubai's Instagram/YouTube as icons at the very end.
 //
 // copy (from config.js footer): description, columns [{ title, links:
 // [{ label, href }] }], legal [], socials [], poweredBy { label, href }.
 // contact: { address, mapsQuery, email, whatsappText }.
+// Same glyphs as the Wraptors Dubai site footer.
+const SOCIAL_ICONS = {
+  instagram: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  ),
+  youtube: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+      <polygon fill="var(--ft-bg)" points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" />
+    </svg>
+  ),
+};
+
 export default function BrandFooter({ brand, copy, contact, markClassName, nameClassName, wordmarkClassName }) {
   const year = new Date().getFullYear();
   const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(contact.mapsQuery)}`;
@@ -88,16 +106,35 @@ export default function BrandFooter({ brand, copy, contact, markClassName, nameC
 
       <div className={k.bottom}>
         <p className={k.copyright}>© {year} {brand.name}. All rights reserved.</p>
-        {(copy.legal.length > 0 || copy.socials.length > 0) && (
+        {copy.legal.length > 0 && (
           <ul className={k.bottomLinks}>
-            {[...copy.legal, ...copy.socials].map((l) => (
-              <li key={l.label}><a className={k.bottomLink} href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a></li>
+            {copy.legal.map((l) => (
+              <li key={l.label}><a className={k.bottomLink} href={l.href}>{l.label}</a></li>
             ))}
           </ul>
         )}
         <a className={k.powered} href={copy.poweredBy.href} target="_blank" rel="noopener" onClick={() => track('powered_by_click', { location: 'footer' })}>
           {copy.poweredBy.label} <strong className={k.poweredName}>{copy.poweredBy.name}</strong>
         </a>
+        {copy.socials.length > 0 && (
+          <ul className={k.socials} aria-label="Social media">
+            {copy.socials.map((so) => (
+              <li key={so.network}>
+                <a
+                  className={k.social}
+                  href={so.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${copy.poweredBy.name} on ${so.label}`}
+                  title={so.label}
+                  onClick={() => track('social_click', { location: 'footer', network: so.network })}
+                >
+                  {SOCIAL_ICONS[so.network]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </footer>
   );

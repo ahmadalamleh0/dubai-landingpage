@@ -48,6 +48,13 @@ export const IMG = {
   // Brand One hero (client, 2026-12-14): Landing page PPF/610742983_…_n.jpg,
   // only 640 wide at source. The "Wraptors" plate frame is blurred.
   amgGt: { name: 'amg-gt-studio', widths: [480, 640], w: 640, h: 853 },
+  // Brand One hero trial (client, 2026-12-15): the full portrait frame of
+  // Landing page PPF/WhatsApp … 10.12.15 AM (1).jpeg (same shot as Brand
+  // Two's mercedesClearFilm, which is a 3:4 crop of it).
+  amgFilmHero: { name: 'amg-film-hero', widths: [480, 800, 1086], w: 1086, h: 2048 },
+  porscheHeadlightHero: { name: 'porsche-headlight-install-hero', widths: [480, 640], w: 640, h: 853 }, // client, 2026-12-15 (Brand One hero; small source)
+  porscheBlueGoldHero: { name: 'porsche-blue-gold-hero', widths: [480, 640], w: 640, h: 853 }, // client, 2026-12-15 (Brand One hero; small source)
+  porscheTeamHero: { name: 'porsche-team-hero', widths: [480, 800, 1080], w: 1080, h: 1440 }, // client, 2026-12-15 (Brand One hero)
   bmwM4Matte: { name: 'bmw-m4-matte', widths: [480, 640], w: 640, h: 853 },
   // Brand One portfolio (client, 2026-12-15). studioNightStory is cropped
   // from an Instagram story screenshot: status bar and the "Get a quote" /

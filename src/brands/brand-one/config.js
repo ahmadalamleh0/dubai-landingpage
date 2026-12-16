@@ -1,7 +1,7 @@
 // BRAND ONE — everything editable for this brand lives in this file:
 // name, logo, colours, prices, photos and copy.
 //
-// Positioning: direct and technical. Black, one signal-orange accent, square
+// Positioning: direct and technical. Black, one glossy-grey accent, square
 // edges, Bebas Neue numerals. Prices shown everywhere, no fuss.
 //
 // PLACEHOLDERS (replace before launch):
@@ -56,8 +56,13 @@ export const theme = {
   text: '#f3f2ef',
   muted: '#9b9b98',
   line: 'rgb(255 255 255 / 0.12)',
-  accent: '#ff5a1f', // signal orange
+  accent: '#a4aab2', // glossy grey: flat steel for lines and small marks (client, 2026-12-15; tried purple #8a63d2, slate #506872, silver #c9ccd1 and #dadde1; tried stone blue #639cc5, Egyptian blue #1034a6, scarlet #ff2400; was orange #ff5a1f)
   accentInk: '#0a0a0a', // text on the accent
+  // Glossy fill for buttons, tiles, circles and the headline word: a light
+  // metal gradient with a sharp highlight band. Remove both to go flat.
+  accentFill: 'linear-gradient(180deg, #f6f7f9 0%, #d3d7dc 46%, #aeb4bc 54%, #d9dce0 100%)',
+  accentTextFill: 'linear-gradient(180deg, #ffffff 15%, #dfe2e6 55%, #b4bac2 100%)', // gentler sheen for the headline word
+  accentFillHover: 'linear-gradient(180deg, #ffffff 0%, #e0e3e7 46%, #bfc4cb 54%, #e6e8eb 100%)',
 };
 
 // Prices CONFIRMED in the brief (2026-12-11). Change the numbers only.
@@ -93,16 +98,21 @@ export const seo = {
 };
 
 // Hero copy: client brief 2026-12-14. The eyebrow is the page H1.
+// Hero (client, 2026-12-15: make the service and Dubai unmistakable on the
+// first screen, without adding text). A location marker, then one headline
+// that names the service and ends on the city (h1 + h1Accent, in the accent
+// colour); the old "Everything you need…" line is gone.
 export const hero = {
-  h1: 'Paint protection film & wraps in Dubai',
-  title: 'Everything you need to protect your paint.',
-  lead: 'Explore our clear PPF and vinyl wrap packages, with coverage options and pricing laid out upfront.',
+  location: 'Al Quoz, Dubai',
+  h1: 'Protection that works quietly',
+  h1Accent: 'in the background.',
+  lead: 'Clear PPF, colour PPF and vinyl wraps, with coverage options and pricing laid out upfront.',
   ceramicNote: 'Free ceramic coating with every package.',
   heroCta: 'Explore packages', // hero button: scrolls to #packages
   primaryCta: 'Get your price today', // dock
   whatsappCta: 'WhatsApp us',
-  image: 'amgGt',
-  imageAlt: 'Satin grey Mercedes-AMG GT 63 from the rear, under the studio strip lights',
+  image: 'porscheHeadlightHero', // client, 2026-12-15; before: 'porscheBlueGoldHero', 'porscheTeamHero', 'amgFilmHero', 'amgGt'
+  imageAlt: 'Installer with a squeegee fitting clear film to the front bumper of a blue Porsche 911, beside its headlight',
 };
 
 export const packagesSection = {
@@ -128,7 +138,6 @@ export const work = {
     { image: 'audiMatteGrey', alt: 'Matte grey Audi with red brake calipers parked outside a building', pos: '50% 42%' },
     { image: 'porscheGreen911', alt: 'Bonnet and headlight of a dark green Porsche 911', pos: '50% 50%' },
     { image: 'taycanRed', alt: 'Rear of a red Porsche Taycan Turbo S with a black roof', pos: '50% 50%' },
-    { image: 'filmInstallSqueegee', alt: 'Hands squeegeeing film onto a black car during installation', pos: '50% 45%' },
   ],
 };
 
@@ -136,17 +145,22 @@ export const work = {
 // (shared/content.js); photos are this brand's own picks.
 // Client reference layout, 2026-12-15: the client's statement is the
 // section heading, "How it works" its label, the steps the circles.
+// Same "How it works" as Brand Two: the shared photo cards with Brand Two's
+// steps and photos, calendar ring included (client, 2026-12-15).
+const howSteps = shared.howItWorks([
+  { image: 'mercedesClearFilm', pos: '50% 40%', alt: 'Installer smoothing clear film over the bonnet of a black Mercedes-AMG' },
+  {
+    image: 'calendarRed', pos: '50% 50%', alt: 'Wall calendar with a date circled',
+    mark: { viewBox: '0 0 612 612', d: 'M398 333 C391 313 352 311 337 326 C322 341 329 375 352 385 C377 395 405 380 405 355 C405 336 389 324 364 323' },
+  },
+  { image: 'gwagon', pos: '50% 50%', alt: 'Mercedes G-Class covered in foam during preparation' },
+  { image: 'yellowInstall', pos: '50% 50%', alt: 'Hands fitting film around the headlight of a yellow car' },
+]);
 export const howItWorks = {
-  kicker: 'How it works',
-  statement: 'What we do is not just detailing. It’s care, experience and passion invested in every millimetre of your car.',
-  lead: 'Four steps from your first call to picking up your car, protected.',
-  cta: 'Ask us on WhatsApp',
-  ...shared.howItWorks([
-    { image: 'yellowHood', pos: '50% 50%', alt: 'Bonnet and headlight of a yellow Ferrari' },
-    { image: 'porscheChalk', pos: '50% 45%', alt: 'Chalk-coloured Porsche 911, bonnet and headlight' },
-    { image: 'gwagon', pos: '50% 50%', alt: 'Mercedes G-Class covered in foam during preparation' },
-    { image: 'ferrariNose', pos: '50% 50%', alt: 'Front of a white Ferrari' },
-  ]),
+  ...howSteps,
+  // No "12 Year / 12-year warranty on PPF" seal under the last step
+  // (client, 2026-12-15).
+  items: howSteps.items.map(({ warranty, ...step }) => step),
 };
 export const faq = shared.faq(packages);
 export const callback = shared.callback(packages);
@@ -172,7 +186,15 @@ export const whyStats = {
 };
 export const location = shared.location(brand);
 export const otherServices = shared.otherServices;
-export const brandIntro = shared.brandIntro(brand);
+// PPF craftsmanship, straight after the hero (client brief, 2026-12-15).
+// Heading and the two paragraphs are the client's wording.
+export const detailCraft = {
+  title: ['The difference is', 'in the details.'],
+  paragraphs: [
+    'A great PPF installation is about more than applying a protective film. It’s about how carefully every section is fitted, finished and inspected.',
+    'We pay close attention to the edges, corners and contours of your vehicle, working to achieve a clean, seamless finish that preserves its original appearance.',
+  ],
+};
 export const features = shared.features;
 // "What is PPF": the client's explainer graphic, full width (2026-12-15).
 // Its "5-year warranty" callout was painted out: this page offers 12 years.

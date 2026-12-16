@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Picture, { IMG } from '../../shared/Picture.jsx';
 import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
@@ -54,8 +54,18 @@ export default function BrandTwoPage() {
   // Builder → "Book my call": pick the package in the call-back form, go there.
   const bookCall = (pkg) => { setCallTopic({ name: pkg.name, key: Date.now() }); scrollToId('callback'); };
   const dockHidden = useDock(heroRef, enquiryRef, callbackRef);
-  // No top bar over the first screen: the hero gets the whole screen and the
-  // bar slides in once the visitor scrolls past it (client, 2026-12-14).
+  // No menu over the first screen: the hero gets the whole screen and the
+  // menu slides in once the visitor scrolls past it (client, 2026-12-14 and
+  // 2026-12-15). Starts hidden (also in the pre-rendered HTML, so it never
+  // flashes); shown as soon as less than 96px of the hero is left on screen.
+  const [overHero, setOverHero] = useState(true);
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || !('IntersectionObserver' in window)) { setOverHero(false); return undefined; }
+    const io = new IntersectionObserver(([e]) => setOverHero(e.isIntersecting), { rootMargin: '-96px 0px 0px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const toEnquiry = (e, location) => {
     e?.preventDefault();
@@ -66,7 +76,7 @@ export default function BrandTwoPage() {
   return (
     <div className={s.page} style={themeStyle(theme)}>
       <OfferBar copy={offerBar} target="enquire" />
-      <header className={s.header}>
+      <header className={`${s.header} ${overHero ? s.headerAway : ''}`}>
         <nav className={s.nav} aria-label="Page sections">
           {nav.map((l) => <a key={l.href} href={l.href} onClick={() => track('nav_click', { target: l.href })}>{l.label}</a>)}
         </nav>
@@ -83,6 +93,10 @@ export default function BrandTwoPage() {
       <main id="top">
         <section className={s.hero} aria-labelledby="hero-title" ref={heroRef}>
           <div className={s.heroText}>
+            <p className={s.heroPlace}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z" /><circle cx="12" cy="9.8" r="2.3" /></svg>
+              {hero.location}
+            </p>
             <h1 id="hero-title" className={s.kicker}>{hero.h1}</h1>
             <p className={s.heroTitle}>{hero.title}</p>
             <p className={s.heroLead}>{hero.lead.replace('{from}', priceText(lowest).replace(/ /g, '\u00a0'))}</p>
