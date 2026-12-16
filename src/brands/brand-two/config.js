@@ -99,7 +99,7 @@ export const hero = {
   // Location marker above the kicker, same as Brand One (client, 2026-12-15).
   location: 'Al Quoz, Dubai',
   h1: 'Premium PPF & vinyl wraps in Dubai',
-  title: 'Keep your paint flawless. Make your car yours.',
+  title: 'Give your car the protection and finish it deserves.',
   // {from} is replaced with the lowest package price (e.g. AED 6,500 + VAT).
   lead: 'Clear PPF, colour PPF and premium vinyl wraps. Packages starting from {from}.',
   heroCta: 'Get your price today', // hero button; header and dock keep primaryCta
