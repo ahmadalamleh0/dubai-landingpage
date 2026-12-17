@@ -106,11 +106,12 @@
    fits on the right and the copy has the dark studio on the left. */
 .heroMedia { position: absolute; inset: 0 0 0 25%; z-index: -2; }
 .heroImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+/* Dark fade over the photo, lighter than before (client, 2026-12-16). */
 .heroMedia::after {
   content: ''; position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, var(--bg) 0%, rgb(10 10 10 / 0.55) 12%, rgb(10 10 10 / 0) 30%),
-    linear-gradient(180deg, rgb(10 10 10 / 0.5) 0%, rgb(10 10 10 / 0) 22%, rgb(10 10 10 / 0) 80%, var(--bg) 100%);
+    linear-gradient(90deg, var(--bg) 0%, rgb(10 10 10 / 0.35) 12%, rgb(10 10 10 / 0) 30%),
+    linear-gradient(180deg, rgb(10 10 10 / 0.3) 0%, rgb(10 10 10 / 0) 22%, rgb(10 10 10 / 0) 84%, var(--bg) 100%);
 }
 .heroText {
   flex: 1; display: flex; flex-direction: column; align-items: flex-start;
@@ -140,13 +141,13 @@
   font-weight: 800; font-size: clamp(2.3rem, 3.7vw, 3.4rem); line-height: 1; letter-spacing: -0.04em; text-wrap: balance;
   text-shadow: 0 2px 24px rgb(0 0 0 / 0.75), 0 1px 3px rgb(0 0 0 / 0.5);
 }
-/* Description, note and buttons sit at the bottom of the photo. */
-.heroLead { margin-top: auto; padding-top: 2rem; max-width: 36ch; color: #e4e3df; font-size: 1.05rem; font-weight: 500; line-height: 1.55; }
+/* Description right under the headline (client, 2026-12-16). */
+.heroLead { margin-top: clamp(0.9rem, 1.6vw, 1.2rem); max-width: 38ch; color: #e4e3df; font-size: 0.92rem; font-weight: 500; line-height: 1.55; }
 /* The offer and buttons sit at the bottom, below the car. */
 /* The ceramic line: small, under the buttons. */
 .heroNote { margin-top: 0.85rem; display: flex; gap: 0.5rem; align-items: baseline; font-weight: 600; font-size: 0.85rem; color: #e4e3df; }
 .plus { color: var(--accent); font-weight: 800; }
-.actions { margin-top: clamp(1.25rem, 2.5vw, 1.6rem); display: flex; flex-wrap: wrap; gap: 0.6rem; text-shadow: none; }
+.actions { margin-top: auto; padding-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; text-shadow: none; }
 /* Slimmer hero badge and buttons (client, 2026-12-15: more room for the
    photo). The badge reads on one line: 12 | YEAR PPF WARRANTY. */
 .heroWarranty > span:first-child { font-size: 1.2rem; padding: 0.22rem 0.5rem 0.08rem; }
@@ -161,14 +162,14 @@
   .heroMedia { inset: 0; }
   .heroImg { object-position: 50% 62%; }
   .heroMedia::after {
-    background: linear-gradient(180deg, rgb(10 10 10 / 0.86) 0%, rgb(10 10 10 / 0.72) 26%, rgb(10 10 10 / 0.3) 36%, rgb(10 10 10 / 0) 44%, rgb(10 10 10 / 0.35) 55%, rgb(10 10 10 / 0.88) 72%, var(--bg) 100%);
+    background: linear-gradient(180deg, rgb(10 10 10 / 0.66) 0%, rgb(10 10 10 / 0.5) 26%, rgb(10 10 10 / 0.18) 36%, rgb(10 10 10 / 0) 44%, rgb(10 10 10 / 0.2) 56%, rgb(10 10 10 / 0.7) 74%, var(--bg) 100%);
   }
   .heroText { width: 100%; padding: calc(1rem + var(--offer-h)) var(--gutter) 1.4rem; }
 }
 @media (max-width: 600px) {
   .heroPlace { font-size: 0.7rem; letter-spacing: 0.22em; padding-bottom: 0.55rem; }
   .heroTitle { margin-top: 0.9rem; max-width: 15ch; font-size: 2.05rem; line-height: 1.02; }
-  .heroLead { max-width: 34ch; font-size: 0.95rem; }
+  .heroLead { max-width: 36ch; font-size: 0.86rem; }
   .heroNote { margin-top: 0.7rem; font-size: 0.8rem; }
   .actions { flex-wrap: nowrap; width: 100%; }
   .actions > * { flex: 1; padding: 0 0.8rem; font-size: 0.68rem; letter-spacing: 0.16em; }

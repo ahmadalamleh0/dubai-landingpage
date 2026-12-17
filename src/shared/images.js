@@ -52,6 +52,7 @@ export const IMG = {
   // Landing page PPF/WhatsApp … 10.12.15 AM (1).jpeg (same shot as Brand
   // Two's mercedesClearFilm, which is a 3:4 crop of it).
   amgFilmHero: { name: 'amg-film-hero', widths: [480, 800, 1086], w: 1086, h: 2048 },
+  rangeRoverStudioHero: { name: 'range-rover-studio-hero', widths: [480, 800, 1080, 1600], w: 1600, h: 2133 }, // client, 2026-12-16 (Brand One hero; full-size source)
   porscheHeadlightHero: { name: 'porsche-headlight-install-hero', widths: [480, 640], w: 640, h: 853 }, // client, 2026-12-15 (Brand One hero; small source)
   porscheBlueGoldHero: { name: 'porsche-blue-gold-hero', widths: [480, 640], w: 640, h: 853 }, // client, 2026-12-15 (Brand One hero; small source)
   porscheTeamHero: { name: 'porsche-team-hero', widths: [480, 800, 1080], w: 1080, h: 1440 }, // client, 2026-12-15 (Brand One hero)

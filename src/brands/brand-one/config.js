@@ -111,8 +111,8 @@ export const hero = {
   heroCta: 'Explore packages', // hero button: scrolls to #packages
   primaryCta: 'Get your price today', // dock
   whatsappCta: 'WhatsApp us',
-  image: 'porscheHeadlightHero', // client, 2026-12-15; before: 'porscheBlueGoldHero', 'porscheTeamHero', 'amgFilmHero', 'amgGt'
-  imageAlt: 'Installer with a squeegee fitting clear film to the front bumper of a blue Porsche 911, beside its headlight',
+  image: 'rangeRoverStudioHero', // client, 2026-12-16; before: 'porscheHeadlightHero', 'porscheBlueGoldHero', 'porscheTeamHero', 'amgFilmHero', 'amgGt'
+  imageAlt: 'Matte black Range Rover in the studio under strip lights, on a glossy marble floor',
 };
 
 export const packagesSection = {
