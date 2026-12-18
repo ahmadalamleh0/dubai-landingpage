@@ -11,6 +11,7 @@
 //   contact      currently the Wraptors Dubai WhatsApp/phone (Wraptors
 //                fulfils every order); confirm or replace
 import { buildPackages, priceText } from '../shared/services.js';
+import { REVIEWS } from '../../shared/reviews.js';
 import * as shared from '../shared/content.js';
 
 export const id = 'brand-two'; // folder, route and data-page id; don't change
@@ -61,31 +62,78 @@ export const theme = {
   night: '#12110d', // dark sections
 };
 
-// Prices CONFIRMED in the brief (2026-12-11): Brand One + AED 1,000 each.
+// Prices: client update 2026-12-18, the same limited-time offer prices as
+// Brand One (was 11,000 / 16,000 / 6,500, confirmed 2026-12-11). Names follow
+// the client's list: "Full PPF (Clear or Matte)", "Full Colour PPF",
+// "Full Vinyl Wrap".
 export const packages = buildPackages([
   {
-    id: 'clear-ppf', price: 11000,
+    id: 'clear-ppf', price: 7999,
+    name: 'Full PPF', finish: 'Clear or Matte',
+    summary: 'Paint protection film over the whole car, clear or matte. It takes the stone chips and road wear, and your car keeps its own colour.',
     image: 'porscheTargaPpf', imagePosition: '50% 58%', // client, 2026-12-15 (the AMG photo moved to the photos, 1st)
     imageAlt: 'Installer fitting clear film to the door of a black Porsche 911 Targa',
   },
   {
-    id: 'colour-ppf', price: 16000,
+    id: 'colour-ppf', price: 10000,
+    name: 'Full Colour PPF',
     image: 'gwagonGreyStudio', imagePosition: '50% 50%', // client, 2026-12-15
     imageAlt: 'Grey Mercedes-AMG G-Class in the studio with an installer at the front',
   },
   {
-    id: 'vinyl-wrap', price: 6500,
+    id: 'vinyl-wrap', price: 3499,
+    name: 'Full Vinyl Wrap',
     image: 'urusWrapTeam', imagePosition: '50% 50%', // client, 2026-12-15 (replaced the lilac Porsche, now in the photos)
     imageAlt: 'Installers fitting vinyl wrap to the front of a blue Lamborghini Urus in the studio',
   },
 ]);
+
+// The limited-time offer section: the three packages
+// plus Roof Wrap at AED 599 (client, 2026-12-17). The Window Tint card was
+// removed (client, 2026-12-18); tint has its own section. Roof Wrap isn't a builder
+// film and carries no ceramic coating badge (not confirmed for it).
+export const offers = [
+  ...packages,
+  ...buildPackages([
+    {
+      id: 'roof-wrap', price: 599,
+      image: 'amgGt', imagePosition: '50% 45%', // client, 2026-12-18 (was taycanRoof)
+      imageAlt: 'Satin grey Mercedes-AMG GT 4-door from behind in the studio, under the bar lights',
+    },
+  ]),
+];
+
+// Window tint, its own section after the packages (client, 2026-12-17).
+// Only the service and the price were supplied: no film brand, shade,
+// heat or UV figures, or warranty. "+ VAT" like every other price on the
+// page (CONFIRM).
+export const tint = {
+  // Copy: client, 2026-12-18 (campaign redesign).
+  badge: 'Limited-time offer',
+  title: 'Full-car window tinting',
+  text: 'Complete window tinting for your vehicle, professionally installed for a cleaner look and a more comfortable driving experience.',
+  price: 999,
+  priceLabel: 'Full-car window tint package',
+  cta: 'Enquire on WhatsApp',
+  message: (brand) => `Hi ${brand.name}, I'd like to ask about the full-car window tint offer (AED 999 + VAT).`,
+  image: 'gwagonBlackTint', imagePosition: '58% 62%', // client, 2026-12-18: Hamilton's Window Tint photo
+  imageAlt: 'Black Mercedes G-Class with tinted windows, parked outside under a cloudy sky',
+};
+
+// Google reviews: the same Wraptors Dubai reviews as /quote/ (shared/reviews.js).
+export const reviews = {
+  label: 'Our Dubai client experiences',
+  title: 'Our reviews',
+  sub: 'Reviews from our Dubai clients on Google.',
+  items: REVIEWS,
+};
 
 // Search and sharing. Prices in the description come from `packages`, so
 // they can't drift from the page.
 const [clear, colour, wrap] = packages;
 export const seo = {
   title: `${brand.name} | Premium PPF & Vinyl Wraps in Dubai`,
-  description: `Clear PPF ${priceText(clear)}, Colour PPF ${priceText(colour)} and Vinyl Wrap ${priceText(wrap)} in Dubai, each with complimentary ceramic coating. Enquire on WhatsApp.`,
+  description: `Full PPF ${priceText(clear)}, Full Colour PPF ${priceText(colour)} and Full Vinyl Wrap ${priceText(wrap)} in Dubai, each with complimentary ceramic coating. Enquire on WhatsApp.`,
   ogTitle: `${brand.name} | Premium PPF and vinyl wraps in Dubai`,
   ogDescription: 'Clear PPF, colour PPF and vinyl wraps, finished with complimentary ceramic coating.',
   ogImage: '/brands/brand-two/og.jpg', // 1200×630
@@ -100,8 +148,12 @@ export const hero = {
   location: 'Al Quoz, Dubai',
   h1: 'Premium PPF & vinyl wraps in Dubai',
   title: 'Give your car the protection and finish it deserves.',
-  // {from} is replaced with the lowest package price (e.g. AED 6,500 + VAT).
-  lead: 'Clear PPF, colour PPF and premium vinyl wraps. Packages starting from {from}.',
+  // {from} is replaced with the lowest package price (e.g. AED 3,499 + VAT).
+  // Window tint added to the service list (client, 2026-12-18).
+  lead: 'Clear PPF, colour PPF, premium vinyl wraps and window tint. Packages starting from {from}.',
+  // Quiet availability line by the hero buttons (client, 2026-12-18).
+  // CONFIRM: keep only while Wraptors' PPF booking capacity is genuinely limited.
+  availability: 'Limited PPF installation slots currently available.',
   heroCta: 'Get your price today', // hero button; header and dock keep primaryCta
   primaryCta: 'Enquire now',
   whatsappCta: 'WhatsApp us',
@@ -188,7 +240,7 @@ export const nav = [
 ];
 
 export const footer = shared.footer({
-  description: 'Paint protection film and vinyl wraps for cars in Dubai. Clear or colour PPF, or a full wrap, fitted at our Al Quoz studio and finished with complimentary ceramic coating.',
+  description: 'Paint protection film, vinyl wraps and window tint for cars in Dubai. Clear or colour PPF, or a full wrap, fitted at our Al Quoz studio and finished with complimentary ceramic coating.',
   workHref: '#portfolio',
   ceramicHref: '#packages', // no ceramic section on this page (removed 2026-12-14)
 });

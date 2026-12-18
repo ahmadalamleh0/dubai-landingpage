@@ -19,6 +19,14 @@
   --bk-night: #000; --bk-on-night: var(--text);
   --bk-btn-radius: 2px; --bk-field-radius: 2px; --bk-visit-radius: 8px; --bk-title: 700; --bk-num: 'Bebas Neue', Impact, sans-serif;
   --bk-max: var(--max); --bk-gutter: var(--gutter); --bk-wrap: var(--wrap);
+  /* Google reviews (shared/reviews.module.css): square corners, grey initials. */
+  --rv-radius: 14px; --rv-avatar-bg: #1c1c1c; --rv-avatar-ink: #fff;
+  /* Floating WhatsApp (shared/float.module.css): dark glass, green mark.
+     --fab-size: the dock's height on phones, so they line up. */
+  --fab-bg: rgb(16 16 16 / 0.86); --fab-bg-hover: rgb(28 28 28 / 0.92); --fab-ink: var(--text); --fab-icon: #25d366;
+  --fab-border: rgb(255 255 255 / 0.16); --fab-border-hover: rgb(255 255 255 / 0.34);
+  --fab-shadow: 0 12px 32px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(37 211 102 / 0.08);
+  --fab-size: calc(4.05rem + 2px);
 }
 .page section[id] { scroll-margin-top: calc(4.5rem + var(--offer-h)); }
 /* The builder clears the header itself, so it lands flush at the top. */
@@ -106,19 +114,21 @@
    fits on the right and the copy has the dark studio on the left. */
 .heroMedia { position: absolute; inset: 0 0 0 25%; z-index: -2; }
 .heroImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
-/* Dark fade over the photo, lighter than before (client, 2026-12-16). */
+/* Dark fade over the photo: back to the original strength at the top
+   and left, a little lighter at the bottom (client, 2026-12-18). */
 .heroMedia::after {
   content: ''; position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, var(--bg) 0%, rgb(10 10 10 / 0.35) 12%, rgb(10 10 10 / 0) 30%),
-    linear-gradient(180deg, rgb(10 10 10 / 0.3) 0%, rgb(10 10 10 / 0) 22%, rgb(10 10 10 / 0) 84%, var(--bg) 100%);
+    linear-gradient(90deg, var(--bg) 0%, rgb(10 10 10 / 0.55) 12%, rgb(10 10 10 / 0) 30%),
+    linear-gradient(180deg, rgb(10 10 10 / 0.5) 0%, rgb(10 10 10 / 0) 22%, rgb(10 10 10 / 0) 86%, var(--bg) 100%);
 }
 .heroText {
   flex: 1; display: flex; flex-direction: column; align-items: flex-start;
   width: min(100%, calc(var(--wrap) + 34rem));
   /* No menu over the hero (2026-12-15): the copy starts near the top. */
   /* Copy kept tight to the top and bottom edges so the photo has the middle. */
-  padding: calc(1.25rem + var(--offer-h)) var(--gutter) clamp(1.5rem, 3vw, 2.25rem) var(--wrap);
+  /* Copy a little lower (client, 2026-12-18; was 1.25rem / 1rem). */
+  padding: calc(2.75rem + var(--offer-h)) var(--gutter) clamp(1.5rem, 3vw, 2.25rem) var(--wrap);
   text-shadow: 0 1px 14px rgb(0 0 0 / 0.55);
 }
 /* Top row: location marker left, warranty tag right (client, 2026-12-15). */
@@ -147,6 +157,14 @@
 /* The ceramic line: small, under the buttons. */
 .heroNote { margin-top: 0.85rem; display: flex; gap: 0.5rem; align-items: baseline; font-weight: 600; font-size: 0.85rem; color: #e4e3df; }
 .plus { color: var(--accent); font-weight: 800; }
+/* Availability line (client, 2026-12-18): small caps-free text, a static
+   green dot, sitting on the bottom group just above the buttons. */
+.heroAvail {
+  margin-top: auto; padding-top: 2rem; display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #d6d5d1; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.01em;
+}
+.availDot { flex: none; width: 0.42rem; height: 0.42rem; border-radius: 50%; background: #3ccf7f; box-shadow: 0 0 0 3px rgb(60 207 127 / 0.18); }
+.heroAvail + .actions { margin-top: 0.85rem; padding-top: 0; }
 .actions { margin-top: auto; padding-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; text-shadow: none; }
 /* Slimmer hero badge and buttons (client, 2026-12-15: more room for the
    photo). The badge reads on one line: 12 | YEAR PPF WARRANTY. */
@@ -162,9 +180,9 @@
   .heroMedia { inset: 0; }
   .heroImg { object-position: 50% 62%; }
   .heroMedia::after {
-    background: linear-gradient(180deg, rgb(10 10 10 / 0.66) 0%, rgb(10 10 10 / 0.5) 26%, rgb(10 10 10 / 0.18) 36%, rgb(10 10 10 / 0) 44%, rgb(10 10 10 / 0.2) 56%, rgb(10 10 10 / 0.7) 74%, var(--bg) 100%);
+    background: linear-gradient(180deg, rgb(10 10 10 / 0.86) 0%, rgb(10 10 10 / 0.72) 26%, rgb(10 10 10 / 0.3) 36%, rgb(10 10 10 / 0) 44%, rgb(10 10 10 / 0.2) 58%, rgb(10 10 10 / 0.66) 76%, var(--bg) 100%);
   }
-  .heroText { width: 100%; padding: calc(1rem + var(--offer-h)) var(--gutter) 1.4rem; }
+  .heroText { width: 100%; padding: calc(2.25rem + var(--offer-h)) var(--gutter) 1.4rem; }
 }
 @media (max-width: 600px) {
   .heroPlace { font-size: 0.7rem; letter-spacing: 0.22em; padding-bottom: 0.55rem; }
@@ -183,7 +201,8 @@
    peeking, and a name + price toggle above it. */
 .packages { max-width: var(--max); margin: 0 auto; padding: clamp(4.5rem, 9vw, 7rem) var(--gutter) 0; }
 .pkgPicker { display: none; }
-.pkgRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.5rem); }
+.pkgRow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 1.8vw, 1.5rem); }
+/* Four offers (2026-12-18, Window Tint card removed): one row, same card. */
 .pkg { display: flex; flex-direction: column; min-width: 0; }
 .pkgCard {
   position: relative; isolation: isolate; aspect-ratio: 3 / 4; overflow: hidden;
@@ -201,7 +220,7 @@
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
     linear-gradient(180deg, rgb(0 0 0 / 0.4) 0%, rgb(0 0 0 / 0) 22%),
-    linear-gradient(0deg, rgb(8 8 8 / 0.92) 0%, rgb(8 8 8 / 0.7) 22%, rgb(8 8 8 / 0) 48%);
+    linear-gradient(0deg, rgb(8 8 8 / 0.92) 0%, rgb(8 8 8 / 0.74) 26%, rgb(8 8 8 / 0) 56%);
 }
 @media (hover: hover) { .pkgCard:hover .pkgImg { transform: scale(1.04); } }
 .pkgTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1rem; }
@@ -209,8 +228,11 @@
   font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.6rem; line-height: 1; letter-spacing: 0.04em;
   color: rgb(255 255 255 / 0.85); text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
 }
-.pkgBottom { padding: 0 clamp(1rem, 1.8vw, 1.4rem) clamp(1rem, 1.8vw, 1.25rem); }
+.pkgBottom { padding: 0 clamp(1rem, 1.8vw, 1.4rem) clamp(1rem, 1.8vw, 1.25rem); text-shadow: 0 1px 14px rgb(0 0 0 / 0.65), 0 1px 3px rgb(0 0 0 / 0.5); }
+.pkgCta { text-shadow: none; }
 .pkgName { font-weight: 700; font-size: clamp(1.5rem, 2.2vw, 1.85rem); letter-spacing: -0.025em; line-height: 1.05; }
+/* "Clear or Matte" under Full PPF: small caps line on the photo. */
+.pkgFinish { margin-top: 0.35rem; color: #e4e3df; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; }
 .pkgFoot { margin-top: 0.4rem; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem; }
 .pkgPrice { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.45rem; }
 .pkgPrice .num { font-size: clamp(2.8rem, 3.8vw, 3.4rem); }
@@ -219,7 +241,7 @@
 .pkgCta {
   display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.6rem; padding: 0 1.1rem;
   border: 0; border-radius: 999px; background: var(--accent-fill, var(--accent)); color: var(--accent-ink);
-  font: inherit; font-size: 0.85rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+  font: inherit; font-size: 0.85rem; font-weight: 700; white-space: nowrap; cursor: pointer; text-decoration: none;
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 .pkgCta span { transition: transform 0.2s ease; }
@@ -234,10 +256,11 @@
 .pkgIncludes li { display: flex; gap: 0.55rem; font-weight: 700; font-size: 0.88rem; }
 .pkgIncludes li::before { content: '+'; color: var(--accent); font-weight: 800; }
 
-/* Phones and tablets: swipe row, the next card peeking. */
+/* Phones and tablets: swipe row, the next card peeking, with the toggle
+   above (all four offers in one row, same card shape). */
 @media (max-width: 999px) {
   .pkgPicker {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-bottom: 1rem; border: 1px solid var(--line); border-radius: 2px;
   }
   .pkgTab {
@@ -330,16 +353,16 @@
   .headerEnd { gap: 0.6rem; }
   .headerWa { width: 2.5rem; padding: 0; justify-content: center; border-radius: 50%; }
   .headerWaText { display: none; }
+  /* Leaves room on the right for the floating WhatsApp button. */
   .dock {
-    position: fixed; z-index: 25; left: var(--gutter); right: var(--gutter); bottom: calc(0.75rem + env(safe-area-inset-bottom));
-    display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; padding: 0.4rem;
+    position: fixed; z-index: 25; left: var(--gutter); right: calc(var(--gutter) + var(--fab-size) + 0.5rem); bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 1fr; gap: 0.5rem; padding: 0.4rem;
     background: rgb(10 10 10 / 0.86); border: 1px solid var(--line); border-radius: 999px;
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
     transition: transform 0.3s ease, opacity 0.3s ease;
   }
   /* Same pill shape as Brand Two's dock. */
   .dock .btn { border-radius: 999px; }
-  .dockWa { display: grid; place-items: center; width: 3.25rem; border: 1px solid var(--line); border-radius: 50%; color: #25d366; }
   .dockHidden { transform: translateY(150%); opacity: 0; }
 }
 

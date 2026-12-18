@@ -1,3 +1,4 @@
+import { GOOGLE_REVIEWS_URL } from '../../shared/reviews.js';
 import { AREAS, HOURS, OTHER_SERVICES, SERVICES_SITE, STUDIO } from '../../shared/studio.js';
 import { EXPLORER } from '../../shared/explorerCopy.js';
 
@@ -23,7 +24,7 @@ export const brand = {
 // the client, 2026-12-08; the #lrd part opens the reviews list). Used by the
 // hero "Google reviews" badge and the reviews section's summary bar.
 export const reviews = {
-  googleUrl: 'https://www.google.com/search?q=wraptors+dubai#lrd=0x3e5f69cec1b540e1:0xe50423b34857cf1a,1,,,,',
+  googleUrl: GOOGLE_REVIEWS_URL, // src/shared/reviews.js
   linkLabel: 'See all reviews on Google',
 };
 

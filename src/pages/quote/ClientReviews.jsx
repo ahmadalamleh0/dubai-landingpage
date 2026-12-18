@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { track } from '../../shared/tracking.js';
+import { REVIEWS } from '../../shared/reviews.js';
 import styles from './ClientReviews.module.css';
 
 // REUSED FROM THE LIVE WRAPTORS DUBAI SITE — copied verbatim from
@@ -10,31 +11,9 @@ import styles from './ClientReviews.module.css';
 // Wraptors Demo commit ff1b09c, not yet on the live site), supplied by the
 // client on 2026-12-03. Rating-only reviews and owner replies are not shown.
 
-// Real Google reviews from Wraptors Dubai clients, lightly cleaned up for
-// spacing/punctuation only; owner replies are left out. Rating-only reviews
-// (no written text) aren't shown. No star ratings or totals are shown.
-const REVIEWS = [
-  {
-    name: 'Ayman Hallak',
-    text: "Had a great experience with Wraptors Dubai! Brought in my Range Rover Vogue for matte black PPF, window tints, and a full blackout package, and I couldn't be happier with how it turned out.",
-    tag: 'Range Rover Vogue · PPF & Tint',
-  },
-  {
-    name: 'Danny Kravchuk',
-    text: 'Had an amazing experience bringing my Mercedes S-Class to Wraptors Dubai! Absolutely perfect customer service, spotless and insanely modern facility! Definitely one of a kind experience and service! Would highly recommend!!',
-    tag: 'Mercedes S-Class',
-  },
-  {
-    name: 'Rohan Sharma',
-    text: 'I saw them in Miami and Canada, now they are in Dubai, so got my car color change from them.',
-    tag: 'Colour Change Wrap',
-  },
-  {
-    name: 'Burhan',
-    text: "Great to see a Canadian brand out here in the UAE!! I've always taken my cars, whether in Toronto or Dubai. They're finishing up my SL 55, when it's done will post pictures!",
-    tag: 'Mercedes SL 55',
-  },
-];
+// The reviews themselves: src/shared/reviews.js (shared with the brand
+// pages, so the wording stays identical).
+
 
 function GoogleG(props) {
   return (

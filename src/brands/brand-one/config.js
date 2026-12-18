@@ -11,6 +11,7 @@
 //   contact      currently the Wraptors Dubai WhatsApp/phone (Wraptors
 //                fulfils every order); confirm or replace
 import { buildPackages, priceText } from '../shared/services.js';
+import { REVIEWS } from '../../shared/reviews.js';
 import * as shared from '../shared/content.js';
 
 export const id = 'brand-one'; // folder, route and data-page id; don't change
@@ -65,33 +66,78 @@ export const theme = {
   accentFillHover: 'linear-gradient(180deg, #ffffff 0%, #e0e3e7 46%, #bfc4cb 54%, #e6e8eb 100%)',
 };
 
-// Prices CONFIRMED in the brief (2026-12-11). Change the numbers only.
+// Prices: client update 2026-12-17 (was 10,000 / 15,000 / 5,500, confirmed
+// 2026-12-11). Names follow the client's list: "Full PPF (Clear or Matte)",
+// "Full Colour PPF", "Full Vinyl Wrap". Change the numbers only.
+// These three are the builder's films; Roof Wrap is in `offers` below.
 export const packages = buildPackages([
   {
-    id: 'clear-ppf', price: 10000,
+    id: 'clear-ppf', price: 7999,
+    name: 'Full PPF', finish: 'Clear or Matte',
+    summary: 'Paint protection film over the whole car, clear or matte. It takes the stone chips and road wear, and your car keeps its own colour.',
     image: 'porsche996Red', imagePosition: '50% 50%', // client, 2026-12-15
     imageAlt: 'Glossy red Porsche 911, bonnet and headlights',
   },
   {
-    id: 'colour-ppf', price: 15000,
+    id: 'colour-ppf', price: 10000,
+    name: 'Full Colour PPF',
     image: 'corvetteOrangeGarage', imagePosition: '50% 56%', // client, 2026-12-15
     imageAlt: 'Orange Chevrolet Corvette in a car park, front three-quarter view',
   },
   {
-    id: 'vinyl-wrap', price: 5500,
+    id: 'vinyl-wrap', price: 3499,
+    name: 'Full Vinyl Wrap',
     image: 'aventadorPinkWrap', imagePosition: '50% 50%', // client, 2026-12-15
     imageAlt: 'Satin pink wrap on a Lamborghini Aventador, rear wing and side intake',
   },
 ]);
+
+// The limited-time offer section: the three packages plus Roof Wrap (client,
+// 2026-12-17) (Window Tint card removed 2026-12-18 at the client's request; tint has its own section). Roof Wrap isn't a builder film, so its button opens WhatsApp.
+export const offers = [
+  ...packages,
+  ...buildPackages([
+    {
+      id: 'roof-wrap', price: 599,
+      image: 'amgGt', imagePosition: '50% 45%', // client, 2026-12-18 (was taycanRoof)
+      imageAlt: 'Satin grey Mercedes-AMG GT 4-door from behind in the studio, under the bar lights',
+    },
+  ]),
+];
+
+// Window tint, its own section after the builder (client, 2026-12-17).
+// Only the service and the price were supplied: no film brand, shade,
+// heat or UV figures, or warranty. The price is shown with "+ VAT" like
+// every other price on the page (CONFIRM).
+export const tint = {
+  // Copy: client, 2026-12-18 (campaign redesign).
+  badge: 'Limited-time offer',
+  title: 'Full-car window tinting',
+  text: 'Complete window tinting for your vehicle, professionally installed for a cleaner look and a more comfortable driving experience.',
+  price: 999,
+  priceLabel: 'Full-car window tint package',
+  cta: 'Enquire on WhatsApp',
+  message: (brand) => `Hi ${brand.name}, I'd like to ask about the full-car window tint offer (AED 999 + VAT).`,
+  image: 'gwagonBlackTint', imagePosition: '58% 62%', // client, 2026-12-18: Hamilton's Window Tint photo
+  imageAlt: 'Black Mercedes G-Class with tinted windows, parked outside under a cloudy sky',
+};
+
+// Google reviews: the same Wraptors Dubai reviews as /quote/ (shared/reviews.js).
+export const reviews = {
+  label: 'Our Dubai client experiences',
+  title: 'Our reviews',
+  sub: 'Reviews from our Dubai clients on Google.',
+  items: REVIEWS,
+};
 
 // Search and sharing. Prices in the description come from `packages`, so
 // they can't drift from the page.
 const [clear, colour, wrap] = packages;
 export const seo = {
   title: `${brand.name} | Clear PPF, Colour PPF & Vinyl Wrap in Dubai`,
-  description: `Clear PPF ${priceText(clear)}, Colour PPF ${priceText(colour)} and Vinyl Wrap ${priceText(wrap)} in Dubai. Complimentary ceramic coating with every package. Get a quote on WhatsApp.`,
+  description: `Full PPF ${priceText(clear)}, Full Colour PPF ${priceText(colour)} and Full Vinyl Wrap ${priceText(wrap)} in Dubai. Complimentary ceramic coating with every package. Get a quote on WhatsApp.`,
   ogTitle: `${brand.name} | PPF and wraps in Dubai`,
-  ogDescription: 'Three packages, every price on the page. Complimentary ceramic coating with each one.',
+  ogDescription: 'PPF and wrap packages, every price on the page. Complimentary ceramic coating with each one.',
   ogImage: '/brands/brand-one/og.jpg', // 1200×630
   ogImageAlt: 'Grey Lamborghini Urus under studio lights',
   themeColor: '#0a0a0a',
@@ -106,8 +152,12 @@ export const hero = {
   location: 'Al Quoz, Dubai',
   h1: 'Protection that works quietly',
   h1Accent: 'in the background.',
-  lead: 'Clear PPF, colour PPF and vinyl wraps, with coverage options and pricing laid out upfront.',
+  // Window tint added to the service list (client, 2026-12-18).
+  lead: 'Clear PPF, colour PPF, vinyl wraps and window tint, with coverage options and pricing laid out upfront.',
   ceramicNote: 'Free ceramic coating with every package.',
+  // Quiet availability line by the hero buttons (client, 2026-12-18).
+  // CONFIRM: keep only while Wraptors' PPF booking capacity is genuinely limited.
+  availability: 'Limited PPF installation slots currently available.',
   heroCta: 'Explore packages', // hero button: scrolls to #packages
   primaryCta: 'Get your price today', // dock
   whatsappCta: 'WhatsApp us',
@@ -238,7 +288,7 @@ export const nav = [
 ];
 
 export const footer = shared.footer({
-  description: 'Clear PPF, colour PPF and vinyl wraps in Dubai, fitted at our studio in Al Quoz. Three fixed packages with the price on the page, and complimentary ceramic coating with every one.',
+  description: 'Clear PPF, colour PPF, vinyl wraps and window tint in Dubai, fitted at our studio in Al Quoz. Fixed packages with the price on the page, and complimentary ceramic coating with every PPF and wrap package.',
   workHref: '#work',
   contactHref: '#build',
   ceramicHref: '#packages', // no ceramic section on this page

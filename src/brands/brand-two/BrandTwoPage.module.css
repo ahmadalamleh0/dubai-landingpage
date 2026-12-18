@@ -20,6 +20,14 @@
   --bk-night: var(--night); --bk-on-night: var(--paper); --bk-paint: #2e7a58;
   --bk-btn-radius: 999px; --bk-field-radius: 6px; --bk-title: 600; --bk-num: 'Bebas Neue', 'Manrope', sans-serif;
   --bk-max: var(--max); --bk-gutter: var(--gutter); --bk-wrap: var(--wrap);
+  /* Google reviews (shared/reviews.module.css): soft corners, green initials. */
+  --rv-radius: 14px; --rv-avatar-bg: var(--accent); --rv-avatar-ink: #fff;
+  /* Floating WhatsApp (shared/float.module.css): the deep green, paper mark.
+     --fab-size: the dock's height on phones, so they line up. */
+  --fab-bg: var(--accent); --fab-bg-hover: #16302a; --fab-ink: var(--paper); --fab-icon: var(--paper);
+  --fab-border: rgb(242 237 228 / 0.18); --fab-border-hover: rgb(242 237 228 / 0.34);
+  --fab-shadow: 0 14px 34px -10px rgb(31 61 49 / 0.55), 0 2px 6px rgb(22 21 15 / 0.12);
+  --fab-size: calc(3.95rem + 2px);
 }
 .page section[id] { scroll-margin-top: calc(var(--head) + 0.5rem); }
 /* The builder clears the header itself, so it lands flush at the top. */
@@ -95,7 +103,8 @@
   max-width: calc(var(--wrap) + 34rem);
   /* No menu over the hero (client, 2026-12-15): the copy starts right
      under the offer strip, not under the menu. */
-  padding: calc(var(--offer-h) + clamp(1.75rem, 4vw, 3rem)) var(--gutter) clamp(2.25rem, 5vw, 3.5rem) var(--wrap);
+  /* Copy a little lower (client, 2026-12-18; was clamp(1.75rem, 4vw, 3rem) / 1.5rem). */
+  padding: calc(var(--offer-h) + clamp(3rem, 6vw, 4.5rem)) var(--gutter) clamp(2.25rem, 5vw, 3.5rem) var(--wrap);
   color: var(--paper); text-shadow: 0 1px 14px rgb(0 0 0 / 0.55);
 }
 .hero .kicker { color: var(--accent-soft); }
@@ -132,7 +141,7 @@
 .heroMedia .cover { object-position: 50% 42%; }
 @media (max-width: 899px) {
   .heroMedia .cover { object-position: 50% 55%; }
-  .heroText { max-width: none; padding: calc(var(--offer-h) + 1.5rem) var(--gutter) 2rem; }
+  .heroText { max-width: none; padding: calc(var(--offer-h) + 2.75rem) var(--gutter) 2rem; }
   .heroMedia::after {
     background: linear-gradient(180deg, rgb(0 0 0 / 0.66) 0%, rgb(0 0 0 / 0.4) 30%, rgb(0 0 0 / 0) 48%, rgb(0 0 0 / 0) 72%, rgb(0 0 0 / 0.7) 100%);
   }
@@ -154,7 +163,8 @@
 /* Framed cards at a set size (client, 2026-12-15: "proper size, classy,
    show the whole photo"): the photo sits in a 4:5 window (the 3:4 shots
    nearly whole) inside a soft paper frame. */
-.pkgGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); }
+.pkgGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+/* Four offers (2026-12-18, Window Tint card removed): one row. */
 .pkg {
   display: flex; flex-direction: column; padding: 0.6rem 0.6rem 1.25rem;
   background: var(--paper-deep); border: 1px solid var(--rule); border-radius: 10px;
@@ -165,13 +175,17 @@
 .pkgMedia { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: var(--paper); }
 /* Offer-style price: heavy uppercase name, big condensed figure with the
    currency raised, starburst badge beside it. */
+.pkgFinish { margin-top: 0.3rem; color: var(--ink-soft); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
 .pkgName { margin-top: 1.1rem; font-weight: 800; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; }
 .pkgPriceRow { margin-top: 0.6rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .pkgPrice { display: grid; grid-template-columns: auto auto; align-items: start; column-gap: 0.2rem; line-height: 0.85; }
 .cur { margin-top: 0.45rem; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.04em; }
 .num { font-family: 'Bebas Neue', 'Manrope', sans-serif; font-size: clamp(3.8rem, 5.2vw, 4.6rem); letter-spacing: 0; color: var(--ink); }
 .vat { grid-column: 2; margin-top: 0.35rem; color: var(--ink-soft); font-size: 0.85rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.08em; text-transform: uppercase; }
-.burst { flex: none; }
+/* Hero availability line (client, 2026-12-18): small, quiet, a static dot. */
+.heroAvail { margin: 0 0 0.75rem; display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.82rem; font-weight: 500; opacity: 0.9; }
+.availDot { flex: none; width: 0.42rem; height: 0.42rem; border-radius: 50%; background: #5fd08a; box-shadow: 0 0 0 3px rgb(95 208 138 / 0.2); }
+.burst { position: absolute; right: 0.7rem; bottom: 0.7rem; width: clamp(5.4rem, 7vw, 6.2rem); }
 /* Package summary (no Includes list or link under it since 2026-12-14). */
 .pkgSummary { flex: 1; margin-top: 0.8rem; color: var(--ink-soft); font-size: 0.98rem; }
 .pkg { position: relative; }
@@ -188,6 +202,12 @@
     font: inherit; font-size: 0.82rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease;
   }
   .pkgToggleBtn[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+  /* Four offers on a phone: tighter pills so all four fit. */
+  /* Five offers on a phone: the pills wrap onto two lines. */
+  @media (max-width: 480px) {
+    .pkgToggle { flex-wrap: wrap; width: auto; border-radius: 1.4rem; }
+    .pkgToggleBtn { padding: 0.5rem 0.7rem; font-size: 0.76rem; }
+  }
   .pkgToggleBtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .pkgGrid {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(86%, 23rem); gap: 0.9rem; justify-content: start;
@@ -198,6 +218,7 @@
   .pkg { scroll-snap-align: start; }
   .pkg:last-child { scroll-snap-align: end; }
   .pkgGrid { padding-top: 0.25rem; padding-bottom: 1rem; }
+  .pkgGrid > .pkg { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .pkgToggleBtn, .pkg { transition: none; } }
 
@@ -232,14 +253,14 @@ footer .mark { border-color: var(--accent-soft); background: radial-gradient(cir
   .wordmarkName { letter-spacing: 0.24em; font-size: 0.8rem; }
   .headerPhone { width: 2.15rem; height: 2.15rem; }
   .logoLink { justify-self: start; }
+  /* Leaves room on the right for the floating WhatsApp button. */
   .dock {
-    position: fixed; z-index: 25; left: var(--gutter); right: var(--gutter); bottom: calc(0.75rem + env(safe-area-inset-bottom));
-    display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; padding: 0.4rem;
+    position: fixed; z-index: 25; left: var(--gutter); right: calc(var(--gutter) + var(--fab-size) + 0.5rem); bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 1fr; gap: 0.5rem; padding: 0.4rem;
     background: rgb(242 237 228 / 0.88); border: 1px solid var(--rule); border-radius: 999px;
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 10px 30px rgb(22 21 15 / 0.18);
     transition: transform 0.3s ease, opacity 0.3s ease;
   }
-  .dockWa { display: grid; place-items: center; width: 3.15rem; border-radius: 50%; border: 1px solid var(--rule); color: #1a9e52; }
   .dockHidden { transform: translateY(150%); opacity: 0; }
 }
 

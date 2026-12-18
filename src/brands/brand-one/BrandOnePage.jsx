@@ -4,7 +4,7 @@ import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { enquiryText } from '../shared/BrandEnquiryForm.jsx';
 import { WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock, WarrantyTag, usePackageRow } from '../shared/brandKit.jsx';
-import { CURRENCY, PRICE_NOTE, formatPrice } from '../shared/services.js';
+import { CURRENCY, OFFER_ONLY, PRICE_NOTE, formatPrice } from '../shared/services.js';
 import HowItWorks from '../shared/HowItWorks.jsx';
 import Faq from '../shared/Faq.jsx';
 import PackageBuilder from '../shared/PackageBuilder.jsx';
@@ -17,9 +17,13 @@ import PhotoCarousel from '../shared/PhotoCarousel.jsx';
 import WhyList from './WhyList.jsx';
 import DetailCraft from './DetailCraft.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
+import FloatingWhatsApp from '../shared/FloatingWhatsApp.jsx';
+import Reviews from '../shared/Reviews.jsx';
+import TintSection from '../shared/TintSection.jsx';
 import { footerContact } from '../shared/content.js';
 import {
   brand, builder, callback, faq, footer, hero, howItWorks, location, nav, detailCraft, features, otherServices, ppfEducation, whyStats, warranty, packages, packagesSection, theme, work,
+  offers, tint, reviews,
 } from './config.js';
 import s from './BrandOnePage.module.css';
 
@@ -57,7 +61,7 @@ export default function BrandOnePage() {
   const callbackRef = useRef(null);
   const buildRef = useRef(null);
   const [callTopic, setCallTopic] = useState(null);
-  const pkgRow = usePackageRow(packages.length); // phones/tablets: the card in view
+  const pkgRow = usePackageRow(offers.length); // phones/tablets: the card in view
   const dockHidden = useDock(heroRef, buildRef, callbackRef);
   // No menu over the hero (client, 2026-12-15): the photo gets the whole
   // first screen; the bar slides in once less than 96px of the hero is left
@@ -121,6 +125,8 @@ export default function BrandOnePage() {
             <h1 id="hero-title" className={s.heroTitle}>{hero.h1} <span className={s.heroAccent}>{hero.h1Accent}</span></h1>
             {/* Description sits right above the buttons (client, 2026-12-15). */}
             <p className={s.heroLead}>{hero.lead}</p>
+            {/* Availability: a quiet line just above the buttons (client, 2026-12-18). */}
+            <p className={s.heroAvail}><span className={s.availDot} aria-hidden="true" />{hero.availability}</p>
             <div className={s.actions}>
               <a href="#packages" className={s.btn} onClick={(e) => { e.preventDefault(); track('cta_click', { location: 'hero' }); scrollToId('packages'); }}>{hero.heroCta}</a>
               <WaLink className={s.btnGhost} location="hero"><WhatsAppIcon size={18} /><span>{hero.whatsappCta}</span></WaLink>
@@ -143,9 +149,10 @@ export default function BrandOnePage() {
           {/* Photo cards (client, 2026-12-15): the photo is the card, the
               warranty sits top left, name, price and button on the fade at the
               bottom. Phones/tablets: a swipe row with the next card peeking,
-              and a name + price toggle above it. */}
+              and a name + price toggle above it. Four offers since
+              2026-12-17 (Roof Wrap added): four across on desktop. */}
           <div className={s.pkgPicker} role="group" aria-label={packagesSection.pickerLabel}>
-            {packages.map((p, i) => (
+            {offers.map((p, i) => (
               <button
                 key={p.id}
                 type="button"
@@ -160,7 +167,7 @@ export default function BrandOnePage() {
             ))}
           </div>
           <ol className={s.pkgRow} ref={pkgRow.rowRef}>
-            {packages.map((p, i) => (
+            {offers.map((p, i) => (
               <li key={p.id} id={`pkg-${p.id}`} className={s.pkg} data-selected={pkgId === p.id || undefined}>
                 {/* On the photo: warranty, name, price, button. Under it: what
                     the package is and what's included (client, 2026-12-15). */}
@@ -172,20 +179,32 @@ export default function BrandOnePage() {
                   </div>
                   <div className={s.pkgBottom}>
                     <h3 className={s.pkgName}>{p.name}</h3>
+                    {p.finish && <p className={s.pkgFinish}>{p.finish}</p>}
                     <div className={s.pkgFoot}>
                       <Price p={p} className={s.pkgPrice} />
-                      <button type="button" className={s.pkgCta} onClick={() => choose(p.id, 'package')} aria-label={`${packagesSection.cta}: ${p.name}`}>
-                        {packagesSection.cta}
-                        <span aria-hidden="true">→</span>
-                      </button>
+                      {/* Roof Wrap isn't a builder film: its button opens
+                          WhatsApp with the offer in the message. */}
+                      {OFFER_ONLY.includes(p.id) ? (
+                        <WaLink className={s.pkgCta} location="package" text={enquiryText(brand, p)}>
+                          {packagesSection.cta}
+                          <span aria-hidden="true">→</span>
+                        </WaLink>
+                      ) : (
+                        <button type="button" className={s.pkgCta} onClick={() => choose(p.id, 'package')} aria-label={`${packagesSection.cta}: ${p.name}`}>
+                          {packagesSection.cta}
+                          <span aria-hidden="true">→</span>
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
                 <div className={s.pkgInfo}>
                   <p className={s.pkgSummary}>{p.summary}</p>
-                  <ul className={s.pkgIncludes}>
-                    {p.includes.map((x) => <li key={x}>{x}</li>)}
-                  </ul>
+                  {p.includes.length > 0 && (
+                    <ul className={s.pkgIncludes}>
+                      {p.includes.map((x) => <li key={x}>{x}</li>)}
+                    </ul>
+                  )}
                 </div>
               </li>
             ))}
@@ -196,6 +215,9 @@ export default function BrandOnePage() {
         <section id="build" className={s.build} aria-label={builder.title} ref={buildRef}>
           <PackageBuilder brand={brand} packages={packages} selectedId={pkgId} onSelect={setPkgId} copy={builder} onBookCall={bookCall} />
         </section>
+
+        {/* Window tint: its own section after the builder (client, 2026-12-17). */}
+        <TintSection brand={brand} copy={tint} variant="one" />
 
         {/* Explainer graphic, then the photos, then "What are you protecting
             your paint from?" (client, 2026-12-15). */}
@@ -214,6 +236,9 @@ export default function BrandOnePage() {
 
         {/* Why choose us straight after the photos (client, 2026-12-15). */}
         <WhyList copy={whyStats} />
+
+        {/* Google reviews after why choose us (client, 2026-12-17). */}
+        <Reviews copy={reviews} titleClassName={s.h2} />
 
         <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} showCta={false} id="protect-from" />
 
@@ -241,10 +266,12 @@ export default function BrandOnePage() {
         nameClassName={s.wordmarkName}
       />
 
+      {/* Phones: the dock carries the price button; WhatsApp is the floating
+          button beside it, which stays on screen all the way down. */}
       <div className={`${s.dock} ${dockHidden ? s.dockHidden : ''}`} inert={dockHidden}>
         <a href="#build" className={s.btn} onClick={(e) => toEnquiry(e, 'dock')}>{hero.primaryCta}</a>
-        <WaLink className={s.dockWa} location="dock"><WhatsAppIcon size={22} /><span className="sr-only">WhatsApp</span></WaLink>
       </div>
+      <FloatingWhatsApp href={whatsappUrl(brand.whatsapp, enquiryText(brand, null))} label={`WhatsApp ${brand.name}`} avoidRef={buildRef} hidden={overHero} />
     </div>
   );
 }

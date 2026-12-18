@@ -4,7 +4,7 @@ import { whatsappUrl } from '../../shared/enquiry.js';
 import { track } from '../../shared/tracking.js';
 import { enquiryText } from '../shared/BrandEnquiryForm.jsx';
 import { PhoneIcon, TrustPill, WhatsAppIcon, Wordmark, scrollToId, themeStyle, useDock, WarrantyBadge, usePackageRow } from '../shared/brandKit.jsx';
-import { CURRENCY, PRICE_NOTE, formatPrice, priceText } from '../shared/services.js';
+import { CURRENCY, OFFER_ONLY, PRICE_NOTE, formatPrice, priceText } from '../shared/services.js';
 import PackageBuilder from '../shared/PackageBuilder.jsx';
 import PaintLayers from '../shared/PaintLayers.jsx';
 import HowItWorks from '../shared/HowItWorks.jsx';
@@ -18,10 +18,13 @@ import OfferBar from '../shared/OfferBar.jsx';
 import PhotoCarousel from '../shared/PhotoCarousel.jsx';
 import WhyChoose from '../shared/WhyChoose.jsx';
 import BrandFooter from '../shared/BrandFooter.jsx';
+import FloatingWhatsApp from '../shared/FloatingWhatsApp.jsx';
+import Reviews from '../shared/Reviews.jsx';
+import TintSection from '../shared/TintSection.jsx';
 import { footerContact } from '../shared/content.js';
 import {
   brand, builder, callback, faq, footer, hero, howItWorks, location, nav, offerBar, otherServices, ppfIntro, ppfEducation, whyChoose, warranty, trustPill,
-  packages, packagesSection, paintLayers, portfolio, priceBadge, theme,
+  packages, packagesSection, paintLayers, portfolio, priceBadge, theme, offers, tint, reviews,
 } from './config.js';
 import k from '../shared/blocks.module.css';
 import s from './BrandTwoPage.module.css';
@@ -46,7 +49,7 @@ function WaLink({ className, location, text, children }) {
 
 export default function BrandTwoPage() {
   const [pkgId, setPkgId] = useState(null);
-  const pkgRow = usePackageRow(packages.length);
+  const pkgRow = usePackageRow(offers.length);
   const heroRef = useRef(null);
   const enquiryRef = useRef(null);
   const callbackRef = useRef(null);
@@ -106,6 +109,9 @@ export default function BrandTwoPage() {
               <WarrantyBadge text={warranty.badge} />
               <TrustPill text={trustPill} />
             </div>
+            {/* Availability: a quiet line just above the buttons (client,
+                2026-12-18; under them it met the floating WhatsApp button). */}
+            <p className={s.heroAvail}><span className={s.availDot} aria-hidden="true" />{hero.availability}</p>
             <div className={s.actions}>
               <a href="#enquire" className={s.btn} onClick={(e) => toEnquiry(e, 'hero')}>{hero.heroCta}</a>
               <WaLink className={s.btnLine} location="hero"><WhatsAppIcon size={17} /><span>{hero.whatsappCta}</span></WaLink>
@@ -136,7 +142,7 @@ export default function BrandTwoPage() {
             <h2 id="packages-title" className={s.h2}>{packagesSection.title}</h2>
           </div>
           <div className={s.pkgToggle} role="group" aria-label="Show a package">
-            {packages.map((p, i) => (
+            {offers.map((p, i) => (
               <button
                 key={p.id}
                 type="button"
@@ -149,13 +155,24 @@ export default function BrandTwoPage() {
               </button>
             ))}
           </div>
+          {/* The three packages plus Roof Wrap (client, 2026-12-17). */}
           <ul className={s.pkgGrid} ref={pkgRow.rowRef}>
-            {packages.map((p) => (
+            {offers.map((p) => (
               <li key={p.id} id={`pkg-${p.id}`} className={s.pkg}>
                 <div className={s.pkgMedia}>
-                  <Picture {...IMG[p.image]} className={s.cover} style={{ objectPosition: p.imagePosition }} sizes="(min-width: 900px) 32vw, 82vw" alt={p.imageAlt} />
+                  <Picture {...IMG[p.image]} className={s.cover} style={{ objectPosition: p.imagePosition }} sizes="(min-width: 900px) 25vw, 82vw" alt={p.imageAlt} />
+                  {/* Free ceramic coating badge on the film packages only,
+                      as a sticker on the photo's corner (four cards since
+                      2026-12-17: no room beside the price). */}
+                  {!OFFER_ONLY.includes(p.id) && (
+                    <span className={`${k.burst} ${s.burst}`}>
+                      <span className={k.burstSmall}>{priceBadge.small}</span>
+                      <span className={k.burstBig}>{priceBadge.big}</span>
+                    </span>
+                  )}
                 </div>
                 <h3 className={s.pkgName}>{p.name}</h3>
+                {p.finish && <p className={s.pkgFinish}>{p.finish}</p>}
                 {warranty.covers(p.id) && <WarrantyBadge text={warranty.card} tone="line" className={s.pkgWarranty} />}
                 <div className={s.pkgPriceRow}>
                   <p className={s.pkgPrice}>
@@ -163,16 +180,15 @@ export default function BrandTwoPage() {
                     <span className={s.num}>{formatPrice(p.price)}</span>
                     <span className={s.vat}>{PRICE_NOTE}</span>
                   </p>
-                  <span className={`${k.burst} ${s.burst}`}>
-                    <span className={k.burstSmall}>{priceBadge.small}</span>
-                    <span className={k.burstBig}>{priceBadge.big}</span>
-                  </span>
                 </div>
                 <p className={s.pkgSummary}>{p.summary}</p>
               </li>
             ))}
           </ul>
         </section>
+
+        {/* Window tint: its own section after the offers (client, 2026-12-17). */}
+        <TintSection brand={brand} copy={tint} variant="two" />
 
         {/* Packages → exposure grid → photos (client, 2026-12-15). */}
         <PpfEducation brand={brand} copy={ppfEducation} showIntro={false} showCta={false} />
@@ -183,6 +199,9 @@ export default function BrandTwoPage() {
         </section>
 
         <WhyChoose copy={whyChoose} />
+
+        {/* Google reviews after why choose us (client, 2026-12-17). */}
+        <Reviews copy={reviews} titleClassName={s.h2} />
 
         <HowItWorks copy={howItWorks} />
 
@@ -207,10 +226,12 @@ export default function BrandTwoPage() {
         nameClassName={s.wordmarkName}
       />
 
+      {/* Phones: the dock carries the enquiry button; WhatsApp is the
+          floating button beside it, which stays on screen all the way down. */}
       <div className={`${s.dock} ${dockHidden ? s.dockHidden : ''}`} inert={dockHidden}>
         <a href="#enquire" className={s.btn} onClick={(e) => toEnquiry(e, 'dock')}>{hero.primaryCta}</a>
-        <WaLink className={s.dockWa} location="dock"><WhatsAppIcon size={22} /><span className="sr-only">WhatsApp</span></WaLink>
       </div>
+      <FloatingWhatsApp href={whatsappUrl(brand.whatsapp, enquiryText(brand, null))} label={`WhatsApp ${brand.name}`} avoidRef={enquiryRef} hidden={overHero} />
     </div>
   );
 }

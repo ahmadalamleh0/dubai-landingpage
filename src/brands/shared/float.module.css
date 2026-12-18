@@ -1,0 +1,48 @@
+/* Floating WhatsApp button (FloatingWhatsApp.jsx). Each brand sets on its
+   page wrapper:
+   --fab-bg, --fab-ink, --fab-icon, --fab-border, --fab-shadow, --fab-radius
+   --fab-size (phones: the same height as the mobile dock, so the two sit
+   side by side on one line). */
+
+.fab {
+  position: fixed; z-index: 26;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  height: 3.4rem; padding: 0 1.35rem 0 1.05rem;
+  background: var(--fab-bg); color: var(--fab-ink);
+  border: 1px solid var(--fab-border); border-radius: var(--fab-radius, 999px);
+  box-shadow: var(--fab-shadow);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  font: inherit; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; text-decoration: none;
+  transform: translateY(calc(var(--fab-lift, 0px) * -1));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, translate 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+/* Over the hero: out of sight (the hero has its own WhatsApp button). */
+.fab[data-hidden] {
+  opacity: 0; translate: 0 1rem; visibility: hidden; pointer-events: none;
+  transition: transform 0.35s ease, opacity 0.25s ease, translate 0.3s ease, visibility 0s linear 0.3s;
+}
+.fab[data-lifted] { transform: translateY(calc((var(--fab-lift, 0px) + 0.75rem) * -1)); }
+.fab:hover { background: var(--fab-bg-hover, var(--fab-bg)); border-color: var(--fab-border-hover, var(--fab-border)); }
+.fab:active { scale: 0.96; }
+.fab:focus-visible { outline: 2px solid var(--fab-icon); outline-offset: 3px; }
+.icon { display: grid; place-items: center; color: var(--fab-icon); }
+.text { line-height: 1; }
+
+/* Phones and tablets: a round button the height of the dock, on the same
+   line as it (the dock leaves room on its right). */
+@media (max-width: 860px) {
+  .fab {
+    right: max(var(--bk-gutter, 1rem), env(safe-area-inset-right));
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    width: var(--fab-size, 3.75rem); height: var(--fab-size, 3.75rem); padding: 0; justify-content: center;
+    border-radius: 50%;
+  }
+  .text { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab { transition: opacity 0.2s ease, visibility 0s, background-color 0.2s ease, border-color 0.2s ease; }
+  .fab[data-hidden] { translate: none; transition: opacity 0.2s ease, visibility 0s linear 0.2s; }
+}

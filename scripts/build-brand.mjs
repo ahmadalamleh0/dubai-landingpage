@@ -65,6 +65,8 @@ const copy = async (from) => {
 const imageKeys = new Set([
   cfg.hero.image,
   ...cfg.packages.map((p) => p.image),
+  ...(cfg.offers ?? []).map((p) => p.image), // packages + Roof Wrap (2026-12-17)
+  cfg.tint?.image, // window tint section (2026-12-17)
   cfg.ceramic?.image,
   cfg.feature?.image,
   cfg.ppfEducation?.photo?.image,
@@ -79,7 +81,7 @@ for (const key of imageKeys) {
   if (!img) throw new Error(`config image "${key}" is not in src/shared/images.js`);
   for (const w of img.widths) await copy(`/img/${img.name}-${w}.webp`);
 }
-for (const f of ['/fonts/manrope-latin.woff2', '/fonts/bebas-neue-latin.woff2', '/fonts/archivo-var-latin.woff2']) await copy(f);
+for (const f of ['/fonts/manrope-latin.woff2', '/fonts/bebas-neue-latin.woff2', '/fonts/archivo-var-latin.woff2', '/fonts/poppins-400-latin.woff2', '/fonts/poppins-500-latin.woff2', '/fonts/poppins-600-latin.woff2']) await copy(f);
 if (cfg.builder) for (const b of BODY_STYLES) { const img = cfg.builder.bodyImages?.[b.id] ?? b.image; if (img) await copy(img); } // builder body-style pictures (brand's own when set)
 for (const svc of cfg.otherServices?.items || []) await copy(svc.image); // Explore other services
 await copy(cfg.seo.ogImage);

@@ -52,6 +52,9 @@ export const IMG = {
   // Landing page PPF/WhatsApp … 10.12.15 AM (1).jpeg (same shot as Brand
   // Two's mercedesClearFilm, which is a 3:4 crop of it).
   amgFilmHero: { name: 'amg-film-hero', widths: [480, 800, 1086], w: 1086, h: 2048 },
+  gclassTintStudio: { name: 'gclass-tint-studio', widths: [480, 800, 1080], w: 1080, h: 1439 }, // 2026-12-18: the Window Tint photo from the Hamilton and Tri-City homepage services section (tint.jpeg, white Mercedes G-Class). Window Tint offer card
+  gwagonBlackTint: { name: 'gwagon-black-tint', widths: [480, 800, 1122], w: 1122, h: 1402 }, // client, 2026-12-18: the Window Tint photo from the Hamilton homepage services section (Wraptors Media/Tint/tint-gwagon-black.jpg). Window tint section on both brands
+  taycanRoof: { name: 'taycan-roof', widths: [480], w: 480, h: 640 }, // 2026-12-17: crop of taycan-red (roof and boot lid; the plate frame is cut off). Roof Wrap offer
   rangeRoverStudioHero: { name: 'range-rover-studio-hero', widths: [480, 800, 1080, 1600], w: 1600, h: 2133 }, // client, 2026-12-16 (Brand One hero; full-size source)
   porscheHeadlightHero: { name: 'porsche-headlight-install-hero', widths: [480, 640], w: 640, h: 853 }, // client, 2026-12-15 (Brand One hero; small source)
   porscheBlueGoldHero: { name: 'porsche-blue-gold-hero', widths: [480, 640], w: 640, h: 853 }, // client, 2026-12-15 (Brand One hero; small source)

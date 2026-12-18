@@ -91,7 +91,7 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
   const message = [
     `Hi ${brand.name}, I'd like a quote.`,
     vehicle && `Car: ${vehicle} (${body.label})`,
-    pkg && `Package: ${pkg.name} (${CURRENCY} ${formatPrice(pkg.price)} ${PRICE_NOTE})`,
+    pkg && `Package: ${pkg.name}${pkg.finish ? `, ${pkg.finish}` : ''} (${CURRENCY} ${formatPrice(pkg.price)} ${PRICE_NOTE})`,
     tintOption && tintOption.id !== 'none' && `Window tint: ${tintOption.label}`,
     `${COMPLIMENTARY} included.`,
     pkg && copy.warranty?.covers(pkg.id) && `${copy.warranty.card} on the film.`,
@@ -187,6 +187,7 @@ export default function PackageBuilder({ brand, packages, selectedId, onSelect, 
                 />
                 {/* Film name only: no coloured car, no price (client, 2026-12-15). */}
                 <span className={k.tileName}>{p.name}</span>
+                {p.finish && <span className={k.tileNote}>{p.finish}</span>}
               </label>
             ))}
             <div className={k.promo}>

@@ -1,0 +1,85 @@
+/* Google reviews (Reviews.jsx). Same structure as /quote/'s ClientReviews
+   (header, Google bar, four cards that clamp to three lines with "Read
+   more"); colours from the page's --bk-* variables, corners from --rv-radius.
+   Desktop: four across. Below 1200px: one swipe row. */
+
+.section {
+  max-width: var(--bk-max, 1240px); margin: 0 auto;
+  padding: clamp(4.5rem, 9vw, 7rem) var(--bk-gutter, 1.25rem) 0;
+}
+
+.head { display: grid; justify-items: center; text-align: center; max-width: 40rem; margin: 0 auto clamp(1.75rem, 3.5vw, 2.5rem); }
+.label {
+  margin: 0; color: var(--bk-muted);
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase;
+}
+.title { margin: 0.6rem auto 0; color: var(--bk-ink); }
+.sub { margin: 0.7rem 0 0; color: var(--bk-muted); font-size: 0.98rem; }
+
+/* Google bar and cards (client, 2026-12-18): light grey Google-style boxes
+   in Poppins with dark text, the same on both brands, easy to read on the
+   dark page and the ivory one. --rv-card / --rv-ink can be set per page. */
+.bar, .card { font-family: 'Poppins', var(--bk-font, system-ui), sans-serif; }
+
+/* Google bar: links to the Wraptors Dubai reviews on Google. */
+.bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-bottom: 0.85rem; padding: 0.95rem 1.25rem;
+  background: var(--rv-card, #f2f2f2); border: 0; border-radius: var(--rv-radius, 14px);
+  color: var(--rv-ink, #1c1c1c); text-decoration: none; transition: background-color 0.2s ease;
+}
+.bar:hover { background: var(--rv-card-hover, #e9e9e9); }
+.bar:focus-visible { outline: 2px solid var(--bk-accent); outline-offset: 3px; }
+.barLeft { display: inline-flex; align-items: center; gap: 0.65rem; font-weight: 600; font-size: 1rem; white-space: nowrap; }
+.barLeft svg { width: 1.35rem; height: 1.35rem; }
+.barCta {
+  display: inline-flex; align-items: center; gap: 0.4rem; color: #5f6368;
+  font-size: 0.88rem; font-weight: 500; white-space: nowrap;
+}
+.bar:hover .barCta { color: var(--rv-ink, #1c1c1c); }
+
+.track { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; }
+.card {
+  display: flex; flex-direction: column; min-width: 0; padding: 1.4rem 1.35rem 1.25rem;
+  background: var(--rv-card, #f2f2f2); border: 0; border-radius: var(--rv-radius, 14px);
+  color: var(--rv-ink, #1c1c1c);
+}
+.cardTop { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+.avatar {
+  flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: var(--rv-avatar-bg, #00897b); color: var(--rv-avatar-ink, #fff);
+  font-size: 1.2rem; font-weight: 500; line-height: 1;
+}
+.who { flex: 1; min-width: 0; display: grid; gap: 0.15rem; }
+.name { font-weight: 600; font-size: 1.05rem; line-height: 1.25; color: var(--rv-ink, #1c1c1c); }
+.tag { color: #6b6b6b; font-size: 0.88rem; line-height: 1.3; }
+.cardG { flex: none; align-self: flex-start; width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; }
+.stars { margin: -0.25rem 0 0.75rem; display: flex; gap: 0.15rem; line-height: 0; }
+.stars svg { fill: #fbbc04; }
+.stars svg[data-off] { fill: #d6d6d6; }
+.text {
+  margin: 0 0 0.65rem; color: var(--rv-ink, #1c1c1c); font-size: 1rem; line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+.text[data-expanded] { -webkit-line-clamp: unset; overflow: visible; }
+.more {
+  align-self: flex-start; margin-top: auto; padding: 0; border: 0; background: none; cursor: pointer;
+  color: #6b6b6b; font: inherit; font-size: 0.95rem; font-weight: 400;
+}
+.more:hover { color: var(--rv-ink, #1c1c1c); text-decoration: underline; }
+.more:focus-visible { outline: 2px solid var(--bk-accent); outline-offset: 2px; }
+
+@media (max-width: 1199px) {
+  .track {
+    display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin: 0 calc(var(--bk-gutter, 1.25rem) * -1); padding: 0.1rem var(--bk-gutter, 1.25rem) 0.4rem; scroll-padding-inline: var(--bk-gutter, 1.25rem);
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 calc((100% - 1.5rem) / 3); scroll-snap-align: start; }
+}
+@media (max-width: 900px) { .card { flex-basis: calc((100% - 0.75rem) / 2); } }
+@media (max-width: 640px) {
+  .card { flex-basis: 84%; }
+  .bar { padding: 0.75rem 0.9rem; }
+  .barCta { font-size: 0.78rem; }
+}
